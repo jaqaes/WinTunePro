@@ -1,0 +1,20 @@
+{
+  "name": "ultra-debloat",
+  "description": "Aggressive debloat planning profile. Appx actions require explicit consent and rollback is often partial.",
+  "maxRisk": "high",
+  "includeTags": [
+    "ultra-debloat",
+    "appx-removal",
+    "performance",
+    "background"
+  ],
+  "excludeTags": [
+    "security-lowering",
+    "experimental"
+  ],
+  "allowedRollback": [
+    "full",
+    "partial",
+    "manual"
+  ]
+}

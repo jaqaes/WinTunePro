@@ -1,0 +1,29 @@
+{
+  "name": "low-ram",
+  "description": "Low-RAM profile: reversible indexing and background-load reduction without gaming, power-plan forcing or destructive package removal.",
+  "maxRisk": "medium",
+  "includeTags": [
+    "safe",
+    "lowend",
+    "background",
+    "performance"
+  ],
+  "excludeTags": [
+    "gaming",
+    "power",
+    "xbox",
+    "gamebar",
+    "appx-removal",
+    "security-lowering",
+    "experimental"
+  ],
+  "allowedRollback": [
+    "full"
+  ],
+  "excludeActions": [
+    "privacy.disable_tailored_experiences",
+    "privacy.disable_advertising_id",
+    "privacy.telemetry_security_level",
+    "service.wersvc.manual"
+  ]
+}

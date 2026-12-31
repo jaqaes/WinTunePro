@@ -1,0 +1,370 @@
+{
+  "actions": [
+    {
+      "id": "appx.remove_phone_link",
+      "type": "appx",
+      "category": "debloat",
+      "risk": "medium",
+      "rollback": "partial",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "ultra-debloat",
+        "appx-removal",
+        "consumer-app"
+      ],
+      "description": "Remove Phone Link Appx package for users who do not use phone integration. Rollback is partial and may require Store/winget reinstall.",
+      "targets": [
+        {
+          "packageName": "Microsoft.YourPhone"
+        }
+      ],
+      "verify": [
+        {
+          "packageName": "Microsoft.YourPhone",
+          "state": "Absent"
+        }
+      ],
+      "title": {
+        "pl": "Phone Link",
+        "en": "Phone Link"
+      },
+      "userText": {
+        "pl": "Usuwa aplikację Łączenie z telefonem dla kont, które nie korzystają z integracji telefonu. Cofnięcie może wymagać ponownej instalacji ze Sklepu.",
+        "en": "Removes the Phone Link app for accounts that do not use phone integration. Reverting may require reinstalling it from the Store."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "appx.remove_xbox_gaming_overlay",
+      "type": "appx",
+      "category": "debloat",
+      "risk": "high",
+      "rollback": "partial",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "ultra-debloat",
+        "appx-removal",
+        "xbox",
+        "gamebar"
+      ],
+      "description": "Remove Xbox Gaming Overlay. Not recommended when Game Pass, Xbox services or Game Bar recording are used.",
+      "targets": [
+        {
+          "packageName": "Microsoft.XboxGamingOverlay"
+        }
+      ],
+      "verify": [
+        {
+          "packageName": "Microsoft.XboxGamingOverlay",
+          "state": "Absent"
+        }
+      ],
+      "title": {
+        "pl": "Nakładka Xbox Game Bar",
+        "en": "Xbox Game Bar overlay"
+      },
+      "userText": {
+        "pl": "Usuwa nakładkę Xbox do nagrywania i nakładek w grach. Nie zalecane, gdy używasz Game Bar lub Game Pass.",
+        "en": "Removes the Xbox overlay used for recording and in-game overlays. Not recommended when Game Bar or Game Pass is used."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "appx.remove_bing_news",
+      "type": "appx",
+      "category": "debloat",
+      "risk": "low",
+      "rollback": "partial",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "ultra-debloat",
+        "appx-removal",
+        "consumer-app",
+        "news"
+      ],
+      "description": "Remove Bing News Appx package for users who do not use the inbox news app. Appx rollback coverage is partial and may require Store or winget reinstallation.",
+      "targets": [
+        {
+          "packageName": "Microsoft.BingNews"
+        }
+      ],
+      "verify": [
+        {
+          "packageName": "Microsoft.BingNews",
+          "state": "Absent"
+        }
+      ],
+      "title": {
+        "pl": "Aplikacja Wiadomości",
+        "en": "Bing News app"
+      },
+      "userText": {
+        "pl": "Usuwa wbudowaną aplikację Wiadomości. Cofnięcie może wymagać instalacji ze Sklepu lub winget.",
+        "en": "Removes the inbox News app. Reverting may require Store or winget installation."
+      },
+      "impactClass": "none-measured",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "appx.remove_bing_weather",
+      "type": "appx",
+      "category": "debloat",
+      "risk": "low",
+      "rollback": "partial",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "ultra-debloat",
+        "appx-removal",
+        "consumer-app",
+        "weather"
+      ],
+      "description": "Remove Bing Weather Appx package for users who do not use the inbox weather app. Appx rollback coverage is partial and may require Store or winget reinstallation.",
+      "targets": [
+        {
+          "packageName": "Microsoft.BingWeather"
+        }
+      ],
+      "verify": [
+        {
+          "packageName": "Microsoft.BingWeather",
+          "state": "Absent"
+        }
+      ],
+      "title": {
+        "pl": "Aplikacja Pogoda",
+        "en": "Bing Weather app"
+      },
+      "userText": {
+        "pl": "Usuwa wbudowaną aplikację Pogoda. Cofnięcie może wymagać instalacji ze Sklepu lub winget.",
+        "en": "Removes the inbox Weather app. Reverting may require Store or winget installation."
+      },
+      "impactClass": "none-measured",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "appx.remove_get_help",
+      "type": "appx",
+      "category": "debloat",
+      "risk": "medium",
+      "rollback": "partial",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "ultra-debloat",
+        "appx-removal",
+        "consumer-app"
+      ],
+      "description": "Remove Get Help Appx package. Rollback may require Store/winget reinstall. Appx rollback coverage is partial and may require Store or winget reinstallation.",
+      "targets": [
+        {
+          "packageName": "Microsoft.GetHelp"
+        }
+      ],
+      "verify": [
+        {
+          "packageName": "Microsoft.GetHelp",
+          "state": "Absent"
+        }
+      ],
+      "title": {
+        "pl": "Aplikacja Uzyskaj pomoc",
+        "en": "Get Help app"
+      },
+      "userText": {
+        "pl": "Usuwa aplikację Uzyskaj pomoc. Cofnięcie może wymagać instalacji ze Sklepu lub winget.",
+        "en": "Removes the Get Help app. Reverting may require Store or winget installation."
+      },
+      "impactClass": "none-measured",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "appx.remove_get_started",
+      "type": "appx",
+      "category": "debloat",
+      "risk": "low",
+      "rollback": "partial",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "ultra-debloat",
+        "appx-removal",
+        "consumer-app"
+      ],
+      "description": "Remove Get Started Appx package. Rollback may require Store/winget reinstall. Appx rollback coverage is partial and may require Store or winget reinstallation.",
+      "targets": [
+        {
+          "packageName": "Microsoft.Getstarted"
+        }
+      ],
+      "verify": [
+        {
+          "packageName": "Microsoft.Getstarted",
+          "state": "Absent"
+        }
+      ],
+      "title": {
+        "pl": "Aplikacja Wprowadzenie",
+        "en": "Get Started app"
+      },
+      "userText": {
+        "pl": "Usuwa aplikację Wprowadzenie (Get Started). Cofnięcie może wymagać instalacji ze Sklepu lub winget.",
+        "en": "Removes the Get Started app. Reverting may require Store or winget installation."
+      },
+      "impactClass": "none-measured",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "appx.remove_xbox_app",
+      "type": "appx",
+      "category": "debloat",
+      "risk": "medium",
+      "rollback": "partial",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "ultra-debloat",
+        "appx-removal",
+        "xbox",
+        "gamepass"
+      ],
+      "description": "Remove legacy Xbox Appx package. Not recommended when Xbox/Game Pass features are used. Appx rollback coverage is partial and may require Store or winget reinstallation.",
+      "targets": [
+        {
+          "packageName": "Microsoft.XboxApp"
+        }
+      ],
+      "verify": [
+        {
+          "packageName": "Microsoft.XboxApp",
+          "state": "Absent"
+        }
+      ],
+      "title": {
+        "pl": "Aplikacja Xbox",
+        "en": "Xbox app"
+      },
+      "userText": {
+        "pl": "Usuwa starszą aplikację Xbox. Nie zalecane, gdy używasz funkcji Xbox lub Game Pass.",
+        "en": "Removes the legacy Xbox app. Not recommended when Xbox or Game Pass features are used."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "appx.remove_gaming_app",
+      "type": "appx",
+      "category": "debloat",
+      "risk": "high",
+      "rollback": "partial",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "ultra-debloat",
+        "appx-removal",
+        "xbox",
+        "gamepass",
+        "gaming"
+      ],
+      "description": "Remove Microsoft Gaming App package. Not recommended when Game Pass or Gaming Services are used. Appx rollback coverage is partial and may require Store or winget reinstallation.",
+      "targets": [
+        {
+          "packageName": "Microsoft.GamingApp"
+        }
+      ],
+      "verify": [
+        {
+          "packageName": "Microsoft.GamingApp",
+          "state": "Absent"
+        }
+      ],
+      "title": {
+        "pl": "Aplikacja Gaming",
+        "en": "Gaming app"
+      },
+      "userText": {
+        "pl": "Usuwa aplikację Microsoft Gaming. Nie zalecane, gdy używasz Game Pass lub usług Gaming Services.",
+        "en": "Removes the Microsoft Gaming app. Not recommended when Game Pass or Gaming Services are used."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    }
+  ]
+}

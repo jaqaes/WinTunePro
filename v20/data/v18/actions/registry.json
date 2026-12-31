@@ -1,0 +1,564 @@
+{
+  "actions": [
+    {
+      "id": "gaming.disable_game_dvr_enabled",
+      "type": "registry",
+      "category": "gaming",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "safe",
+        "gaming",
+        "gamebar",
+        "performance",
+        "background",
+        "laptop-gaming-safe"
+      ],
+      "description": "Disable Game DVR background recording switch for the current user.",
+      "targets": [
+        {
+          "path": "HKCU:\\System\\GameConfigStore",
+          "name": "GameDVR_Enabled",
+          "desired": 0,
+          "valueType": "DWord"
+        }
+      ],
+      "verify": [
+        {
+          "path": "HKCU:\\System\\GameConfigStore",
+          "name": "GameDVR_Enabled",
+          "equals": 0
+        }
+      ],
+      "title": {
+        "pl": "Nagrywanie w tle (Game DVR)",
+        "en": "Background recording (Game DVR)"
+      },
+      "userText": {
+        "pl": "Wyłącza przełącznik nagrywania w tle Game DVR dla bieżącego użytkownika. Można je włączyć ponownie w Ustawieniach gier.",
+        "en": "Disables the Game DVR background recording switch for the current user. It can be re-enabled in Game settings."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "gaming.disable_app_capture",
+      "type": "registry",
+      "category": "gaming",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "safe",
+        "gaming",
+        "gamebar",
+        "performance",
+        "background",
+        "laptop-gaming-safe"
+      ],
+      "description": "Disable AppCapture for the current user when Xbox Game Bar recording is not needed.",
+      "targets": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+          "name": "AppCaptureEnabled",
+          "desired": 0,
+          "valueType": "DWord"
+        }
+      ],
+      "verify": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+          "name": "AppCaptureEnabled",
+          "equals": 0
+        }
+      ],
+      "title": {
+        "pl": "Przechwytywanie aplikacji",
+        "en": "App capture"
+      },
+      "userText": {
+        "pl": "Wyłącza przechwytywanie aplikacji dla bieżącego użytkownika, jeśli nie używasz nagrywania Game Bar. Rollback przywraca poprzednią wartość.",
+        "en": "Disables app capture for the current user when Game Bar recording is not needed. Rollback restores the previous value."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "privacy.disable_tailored_experiences",
+      "type": "registry",
+      "category": "privacy",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "tags": [
+        "safe",
+        "privacy",
+        "telemetry",
+        "background"
+      ],
+      "description": "Disable tailored experiences with diagnostic data for the current user.",
+      "targets": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+          "desired": 0,
+          "valueType": "DWord"
+        }
+      ],
+      "verify": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+          "equals": 0
+        }
+      ],
+      "title": {
+        "pl": "Dopasowane wrażenia",
+        "en": "Tailored experiences"
+      },
+      "userText": {
+        "pl": "Wyłącza dopasowane wrażenia oparte na danych diagnostycznych dla bieżącego użytkownika. Rollback przywraca poprzednią wartość.",
+        "en": "Disables tailored experiences based on diagnostic data for the current user. Rollback restores the previous value."
+      },
+      "impactClass": "privacy",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "performance.disable_windows_consumer_features",
+      "type": "registry",
+      "category": "performance",
+      "risk": "medium",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "supportedEditionIds": [
+        "Enterprise",
+        "EnterpriseN",
+        "EnterpriseS",
+        "EnterpriseSN",
+        "Education",
+        "EducationN",
+        "IoTEnterprise",
+        "IoTEnterpriseS"
+      ],
+      "tags": [
+        "performance",
+        "privacy",
+        "background",
+        "consumer-features"
+      ],
+      "description": "Disable Windows consumer feature suggestions on Windows editions that support this policy. Activation can occur at policy refresh or the next sign-in; a full computer restart is not required.",
+      "targets": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableWindowsConsumerFeatures",
+          "desired": 1,
+          "valueType": "DWord"
+        }
+      ],
+      "verify": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableWindowsConsumerFeatures",
+          "equals": 1
+        }
+      ],
+      "title": {
+        "pl": "Sugestie konsumenckie Windows",
+        "en": "Windows consumer features"
+      },
+      "userText": {
+        "pl": "Wyłącza sugestie i treści konsumenckie w wersjach Windows, które obsługują tę politykę. Zmiana działa po odświeżeniu polityki lub następnym logowaniu; pełny restart komputera nie jest wymagany.",
+        "en": "Disables consumer suggestions and content on Windows editions that support this policy. The change applies at policy refresh or next sign-in; a full computer restart is not required."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "privacy.disable_advertising_id",
+      "type": "registry",
+      "category": "privacy",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "tags": [
+        "safe",
+        "privacy",
+        "background",
+        "consumer-features"
+      ],
+      "description": "Disable Windows Advertising ID.",
+      "targets": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "name": "Enabled",
+          "desired": 0,
+          "valueType": "DWord"
+        }
+      ],
+      "verify": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "name": "Enabled",
+          "equals": 0
+        }
+      ],
+      "title": {
+        "pl": "Identyfikator reklamowy",
+        "en": "Advertising ID"
+      },
+      "userText": {
+        "pl": "Wyłącza identyfikator reklamowy Windows. Rollback przywraca poprzednią wartość.",
+        "en": "Disables the Windows advertising ID. Rollback restores the previous value."
+      },
+      "impactClass": "privacy",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "privacy.disable_subscribed_content_338388",
+      "type": "registry",
+      "category": "privacy",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "tags": [
+        "safe",
+        "privacy",
+        "background",
+        "consumer-features"
+      ],
+      "description": "Disable selected Windows suggested/subscribed content.",
+      "targets": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338388Enabled",
+          "desired": 0,
+          "valueType": "DWord"
+        }
+      ],
+      "verify": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338388Enabled",
+          "equals": 0
+        }
+      ],
+      "title": {
+        "pl": "Sugerowane treści",
+        "en": "Suggested content"
+      },
+      "userText": {
+        "pl": "Wyłącza wybrane sugerowane i subskrybowane treści Windows. Rollback przywraca poprzednią wartość.",
+        "en": "Disables selected Windows suggested and subscribed content. Rollback restores the previous value."
+      },
+      "impactClass": "privacy",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "privacy.telemetry_security_level",
+      "type": "registry",
+      "category": "privacy",
+      "risk": "medium",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "privacy",
+        "performance",
+        "telemetry",
+        "background"
+      ],
+      "description": "Set Windows telemetry policy to a reduced non-zero level where supported. Enterprise/edition behavior may vary.",
+      "targets": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "AllowTelemetry",
+          "desired": 1,
+          "valueType": "DWord"
+        }
+      ],
+      "verify": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "AllowTelemetry",
+          "equals": 1
+        }
+      ],
+      "title": {
+        "pl": "Poziom telemetrii",
+        "en": "Telemetry level"
+      },
+      "userText": {
+        "pl": "Ustawia obniżony, niezerowy poziom telemetrii tam, gdzie polityka jest obsługiwana. Zachowanie może różnić się w wersjach Enterprise.",
+        "en": "Sets a reduced, non-zero telemetry level where the policy is supported. Behavior may vary on Enterprise editions."
+      },
+      "impactClass": "privacy",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "privacy.disable_content_delivery_silent_apps",
+      "type": "registry",
+      "category": "privacy",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "tags": [
+        "safe",
+        "privacy",
+        "background",
+        "performance"
+      ],
+      "description": "Disable silent installation suggestions from Content Delivery Manager for the current user.",
+      "targets": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SilentInstalledAppsEnabled",
+          "desired": 0,
+          "valueType": "DWord"
+        }
+      ],
+      "verify": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SilentInstalledAppsEnabled",
+          "equals": 0
+        }
+      ],
+      "title": {
+        "pl": "Cicha instalacja aplikacji",
+        "en": "Silent app suggestions"
+      },
+      "userText": {
+        "pl": "Wyłącza cichą instalację sugestii z Content Delivery Manager dla bieżącego użytkownika. Rollback przywraca poprzednią wartość.",
+        "en": "Disables silent installation of Content Delivery Manager suggestions for the current user. Rollback restores the previous value."
+      },
+      "impactClass": "privacy",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "privacy.disable_content_delivery_soft_landing",
+      "type": "registry",
+      "category": "privacy",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "tags": [
+        "safe",
+        "privacy",
+        "background"
+      ],
+      "description": "Disable Windows soft-landing tips/suggestions for the current user.",
+      "targets": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SoftLandingEnabled",
+          "desired": 0,
+          "valueType": "DWord"
+        }
+      ],
+      "verify": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SoftLandingEnabled",
+          "equals": 0
+        }
+      ],
+      "title": {
+        "pl": "Wskazówki Windows",
+        "en": "Windows tips"
+      },
+      "userText": {
+        "pl": "Wyłącza wskazówki i sugestie soft-landing dla bieżącego użytkownika. Rollback przywraca poprzednią wartość.",
+        "en": "Disables soft-landing tips and suggestions for the current user. Rollback restores the previous value."
+      },
+      "impactClass": "privacy",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "privacy.disable_system_pane_suggestions",
+      "type": "registry",
+      "category": "privacy",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "tags": [
+        "safe",
+        "privacy",
+        "background"
+      ],
+      "description": "Disable system pane suggestions for the current user.",
+      "targets": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SystemPaneSuggestionsEnabled",
+          "desired": 0,
+          "valueType": "DWord"
+        }
+      ],
+      "verify": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SystemPaneSuggestionsEnabled",
+          "equals": 0
+        }
+      ],
+      "title": {
+        "pl": "Sugestie w panelu systemowym",
+        "en": "System pane suggestions"
+      },
+      "userText": {
+        "pl": "Wyłącza sugestie w panelu systemowym dla bieżącego użytkownika. Rollback przywraca poprzednią wartość.",
+        "en": "Disables system pane suggestions for the current user. Rollback restores the previous value."
+      },
+      "impactClass": "privacy",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "privacy.disable_lock_screen_overlay_suggestions",
+      "type": "registry",
+      "category": "privacy",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "tags": [
+        "privacy",
+        "background"
+      ],
+      "description": "Disable lock-screen rotating overlay suggestions for the current user.",
+      "targets": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "RotatingLockScreenOverlayEnabled",
+          "desired": 0,
+          "valueType": "DWord"
+        }
+      ],
+      "verify": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "RotatingLockScreenOverlayEnabled",
+          "equals": 0
+        }
+      ],
+      "title": {
+        "pl": "Sugestie na ekranie blokady",
+        "en": "Lock screen suggestions"
+      },
+      "userText": {
+        "pl": "Wyłącza obrotowe nakładki i sugestie na ekranie blokady dla bieżącego użytkownika. Rollback przywraca poprzednią wartość.",
+        "en": "Disables rotating overlay suggestions on the lock screen for the current user. Rollback restores the previous value."
+      },
+      "impactClass": "privacy",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WinTunePro v18 Windows Update Guard report",
+  "type": "object",
+  "required": [
+    "SchemaVersion",
+    "GeneratedAt",
+    "Summary",
+    "Findings"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "type": "string"
+    },
+    "GeneratedAt": {
+      "type": "string"
+    },
+    "Summary": {
+      "type": "object"
+    },
+    "Services": {
+      "type": "array"
+    },
+    "Policies": {
+      "type": "array"
+    },
+    "Findings": {
+      "type": "array"
+    }
+  }
+}

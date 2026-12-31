@@ -1,0 +1,23 @@
+{
+    "SchemaVersion":  "WtpGameSession-v2",
+    "OwnerSid":  "S-1-5-21-1000000000-2000000000-3000000000-1001",
+    "State":  "open",
+    "ProcessName":  "brave",
+    "ProcessId":  19280,
+    "ProcessStartTime":  "2026-11-16T20:00:19.0557454Z",
+    "StartedAt":  "2026-11-16T23:12:36.7219186+01:00",
+    "UpdatedAt":  "2026-11-16T23:12:36.7490700+01:00",
+    "Changes":  [
+                    {
+                        "Kind":  "priority",
+                        "Before":  "Normal",
+                        "After":  "Normal",
+                        "Stage":  "verified",
+                        "Error":  ""
+                    }
+                ],
+    "RestoreErrors":  [
+
+                      ],
+    "RestoredAt":  ""
+}

@@ -1,0 +1,13 @@
+{
+  "SchemaVersion": "1.0",
+  "Product": "WinTunePro",
+  "Major": 19,
+  "Version": "19.0.0",
+  "Channel": "release",
+  "Stage": "release",
+  "Codename": "v19",
+  "GeneratedAt": "2026-11-14",
+  "UpdatedAt": "2026-11-19",
+  "Notes": "19.0.0 release metadata. Startup verification reuses one in-process result, the welcome bar matches the wordmark, and pre-release channel labels are removed. Live Windows mutation, rollback and UAC tests were not run in this build environment.",
+  "Build": "2026.11.19-v19"
+}

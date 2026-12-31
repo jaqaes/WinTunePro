@@ -1,0 +1,25 @@
+{
+  "name": "performance",
+  "description": "Performance profile: reversible background reduction and power-related actions.",
+  "maxRisk": "medium",
+  "includeTags": [
+    "performance",
+    "background",
+    "lowend"
+  ],
+  "excludeTags": [
+    "appx-removal",
+    "security-lowering",
+    "experimental"
+  ],
+  "allowedRollback": [
+    "full"
+  ],
+  "excludeActions": [
+    "privacy.disable_tailored_experiences",
+    "privacy.disable_advertising_id",
+    "privacy.telemetry_security_level",
+    "service.xboxgipsvc.manual",
+    "service.xblauthmanager.manual"
+  ]
+}

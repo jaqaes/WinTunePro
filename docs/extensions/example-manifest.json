@@ -1,0 +1,62 @@
+{
+  "schema": "wtp20.extension/1",
+  "id": "org.example.quiet-office",
+  "name": { "pl": "Ciche biuro (przykład)", "en": "Quiet office (example)" },
+  "version": "1.0.0",
+  "author": "WinTunePro example",
+  "description": {
+    "pl": "Przykład dla twórców: profil biurowy na bazie Zrównoważonego i receptura dla wolnego komputera.",
+    "en": "Example for authors: an office profile based on Balanced and a recipe for a slow PC."
+  },
+  "license": "MIT",
+  "requires": { "wintunepro": { "min": "20.0.0", "max": "20.99.99" } },
+  "permissions": [
+    "profile:preview",
+    "profile:apply",
+    "read:performance",
+    "read:hardware",
+    "read:startup",
+    "read:power",
+    "read:services",
+    "read:registry",
+    "read:processes"
+  ],
+  "profiles": [
+    {
+      "id": "quiet-office",
+      "name": { "pl": "Ciche biuro", "en": "Quiet office" },
+      "description": {
+        "pl": "Zrównoważony bez zmiany raportowania błędów, z mniejszą liczbą sugestii na ekranie blokady.",
+        "en": "Balanced without the error reporting change, with fewer lock screen suggestions."
+      },
+      "base": "balanced",
+      "include": [ "privacy.disable_lock_screen_overlay_suggestions", "task.disable_disk_diagnostic_collector" ],
+      "exclude": [ "service.wersvc.manual" ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "slow-pc",
+      "name": { "pl": "Wolny komputer", "en": "Slow PC" },
+      "description": { "pl": "Szybki przegląd typowych przyczyn spowolnienia.", "en": "A quick look at common causes of slowness." },
+      "steps": [
+        { "check": "load", "metric": "Cpu", "op": "gt", "value": 85, "level": "warn",
+          "message": { "pl": "Procesor jest mocno obciążony. Sprawdź procesy w tle.", "en": "The processor is busy. Check background processes." } },
+        { "check": "load", "metric": "Ram", "op": "gt", "value": 85, "level": "warn",
+          "message": { "pl": "Mało wolnej pamięci RAM.", "en": "Little free RAM." } },
+        { "check": "disk-free", "op": "lt", "value": 10, "level": "warn",
+          "message": { "pl": "Na dysku systemowym zostało mniej niż 10% miejsca.", "en": "Less than 10% free on the system drive." } },
+        { "check": "startup-count", "op": "gt", "value": 12, "level": "info",
+          "message": { "pl": "Dużo programów w autostarcie.", "en": "Many startup programs." } },
+        { "check": "power-source", "op": "eq", "value": "battery", "level": "info",
+          "message": { "pl": "Komputer pracuje na baterii; Windows może ograniczać wydajność.", "en": "The PC runs on battery; Windows may limit performance." } },
+        { "check": "service", "name": "SysMain", "field": "status", "op": "ne", "value": "Running", "level": "info",
+          "message": { "pl": "Usługa SysMain nie działa.", "en": "The SysMain service is not running." } },
+        { "check": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR", "name": "AppCaptureEnabled", "op": "eq", "value": 1, "level": "info",
+          "message": { "pl": "Nagrywanie w tle (Game DVR) jest włączone.", "en": "Background recording (Game DVR) is on." } },
+        { "check": "process", "name": "OneDrive", "op": "exists", "level": "info",
+          "message": { "pl": "OneDrive działa i może synchronizować pliki.", "en": "OneDrive is running and may sync files." } }
+      ]
+    }
+  ]
+}

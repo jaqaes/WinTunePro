@@ -1,0 +1,496 @@
+{
+    "Tool":  "WinTunePro",
+    "SchemaVersion":  2,
+    "Version":  "18.0.0",
+    "Build":  "jaqoaes",
+    "Created":  "2026-07-13T16:54:49.804054+02:00",
+    "Updated":  "2026-11-14T15:26:04.4185551+01:00",
+    "Label":  "Agresywny debloat (tymczasowy)",
+    "ServiceStartup":  [
+                           {
+                               "EntryId":  "81cbd1242cc14f89901d340171c6fcc1",
+                               "Name":  "SysMain",
+                               "StartupType":  "Automatic",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "2bc19dce1e6a44ef97516ed4021b43a5",
+                               "Name":  "PcaSvc",
+                               "StartupType":  "Automatic",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "426c4f38d0d146dda72073c08f0b81e4",
+                               "Name":  "OneSyncSvc_16fb7a",
+                               "StartupType":  "Manual",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "b59fc1173ba24362a789d886ce9a8a07",
+                               "Name":  "PimIndexMaintenanceSvc_16fb7a",
+                               "StartupType":  "Manual",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "f0cee1691f984669a7f6ade025be88a8",
+                               "Name":  "UnistoreSvc_16fb7a",
+                               "StartupType":  "Manual",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "5bc8051776614579818d14ed21c92005",
+                               "Name":  "UserDataSvc_16fb7a",
+                               "StartupType":  "Manual",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "8c9398e4b9dc42d3bc70753769e20314",
+                               "Name":  "MessagingService_16fb7a",
+                               "StartupType":  "Manual",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "ed327f8f5a234d95a4aba896a2fc1f96",
+                               "Name":  "DevicesFlowUserSvc_16fb7a",
+                               "StartupType":  "Manual",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "d33017c33e5f4c15a03a75b026457215",
+                               "Name":  "BcastDVRUserService_16fb7a",
+                               "StartupType":  "Manual",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "ace461d7995d45f984990460a5310725",
+                               "Name":  "CaptureService_16fb7a",
+                               "StartupType":  "Manual",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "eec2072f481641db97255c0961478175",
+                               "Name":  "ConsentUxUserSvc_16fb7a",
+                               "StartupType":  "Manual",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "6b66cd62f72b4cf5a30075b590c0545d",
+                               "Name":  "PrintWorkflowUserSvc_16fb7a",
+                               "StartupType":  "Manual",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "5305a710f2004f0ea09e136d77c64f3e",
+                               "Name":  "MSI_Central_Service",
+                               "StartupType":  "Automatic",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "506a6188d80846049d73f09b2a7f2079",
+                               "Name":  "MSI_Companion_Service",
+                               "StartupType":  "Automatic",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "80dcfa9e88984f58867928cfc8756d86",
+                               "Name":  "MSI Foundation Service",
+                               "StartupType":  "Automatic",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "dd7c15bda673462a958ba668ba67cd74",
+                               "Name":  "Micro Star SCM",
+                               "StartupType":  "Automatic",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "90e4a77d2e16445aa6b72a00f09ccc95",
+                               "Name":  "MSI Sendevsvc",
+                               "StartupType":  "Automatic",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "2ab3fc17af01441398c373cdd791d418",
+                               "Name":  "WSearch",
+                               "StartupType":  "Automatic",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "b9750a8d7df44fff970e9cfebf9946f5",
+                               "Name":  "DiagTrack",
+                               "StartupType":  "Automatic",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "15b9d4d3d4554d54bbccc266431843da",
+                               "Name":  "MapsBroker",
+                               "StartupType":  "Automatic",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "964ee57a831740ac9db96cf9f5c26e17",
+                               "Name":  "Spooler",
+                               "StartupType":  "Automatic",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "5a106ebb4b9741e9b7557af5fa8da0f0",
+                               "Name":  "RemoteRegistry",
+                               "StartupType":  "Disabled",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           },
+                           {
+                               "EntryId":  "5d64b541c4ab46a18cb5e7f36d714871",
+                               "Name":  "WpnService",
+                               "StartupType":  "Automatic",
+                               "Status":  "Pending",
+                               "LastError":  null
+                           }
+                       ],
+    "StoppedServices":  [
+                            {
+                                "EntryId":  "09a3f355298246cd89ee591135522c7c",
+                                "Name":  "SysMain",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "624b8f83267b4c72a8877531b1905150",
+                                "Name":  "DoSvc",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "2dff5f90fc4e41fc8bac7c44eb6217a2",
+                                "Name":  "lfsvc",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "0d2415f9a6f9490bad9b622f5e4da3e9",
+                                "Name":  "PcaSvc",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "762d432e741c41759a5e079eb41cc742",
+                                "Name":  "WdiSystemHost",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "6aeb7ac961ee4698a8bb5ec4994a25a9",
+                                "Name":  "SharedAccess",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "c1a26471e92f44f2b66a5e3292b96037",
+                                "Name":  "WSearch",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "2e28959b875a4db18780ecc1a6179578",
+                                "Name":  "XblAuthManager",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "dd1124b5b59f4313b328eefbcb062345",
+                                "Name":  "FontCache3.0.0.0",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "7c76e5a0b5d24b54a0133ec47c9fa85f",
+                                "Name":  "PimIndexMaintenanceSvc_16fb7a",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "bfa2d8b0f99b4299aeff1fe940e2a072",
+                                "Name":  "UnistoreSvc_16fb7a",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "cfef7a98da7447a18f7ed1ea14fe7c14",
+                                "Name":  "UserDataSvc_16fb7a",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "d3827b778e6c4a6a8ee4753b3fb07654",
+                                "Name":  "DevicesFlowUserSvc_16fb7a",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "e86c6a96e372493094a035f10ec84bca",
+                                "Name":  "MSI_Central_Service",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "ca8f7251af484fc1845152f33ca79ed5",
+                                "Name":  "MSI_Companion_Service",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "087439f87c904defb6dedadd01b063fc",
+                                "Name":  "MSI Foundation Service",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "fd6b1e6c401949239653c7db0dbd403d",
+                                "Name":  "Micro Star SCM",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "1ce21c887fae4874a3d82289ef47f36f",
+                                "Name":  "MSI Sendevsvc",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "e345524a5660415eb9ff621beffc34e3",
+                                "Name":  "DiagTrack",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "c8fd26a2564641369c4b7bf25958b801",
+                                "Name":  "Spooler",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            },
+                            {
+                                "EntryId":  "3b791a8ac9684d0e8614bec006e3da60",
+                                "Name":  "WpnService",
+                                "OldState":  "Running",
+                                "Status":  "Pending",
+                                "LastError":  null
+                            }
+                        ],
+    "DisabledTasks":  [
+                          {
+                              "EntryId":  "7d8bf68a056944eba51923562558958f",
+                              "TaskPath":  "\\",
+                              "TaskName":  "MSI Task Host - Detect_Monitor",
+                              "Status":  "Pending",
+                              "LastError":  null
+                          },
+                          {
+                              "EntryId":  "4d52f1144b464cc3ad3991eab9e3e7de",
+                              "TaskPath":  "\\",
+                              "TaskName":  "MSI Task Host - DisplayID",
+                              "Status":  "Pending",
+                              "LastError":  null
+                          },
+                          {
+                              "EntryId":  "0ca179228c344ec6b096d4993d1b90c9",
+                              "TaskPath":  "\\",
+                              "TaskName":  "OmApSvcBroker",
+                              "Status":  "Pending",
+                              "LastError":  null
+                          },
+                          {
+                              "EntryId":  "b784ffecdf39400f87121ede9cb349fe",
+                              "TaskPath":  "\\Microsoft\\Windows\\Application Experience\\",
+                              "TaskName":  "StartupAppTask",
+                              "Status":  "Pending",
+                              "LastError":  null
+                          },
+                          {
+                              "EntryId":  "77d0e9df56fd40ae97aa75ef3d4c7335",
+                              "TaskPath":  "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+                              "TaskName":  "Consolidator",
+                              "Status":  "Pending",
+                              "LastError":  null
+                          },
+                          {
+                              "EntryId":  "a474ada669594cdf8759936300684a85",
+                              "TaskPath":  "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+                              "TaskName":  "UsbCeip",
+                              "Status":  "Pending",
+                              "LastError":  null
+                          },
+                          {
+                              "EntryId":  "5cffb0df91014052b83de8649080cf8f",
+                              "TaskPath":  "\\Microsoft\\Windows\\Autochk\\",
+                              "TaskName":  "Proxy",
+                              "Status":  "Pending",
+                              "LastError":  null
+                          },
+                          {
+                              "EntryId":  "cc230aed7559480f916ef426cc7e2e78",
+                              "TaskPath":  "\\Microsoft\\Windows\\Maintenance\\",
+                              "TaskName":  "WinSAT",
+                              "Status":  "Pending",
+                              "LastError":  null
+                          },
+                          {
+                              "EntryId":  "44118af50231444cb0f3d01fe447e561",
+                              "TaskPath":  "\\Microsoft\\Windows\\DiskDiagnostic\\",
+                              "TaskName":  "Microsoft-Windows-DiskDiagnosticDataCollector",
+                              "Status":  "Pending",
+                              "LastError":  null
+                          },
+                          {
+                              "EntryId":  "3ff3f5a2c5174b92ad70b4bdd23411c5",
+                              "TaskPath":  "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+                              "TaskName":  "DmClient",
+                              "Status":  "Pending",
+                              "LastError":  null
+                          },
+                          {
+                              "EntryId":  "c2f361232b28486f8cd2cb3e67140933",
+                              "TaskPath":  "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+                              "TaskName":  "DmClientOnScenarioDownload",
+                              "Status":  "Pending",
+                              "LastError":  null
+                          },
+                          {
+                              "EntryId":  "a4a3a39dc950472996207eadb7affc7f",
+                              "TaskPath":  "\\Microsoft\\Windows\\Windows Error Reporting\\",
+                              "TaskName":  "QueueReporting",
+                              "Status":  "Pending",
+                              "LastError":  null
+                          },
+                          {
+                              "EntryId":  "6b084d9686394c6a96b97eeb637fb2be",
+                              "TaskPath":  "\\Microsoft\\Windows\\Shell\\",
+                              "TaskName":  "FamilySafetyMonitor",
+                              "Status":  "Pending",
+                              "LastError":  null
+                          },
+                          {
+                              "EntryId":  "6e2f1ae046614758afa7124316b57a46",
+                              "TaskPath":  "\\Microsoft\\Windows\\Shell\\",
+                              "TaskName":  "FamilySafetyRefreshTask",
+                              "Status":  "Pending",
+                              "LastError":  null
+                          }
+                      ],
+    "Registry":  [
+                     {
+                         "EntryId":  "94f633e164594738acaea04db29ef3b3",
+                         "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Feeds",
+                         "Name":  "ShellFeedsTaskbarViewMode",
+                         "Exists":  false,
+                         "OldType":  "None",
+                         "OldValue":  null,
+                         "Status":  "Pending",
+                         "LastError":  null
+                     },
+                     {
+                         "EntryId":  "830997c25b57481591ffd4df6f46d524",
+                         "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run",
+                         "Name":  "Dragon Center",
+                         "Exists":  true,
+                         "OldType":  "Binary",
+                         "OldValue":  [
+                                          1,
+                                          0,
+                                          0,
+                                          0,
+                                          241,
+                                          167,
+                                          111,
+                                          85,
+                                          109,
+                                          20,
+                                          221,
+                                          1
+                                      ],
+                         "Status":  "Pending",
+                         "LastError":  null
+                     },
+                     {
+                         "EntryId":  "0d408d3cf66f439daf7b71e53202f8fd",
+                         "Path":  "Microsoft.PowerShell.Core\\Registry::HKEY_CURRENT_USER\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppModel\\SystemAppData\\Microsoft.GamingApp_8wekyb3d8bbwe\\Xbox.App.Tasks.FullTrustComponent",
+                         "Name":  "State",
+                         "Exists":  true,
+                         "OldType":  "DWord",
+                         "OldValue":  0,
+                         "Status":  "Pending",
+                         "LastError":  null
+                     },
+                     {
+                         "EntryId":  "a0d9e9c504d34b98bcffad8829f9a2fb",
+                         "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                         "Name":  "Start_IrisRecommendations",
+                         "Exists":  true,
+                         "OldType":  "DWord",
+                         "OldValue":  1,
+                         "Status":  "Pending",
+                         "LastError":  null
+                     }
+                 ],
+    "RunEntries":  [
+                       {
+                           "EntryId":  "b92bad0258a34dc9b2e6a89d58449efb",
+                           "Key":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                           "Name":  "Dragon Center",
+                           "Value":  "\"C:\\ProgramData\\MSI\\Dragon Center UWP\\DCv2\\DCv2.exe\" msi-dc:startup",
+                           "ValueType":  "String",
+                           "Status":  "Pending",
+                           "LastError":  null
+                       }
+                   ],
+    "StartupFiles":  [
+
+                     ],
+    "RemovedAppx":  [
+
+                    ],
+    "UserSid":  "S-1-5-21-1000000000-2000000000-3000000000-1001",
+    "OwnerAdoptedAt":  "2026-09-21T17:48:30.4106565+02:00",
+    "PreviousUserSid":  ""
+}

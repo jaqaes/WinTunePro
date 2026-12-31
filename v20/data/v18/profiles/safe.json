@@ -1,0 +1,16 @@
+{
+  "name": "safe",
+  "description": "Conservative profile: low risk only, full rollback only.",
+  "maxRisk": "low",
+  "includeTags": [
+    "safe"
+  ],
+  "excludeTags": [
+    "appx-removal",
+    "security-lowering",
+    "experimental"
+  ],
+  "allowedRollback": [
+    "full"
+  ]
+}

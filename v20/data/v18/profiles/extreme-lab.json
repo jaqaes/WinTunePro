@@ -1,0 +1,42 @@
+{
+  "name": "extreme-lab",
+  "description": "Experimental lab mode for VM/testbench planning. It is intentionally not an ordinary daily-driver profile.",
+  "modeClass": "lab",
+  "maxRisk": "experimental",
+  "includeTags": [
+    "safe",
+    "gaming",
+    "performance",
+    "privacy",
+    "background",
+    "lowend",
+    "power",
+    "telemetry",
+    "consumer-features",
+    "ultra-debloat",
+    "appx-removal",
+    "consumer-app",
+    "xbox",
+    "gamebar",
+    "repair",
+    "windows-update",
+    "guarded",
+    "manual",
+    "readonly",
+    "experimental"
+  ],
+  "excludeTags": [
+    "security-lowering"
+  ],
+  "allowedRollback": [
+    "full",
+    "partial",
+    "manual"
+  ],
+  "requiresExplicitConsent": true,
+  "labOnly": true,
+  "notes": [
+    "Intended for VM/snapshot/testbench only.",
+    "The v18 guarded executor blocks unsupported destructive types even when this profile includes them in a plan."
+  ]
+}

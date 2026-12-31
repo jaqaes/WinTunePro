@@ -1,0 +1,93 @@
+{
+  "actions": [
+    {
+      "id": "power.use_high_performance",
+      "type": "power",
+      "category": "power",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "tags": [
+        "gaming",
+        "performance",
+        "power",
+        "desktop-high-performance"
+      ],
+      "description": "Create and activate a session-scoped clone of the Windows High performance plan. The previous active plan is journaled and the session plan is deleted during rollback.",
+      "targets": [
+        {
+          "scheme": "High performance"
+        }
+      ],
+      "verify": [
+        {
+          "scheme": "High performance"
+        }
+      ],
+      "title": {
+        "pl": "Plan zasilania: High performance",
+        "en": "Power plan: High performance"
+      },
+      "userText": {
+        "pl": "Tworzy i aktywuje tymczasowy klon planu High performance. Poprzedni plan jest zapisany w dzienniku, a klon usuwany przy rollbacie.",
+        "en": "Creates and activates a session clone of the High performance plan. The previous plan is journaled and the clone is removed on rollback."
+      },
+      "impactClass": "none-measured",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "power.use_power_saver",
+      "type": "power",
+      "category": "power",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "battery-saver",
+        "power-saver",
+        "laptop"
+      ],
+      "description": "Create and activate a session-scoped clone of the Windows Power saver plan. The previous active plan is journaled and the session plan is deleted during rollback.",
+      "targets": [
+        {
+          "scheme": "Power saver"
+        }
+      ],
+      "verify": [
+        {
+          "scheme": "Power saver"
+        }
+      ],
+      "title": {
+        "pl": "Plan zasilania: Power saver",
+        "en": "Power plan: Power saver"
+      },
+      "userText": {
+        "pl": "Tworzy i aktywuje tymczasowy klon planu Power saver. Poprzedni plan jest zapisany w dzienniku, a klon usuwany przy rollbacie.",
+        "en": "Creates and activates a session clone of the Power saver plan. The previous plan is journaled and the clone is removed on rollback."
+      },
+      "impactClass": "none-measured",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    }
+  ]
+}

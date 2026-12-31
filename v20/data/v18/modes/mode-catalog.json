@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "19.0.0",
+  "generatedFor": "WinTunePro v19.0.0",
+  "modes": [
+    {
+      "id": "safe",
+      "profile": "safe",
+      "title": "Safe",
+      "category": "daily",
+      "intent": "Conservative reversible changes only.",
+      "canApplyInPreview": true,
+      "defaultApplyTypes": [
+        "registry",
+        "service",
+        "scheduledTask"
+      ],
+      "blockedApplyTypes": [
+        "appx",
+        "power",
+        "startup",
+        "repairRecipe"
+      ],
+      "requiresExplicitConsent": false
+    },
+    {
+      "id": "ultra-performance",
+      "profile": "ultra-performance",
+      "title": "Ultra Performance",
+      "category": "performance",
+      "intent": "Strongest mostly reversible background/process reduction.",
+      "canApplyInPreview": true,
+      "defaultApplyTypes": [
+        "registry",
+        "service",
+        "scheduledTask"
+      ],
+      "blockedApplyTypes": [
+        "appx",
+        "power",
+        "startup",
+        "repairRecipe"
+      ],
+      "requiresExplicitConsent": false
+    },
+    {
+      "id": "ultra-debloat",
+      "profile": "ultra-debloat",
+      "title": "Ultra Debloat",
+      "category": "debloat",
+      "intent": "Aggressive debloat planning. Destructive Appx changes stay blocked in the default engine and require the separate Advanced engineer workflow.",
+      "canApplyInPreview": false,
+      "defaultApplyTypes": [
+        "registry",
+        "service",
+        "scheduledTask"
+      ],
+      "blockedApplyTypes": [
+        "appx",
+        "power",
+        "startup",
+        "repairRecipe"
+      ],
+      "requiresExplicitConsent": true
+    },
+    {
+      "id": "comprehensive",
+      "profile": "comprehensive",
+      "title": "Comprehensive Controlled",
+      "category": "all-in-one",
+      "intent": "Broad old-style comprehensive plan, segmented into risk/rollback modules.",
+      "canApplyInPreview": true,
+      "defaultApplyTypes": [
+        "registry",
+        "service",
+        "scheduledTask"
+      ],
+      "blockedApplyTypes": [
+        "appx",
+        "power",
+        "startup",
+        "repairRecipe"
+      ],
+      "requiresExplicitConsent": true
+    },
+    {
+      "id": "extreme-lab",
+      "profile": "extreme-lab",
+      "title": "Extreme Lab",
+      "category": "lab",
+      "intent": "VM/testbench-only planning mode for future experimental work.",
+      "canApplyInPreview": false,
+      "defaultApplyTypes": [],
+      "blockedApplyTypes": [
+        "registry",
+        "service",
+        "scheduledTask",
+        "appx",
+        "power",
+        "startup",
+        "repairRecipe"
+      ],
+      "requiresExplicitConsent": true,
+      "labOnly": true
+    }
+  ],
+  "guardrails": [
+    "Mode plan is read-only by default.",
+    "Unsupported apply types remain blocked by the executor.",
+    "Destructive Appx removal remains blocked and requires explicit manual review.",
+    "Extreme Lab remains planning-only for virtual machines and test benches.",
+    "Security-lowering and Defender-disable actions remain out of scope."
+  ],
+  "notes": []
+}

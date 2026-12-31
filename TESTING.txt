@@ -1,0 +1,252 @@
+WinTunePro 20.0.0 — instrukcja testów
+
+ULTIMATE Edition. Zobacz docs/ULTIMATE.md oraz docs/TEST-RESULTS.txt.
+
+Przed testem utwórz punkt przywracania albo migawkę maszyny wirtualnej.
+
+0. Paczka nie ma podpisu cyfrowego. Przed rozpakowaniem porównaj sumę
+   SHA-256 pliku ZIP (Get-FileHash) z sumą w opisie wydania.
+1. Rozpakuj całe archiwum do nowego folderu, np. „WinTunePro 20 – test”.
+   Uruchom Start-WinTunePro.bat. Sprawdź Enter, Esc, PL/EN i oba motywy.
+2. Uruchom Test-WinTunePro.bat. W terminalu Start-WinTunePro.bat verify
+   sprawdza polskie okno, a verify-en angielskie. Do kontroli parsera
+   w aplikacji dostępne są Quick, Full i ParserOnly.
+3. Na pulpicie sprawdź odświeżanie CPU, RAM, GPU, dysku, sieci i zasilania.
+   Zminimalizuj okno i wznów odczyt. W Raportach zapisz serię „przed”
+   i „po” przy porównywalnym obciążeniu. Oczekuj po pięć próbek.
+4. W trybie Inżynier uruchom Autotest Quick, Full i ParserOnly. Każdy
+   zapisuje na Pulpicie WinTunePro-SELFTEST-<tryb>-<czas>.txt z FAIL=0.
+   W Odzyskiwaniu porównaj dzienniki Guarded, klasyczne, kopie profili
+   i raporty FPS z v19 (konsoli v19 w paczce już nie ma).
+   Użyj kopii testowych, jeżeli chcesz wykonać rzeczywiste cofanie.
+5. Próba cofania na VM Windows 11 24H2 (ACC-04, ACC-05). Okno PowerShell
+   jako administrator, w folderze v20 (potrzeba ok. 1 GB wolnego miejsca):
+   Przed Before zapisz w C:\wtp-test\plan.json tablicę wszystkich celów rejestru
+   z wybranego planu. Przykład jednego wpisu (uzupełnij przed próbą):
+   [{"Path":"HKCU:\\System\\GameConfigStore","Name":"GameDVR_Enabled"}]
+   HiberbootEnabled jest dodawany automatycznie. Sprawdź diff-targets.txt
+   osobno od diff-registry.txt. Użyj tego samego konta w obu pomiarach.
+     powershell -ExecutionPolicy Bypass -File Test-RollbackState.ps1 -Phase Before -Folder C:\wtp-test
+   Zastosuj profil, Hardening i Debloat. Uruchom ponownie komputer.
+   Cofnij wszystko w WinTunePro i uruchom ponownie komputer. Następnie:
+     powershell -ExecutionPolicy Bypass -File Test-RollbackState.ps1 -Phase After -Folder C:\wtp-test
+     powershell -ExecutionPolicy Bypass -File Test-RollbackState.ps1 -Phase Compare -Folder C:\wtp-test
+   Wynik zaliczony: „SERVICES: identical” i kod wyjścia 0 (to samo co
+   Compare-Object na before.csv i after.csv). Plik diff-registry.txt
+   przejrzyj ręcznie: Windows sam zmienia część wartości (Defender,
+   Update, powiadomienia); szukaj kluczy zmienionych przez WinTunePro.
+   Jeśli cofanie zostawia różnicę, zgłoś błąd (jak, podaje koniec pliku).
+6. Tę samą próbę powtórz na Windows 10 22H2 na koncie standardowym
+   (ACC-01). Zgodę UAC podaj danymi innego administratora. Program ma
+   pokazać plan, prosić o UAC raz na decyzję, a cofanie ma dać ten sam
+   wynik co w punkcie 5. Sprawdź też odmowę UAC.
+7. Czysty profil (ACC-02): nowe konto Windows z domyślną polityką
+   skryptów (Restricted). Uruchom Start-WinTunePro.bat bez
+   Set-ExecutionPolicy. Okno ma się otworzyć. Przy blokadzie AppLocker
+   lub WDAC ma się pojawić czytelny komunikat zamiast błędu PowerShell.
+8. Debloat czasowy na migawce. Wybierz jedną usługę, włącz Debloat
+   czasowy na 30 minut, a potem w PowerShell:
+     Get-Service <nazwa> | Select-Object StartType
+   Oczekiwany wynik: Manual (Debloat czasowy nie ustawia Disabled).
+   Po 30 minutach (także z zamkniętym oknem
+   i po restarcie) typ startu i stan wracają do początkowych. Sprawdź
+   też „Cofnij Debloat czasowy” przed upływem czasu.
+9. Limity czasu (Z-13, P0-10). Odłącz sieć i uruchom eksport albo
+   instalację aplikacji (winget). Po najwyżej 10 minutach program
+   pokazuje błąd i okno daje się zamknąć. Limity: powercfg 60 s,
+   winget 10 min, DISM i SFC 30 min; po limicie narzędzie jest
+   zatrzymywane po własnym PID. Zamknij okno w trakcie operacji:
+   po potwierdzeniu proces WinTunePro ma się zakończyć.
+10. Sprawdź ekran 1366×768, skalowanie 100%, 150% i 200%, nawigację
+   klawiaturą i Narratora. Osobno sprawdź baterię, Modern Standby,
+   różne GPU i brak licznika. Pełne kryteria są pod ID ACC-01–ACC-07.
+11. Powtórz Smart Analizę. Ocena stanu jest podana w punktach /100.
+   Bez zmiany ustawień kolejne analizy dają ten sam wynik, także przy
+   obciążonym CPU (RC2-01). Na migawce sprawdź komunikat po zatwierdzeniu
+   zmian i po ponownej analizie.
+
+12. Profil gry (F-03). W zakładce gier wybierz działającą grę albo plik
+   .exe, ustaw priorytet i przypisz profil słowem zgody. Uruchom grę:
+   w ciągu ok. 5 s ma ruszyć sesja (Get-Process <gra> | Select
+   PriorityClass). Zamknij grę: po ok. 30 s priorytet i plan zasilania
+   wracają. W Harmonogramie zadań ma pojawić się i zniknąć zadanie
+   WinTunePro20-GameRestore-*.
+13. Ustawienia po aktualizacji (F-02). Na migawce zastosuj profil, potem
+   zainstaluj aktualizację zbiorczą (zmienia UBR) albo ręcznie przywróć
+   jedną wartość. Przy następnym starcie okno ma pokazać kolumny było /
+   teraz / ustawi, a ponowne ustawienie ma dać nową sesję w Odzyskiwaniu.
+14. Pomiar przed i po (F-01). Zastosuj profil przy podobnym obciążeniu:
+   wynik ma zawierać werdykt i mediany CPU oraz wolnej pamięci; plik
+   measurements\<sesja>.json w %LOCALAPPDATA%\WinTunePro\v20-preview.
+15. Raport do zgłoszenia (F-04) i rady dla sprzętu (F-06) w karcie
+   Specyfikacja: ZIP na Pulpicie bez nazwy użytkownika i komputera;
+   rady zgodne ze sprzętem (laptop/stacjonarny, GPU, dysk, domena).
+16. Plany zasilania i zadanie automatyzacji (MIG-09, RC2-08). Kliknij
+   inny plan na Pulpicie albo na stronie Zasilanie: plan zmienia się od
+   razu, bez wpisywania YES. Potem Przywróć i Tak: powercfg
+   /getactivescheme ma wrócić do planu sprzed zmiany. Inne operacje
+   (profile, Debloat) nadal wymagają w Ustawieniach zgody „Zezwól na
+   zmiany w tej sesji”. Zainstaluj zadanie automatyzacji; w folderze
+   %ProgramData%\WinTunePro\TrustedRuntime ma powstać kopia
+   v20\classic\Classic.ps1. Zadanie zainstalowane przez v19 da się usunąć.
+17. Debloat (ID W1–W7, S1–S11, B14-P2, B14-P3), na
+   migawce VM:
+   - Maksymalny: w oknie zgody komunikatory, chmura i programy w tle są
+     zaznaczone z góry, przeglądarki i programy myszy/RGB nie. Odczekaj
+     2 minuty między odczytem planu a UAC: zmiany mają się wykonać bez
+     debloat_plan_changed (W1). Po wszystkim Get-Service DiagTrack,
+     MapsBroker | Select StartType ma dać Disabled (B14-P3).
+   - Przywróć Debloat: usługi wracają do typu startu sprzed zmiany, także
+     Automatyczny (opóźniony start).
+   - Dziennik Debloat innego konta (np. po v19 z kontem administratora):
+     okno pyta o przejęcie, archiwum albo kopię .bak (W2).
+   - Dwa Debloaty w ciągu 24 godzin: dwa nowe punkty przywracania albo
+     komunikat, że nowego nie ma (W3).
+   - Ultra, restart, Przywróć Debloat: dziennik zamknięty bez błędów (W4).
+   - Maksymalny na komputerze z G HUB lub iCUE: po restarcie profil myszy
+     i podświetlenie wczytane (W5); zadania aktualizacji Chrome, Acrobat
+     i OneDrive nadal włączone (W7).
+   - Maksymalny, Usuń pakiety Appx, Przywróć Debloat, ponowny Maksymalny,
+     Przywróć: wszystkie usługi wracają (W6).
+   - Debloat OEM na laptopie ASUS, MSI, HP, Dell lub Lenovo: usługi z
+     dopiskiem o klawiszach Fn nie są zaznaczone; po restarcie Fn,
+     wentylatory i limit baterii działają (S7).
+   - Usuń pakiety Appx bez aplikacji Xbox: pakiety logowania Xbox mają
+     ostrzeżenie z nazwami gier; z aplikacją Xbox nie są pokazywane (S10).
+   - Paczka na Pulpicie w OneDrive po synchronizacji: program startuje,
+     Kopia folderów i odtworzenie kończą się bez błędu (S11).
+   - Klon repozytorium przez Git for Windows: program startuje (S4).
+
+18. Ultimate (ID U15-*, U16-*), na migawce VM:
+   - Konto standardowe: Debloat i profil proszą o UAC administratora;
+     dziennik i Odzyskiwanie są w profilu osoby przy biurku (U15-UAC).
+   - Zmień ręcznie wartość rejestru lub usługę po profilu, potem Cofnij:
+     późniejsza zmiana zostaje, w wyniku jest rollback_conflict (U15-DRIFT).
+   - Dwie sesje Windows (przełącz użytkownika), Debloat Ultra: usługi
+     drugiego użytkownika działają dalej (U15-ULTRA).
+   - v20\Test-RollbackState.ps1 -Phase Before, profil, Cofnij, restart,
+     -Phase After, -Phase Compare: kod 0 (U15-CHECK).
+   - Debloat Maksymalny, w trakcie wyłącz usługę z listy przez services.msc
+     tak, by zmiana się nie udała (albo zakończ jej proces): okno pokazuje
+     przerwanie i od razu proponuje cofnięcie; YES przywraca stan sprzed
+     Debloat (U15-PART). W %ProgramData%\WinTunePro\state\
+     debloat-restore.json każda pozycja ma Evidence z werdyktem (U16-TX).
+   - Czytnik ekranu (Narrator), F6, Ctrl + / − / 0, kontrast 200%
+     skalowania: wszystkie przyciski mają nazwy i widoczny fokus (U16-UI).
+19. Smart Optimize 2.0 (U17-LAB): Smart → Zmierz i doradź w czasie gry
+   lub pracy; zastosuj profil, w Historii pomiarów ma być werdykt. Nagraj
+   dwa pliki PresentMon tej samej sceny (przed i po), Porównaj CSV
+   z ID sesji: FPS, 1% i 0,1% low oraz czasy klatek.
+20. Automation 2.0 (U18-RULES). Ustawienia → zgoda na zmiany, potem
+   Harmonogram → Automation 2.0:
+   - Wczytaj plany, reguła z grą (.exe), plan Wysoka wydajność,
+     priorytet 60. Zapisz. Druga reguła z tym samym priorytetem, innym
+     planem i tymi samymi godzinami: zapis odrzucony z nazwą konfliktu.
+   - Włącz reguły, zaznacz regułę, wpisz YES. Uruchom grę: w ciągu 15 s
+     powercfg /getactivescheme pokazuje plan z reguły. Zamknij grę: po
+     kolejnym sprawdzeniu wraca plan sprzed reguły.
+   - Laptop: reguła „Bateria”, odłącz zasilacz, podłącz ponownie.
+   - Reguła z progiem CPU 70%: obciążenie 75% włącza, 67% nie wyłącza
+     (histereza), 60% wyłącza; między zmianami co najmniej 60 s.
+   - W trakcie reguły zmień plan ręcznie: automatyzacja zatrzymuje się
+     i niczego nie nadpisuje; Odzyskiwanie pokazuje transakcję.
+   - W trakcie reguły zamknij okno: plan wraca. W trakcie reguły zakończ
+     proces powershell.exe w Menedżerze zadań, uruchom program: strona
+     reguł podaje ID zmiany; Zatrzymaj i przywróć przywraca plan.
+   - Historia automatyzacji pokazuje zamiar, włączenie i przywrócenie.
+21. Extension Manager (U19-EXT). Historia → Extension Manager:
+   - Importuj docs\extensions\example.wtpext.json: widać opis, 9
+     uprawnień, profil i recepturę, SHA-256. Tak: rozszerzenie jest
+     zainstalowane i wyłączone. Import docs\extensions\example-manifest.json
+     (sam manifest) jest odrzucony.
+   - Włącz / wyłącz: lista uprawnień, wpisz YES. Na dolnej liście jest
+     profil „Ciche biuro” i receptura „Wolny komputer”.
+   - Podgląd profilu: plan Zrównoważonego z dwiema dodanymi akcjami;
+     service.wersvc.manual jest wykluczone. Zastosuj profil…, zaznacz
+     pozycje, YES: sesja w Odzyskiwaniu, Cofnij przywraca stan.
+   - Uruchom recepturę na koncie standardowym: 8 linii z wartościami,
+     nic nie zmienia się w systemie.
+   - Zmień jeden znak w %LOCALAPPDATA%\WinTunePro\v20-preview\extensions\
+     installed\org.example.quiet-office.json: stan „uszkodzone”, profil
+     i receptura znikają z listy, Zastosuj jest odrzucone.
+   - Eksportuj…, Odinstaluj, ponownie Importuj wyeksportowany plik;
+     Historia rozszerzeń pokazuje wszystkie kroki.
+   - Spakuj manifest… z własnym manifestem (docs\EXTENSIONS.md).
+22. etap 2, zgłoszenia z prób etapu 1 (ID RC2-01–RC2-13, próba QA:Manual-RC2):
+   - Plan zasilania (RC2-08): kliknij dwa różne plany po kolei. Każdy
+     włącza się od razu, wynik analizy na Pulpicie zostaje. Odzyskiwanie:
+     nowszy wpis zasilania jest na górze („Aktywne • można cofnąć”),
+     starszy ma stan „Zastąpione kolejną zmianą”. Przywróć… → Tak wraca
+     do planu sprzed ostatniej zmiany. Zmień plan w Panelu sterowania:
+     wpis pokazuje „Teraz aktywny plan • …”, a Przywróć… odmawia
+     („Windows ma teraz inny plan. Cofnięcie nie nadpisało tej zmiany.”).
+   - Kopiowanie (RC2-02, RC2-03): prawy klik na wyniku dowolnej strony →
+     Kopiuj zaznaczenie i Kopiuj tekst, wklej w Notatniku. Wynik ze
+     ścieżką (np. Debloat, Kopia folderów): przycisk i pozycja menu
+     Otwórz lokalizację otwierają folder w Eksploratorze, plik jest
+     zaznaczony.
+   - Ciemny motyw (RC2-06, RC2-13): okna komunikatów, okno potwierdzenia
+     (fokus na Anuluj albo polu słowa), listy rozwijane także po
+     rozwinięciu, paski przewijania, pola wyboru, podpowiedzi i menu
+     kontekstowe są ciemne; pasek tytułu jest ciemny na Windows 10 2004+
+     i 11. Benchmark bez pomiarów pokazuje w listach podpowiedź.
+   - Debloat (RC2-05): po przebiegu i przyciskiem Sprawdź dziennik
+     Debloat okno podaje stan dziennika, liczby potwierdzonych zmian w
+     sekcjach po polsku (EN po angielsku) i wpisy do sprawdzenia (!, ?, ↶).
+   - Minimum CPU (RC2-07), na migawce VM: lista do wyboru, nic nie jest
+     zaznaczone z góry, każda pozycja ma skutek; usługi zabezpieczeń nie
+     występują. Zastosuj wybrane, sprawdź Benchmark przed i po, potem
+     Przywróć Debloat przywraca typy startu sprzed zmiany.
+   - Przyczyny i Renowacja (RC2-09): po własnym Debloat strona Przyczyny
+     pokazuje „WinTunePro Debloat wyłączył usługi • …” z przyciskiem
+     Przejdź do przywracania Debloat i nie pokazuje ogólnego ustalenia
+     o obcym debloaterze, gdy jedyne ślady pochodzą z tego Debloat.
+     Naprawa → Renowacja: usługi z dziennika Debloat nie są liczone jako
+     odchylenie od domyślnych; naprawa usług podaje listę pominiętych.
+     Teksty mają polskie znaki.
+   - Strona pakietu „Pasek zadań i Start” (dawniej „Pulpit”) (RC2-10).
+   - Odzyskiwanie (RC2-11): historia zmian z datą lokalną i stanem po
+     polsku, otwarte wpisy na górze, Przywróć przy każdym otwartym.
+   - Programy (RC2-12): Szybka lista programów pokazuje listę w kilka
+     sekund, bez sieci.
+   - Obciążenie (RC2-04): okno na Pulpicie bez pracy przez minutę,
+     Menedżer zadań, karta Szczegóły: powershell.exe WinTunePro zużywa
+     średnio poniżej 1% CPU (pomiar etapu 2: około 0,4% na 12 wątkach;
+     na 4 wątkach około 1%); zminimalizowane okno prawie nic.
+23. etap 3, funkcje etapu 4 z audytu (ID RC4-01–RC4-08), na migawce VM:
+   - Postęp i zatrzymanie (RC4-01): uruchom Debloat Maksymalny. Pasek
+     stanu na dole pokazuje krok, jego nazwę i czas. Kliknij Zatrzymaj po
+     tym kroku: bieżący krok się kończy, następny nie rusza, okno od razu
+     proponuje Przywróć Debloat. To samo w Renowacji z kilkoma naprawami:
+     podsumowanie podaje, ile napraw nie ruszyło. Cofanie nie ma przycisku
+     zatrzymania (zawsze kończy wszystkie kroki).
+   - Centrum Appx (RC4-02): po Debloat z usuwaniem Appx strona Odzyskiwanie
+     pokazuje listę aplikacji: do przywrócenia automatycznie albo do
+     instalacji ze Sklepu, z przyciskiem Sklep Microsoft. Sprawdź ponownie
+     po ręcznej instalacji pokazuje aplikację jako zainstalowaną.
+   - Stary autostart v19 (RC4-03): na maszynie po WinTunePro 19 (albo po
+     dodaniu wpisu Run „WinTunePro” z nieistniejącą ścieżką) Debloat → Napraw
+     stary autostart WinTunePro 19: lista z powodem, YES usuwa wpis po
+     zrobieniu kopii; Odzyskiwanie → wpis „Autostart WinTunePro 19” →
+     Przywróć oddaje go.
+   - Konsola awaryjna (RC4-04): Recovery-WinTunePro.bat. Lista otwartych
+     zmian, P zapisuje plan na Pulpicie, numer + TAK cofa wybraną zmianę,
+     S otwiera Przywracanie systemu, Q kończy. Plan z okna: Odzyskiwanie →
+     Zapisz plan odzyskiwania.
+   - Historia (RC4-05): przy wpisach są przyciski Otwórz folder, Otwórz
+     raport i Kopiuj identyfikator; folder otwiera się w Eksploratorze.
+   - Stare kopie powłoki v19: po resecie paska albo Start w
+     WinTunePro 19 lista Pasek zadań i Start → Przywróć pasek lub Start ma
+     pozycję „WinTunePro 19”. Po YES obecny układ jest zapisany jako nowa
+     kopia, a stary wraca po ponownym zalogowaniu.
+   - Kolejka wydruku (RC4-07): drukarka offline, wydruk, usuń zadanie, aż
+     ma stan „Usuwanie – błąd”. Renowacja proponuje naprawę kolejki i po
+     niej kolejka jest pusta.
+   - Teksty (RC4-08): wynik konsoli classic (Debloat, Renowacja) ma polskie
+     znaki; Naprawa → Przegląd Windows Update opisuje usługi po polsku.
+
+Błędy zgłaszaj w GitHub Issues (szablon „Zgłoszenie błędu”). Podaj ID
+z docs/AUDIT-CHANGES.json, wersję WinTunePro, kompilację Windows,
+wersję językową, typ konta, kroki, faktyczny wynik i ścieżkę do raportu.
+Raport zdrowia usuwa nazwę użytkownika i komputera, SID, MAC, IP i numery
+seryjne; pełna karta specyfikacji może zawierać identyfikatory sprzętu.

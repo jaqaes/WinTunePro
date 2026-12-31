@@ -1,0 +1,29 @@
+{
+  "blockedActionIds": [],
+  "protectedServices": [
+    "wuauserv",
+    "BITS",
+    "cryptsvc",
+    "trustedinstaller",
+    "WinDefend",
+    "SecurityHealthService",
+    "WdNisSvc",
+    "AudioSrv",
+    "Audiosrv",
+    "Dhcpcsvc",
+    "Dhcp",
+    "Dnscache",
+    "NlaSvc",
+    "netprofm",
+    "EventLog",
+    "PlugPlay",
+    "LanmanWorkstation",
+    "LanmanServer",
+    "RpcSs",
+    "DcomLaunch"
+  ],
+  "notes": [
+    "Protected services are blocked even if a future profile or action catalog tries to modify them.",
+    "Core Windows Update, Defender, networking, audio, RPC and servicing components are guardrailed."
+  ]
+}

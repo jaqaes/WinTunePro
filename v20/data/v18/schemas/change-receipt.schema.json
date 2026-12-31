@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WinTunePro v18 Change Receipt",
+  "type": "object",
+  "required": [
+    "SchemaVersion",
+    "GeneratedAt",
+    "Mode",
+    "Summary",
+    "NotTouched"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "type": "string"
+    },
+    "GeneratedAt": {
+      "type": "string"
+    },
+    "Mode": {
+      "const": "ChangeReceipt"
+    },
+    "Source": {
+      "type": "string"
+    },
+    "SessionId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "Path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "JournalPath": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "PlanPath": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "RecommendationPath": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "Summary": {
+      "type": "object"
+    },
+    "ChangedByType": {
+      "type": "object"
+    },
+    "ChangedByCategory": {
+      "type": "object"
+    },
+    "ChangedActionId": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "SkippedSample": {
+      "type": "array"
+    },
+    "FailedSample": {
+      "type": "array"
+    },
+    "NotTouched": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ClaimBoundary": {
+      "type": "string"
+    },
+    "TextSummary": {
+      "type": "string"
+    }
+  }
+}

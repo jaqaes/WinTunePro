@@ -1,0 +1,175 @@
+{
+  "actions": [
+    {
+      "id": "dns.google",
+      "type": "dns",
+      "category": "network",
+      "risk": "medium",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "user-choice",
+        "network",
+        "dns"
+      ],
+      "description": "Set DNS on active physical adapters to Google servers selected explicitly by the user.",
+      "targets": [
+        {
+          "scope": "PhysicalUp",
+          "provider": "Google",
+          "serverAddresses": [
+            "8.8.8.8",
+            "8.8.4.4",
+            "2001:4860:4860::8888",
+            "2001:4860:4860::8844"
+          ]
+        }
+      ],
+      "verify": [
+        {
+          "scope": "PhysicalUp",
+          "serverAddresses": [
+            "8.8.8.8",
+            "8.8.4.4",
+            "2001:4860:4860::8888",
+            "2001:4860:4860::8844"
+          ]
+        }
+      ],
+      "title": {
+        "pl": "DNS Google",
+        "en": "Google DNS"
+      },
+      "userText": {
+        "pl": "Ustawia na aktywnych kartach fizycznych serwery DNS Google wybrane przez użytkownika. Rollback przywraca poprzednie ustawienia.",
+        "en": "Sets Google DNS servers on active physical adapters as selected by the user. Rollback restores the previous settings."
+      },
+      "impactClass": "latency",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "dns.cloudflare",
+      "type": "dns",
+      "category": "network",
+      "risk": "medium",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "user-choice",
+        "network",
+        "dns"
+      ],
+      "description": "Set DNS on active physical adapters to Cloudflare servers selected explicitly by the user.",
+      "targets": [
+        {
+          "scope": "PhysicalUp",
+          "provider": "Cloudflare",
+          "serverAddresses": [
+            "1.1.1.1",
+            "1.0.0.1",
+            "2606:4700:4700::1111",
+            "2606:4700:4700::1001"
+          ]
+        }
+      ],
+      "verify": [
+        {
+          "scope": "PhysicalUp",
+          "serverAddresses": [
+            "1.1.1.1",
+            "1.0.0.1",
+            "2606:4700:4700::1111",
+            "2606:4700:4700::1001"
+          ]
+        }
+      ],
+      "title": {
+        "pl": "DNS Cloudflare",
+        "en": "Cloudflare DNS"
+      },
+      "userText": {
+        "pl": "Ustawia na aktywnych kartach fizycznych serwery DNS Cloudflare wybrane przez użytkownika. Rollback przywraca poprzednie ustawienia.",
+        "en": "Sets Cloudflare DNS servers on active physical adapters as selected by the user. Rollback restores the previous settings."
+      },
+      "impactClass": "latency",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "dns.quad9",
+      "type": "dns",
+      "category": "network",
+      "risk": "medium",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "user-choice",
+        "network",
+        "dns"
+      ],
+      "description": "Set DNS on active physical adapters to Quad9 servers selected explicitly by the user.",
+      "targets": [
+        {
+          "scope": "PhysicalUp",
+          "provider": "Quad9",
+          "serverAddresses": [
+            "9.9.9.9",
+            "149.112.112.112",
+            "2620:fe::fe",
+            "2620:fe::9"
+          ]
+        }
+      ],
+      "verify": [
+        {
+          "scope": "PhysicalUp",
+          "serverAddresses": [
+            "9.9.9.9",
+            "149.112.112.112",
+            "2620:fe::fe",
+            "2620:fe::9"
+          ]
+        }
+      ],
+      "title": {
+        "pl": "DNS Quad9",
+        "en": "Quad9 DNS"
+      },
+      "userText": {
+        "pl": "Ustawia na aktywnych kartach fizycznych serwery DNS Quad9 wybrane przez użytkownika. Rollback przywraca poprzednie ustawienia.",
+        "en": "Sets Quad9 DNS servers on active physical adapters as selected by the user. Rollback restores the previous settings."
+      },
+      "impactClass": "latency",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    }
+  ]
+}

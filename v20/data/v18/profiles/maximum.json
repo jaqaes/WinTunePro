@@ -1,0 +1,27 @@
+{
+  "name": "maximum",
+  "description": "Maximum reversible profile: the broadest guarded set of supported performance, privacy, background and power actions. Destructive and manual-only actions remain excluded.",
+  "maxRisk": "medium",
+  "includeTags": [
+    "safe",
+    "gaming",
+    "performance",
+    "privacy",
+    "background",
+    "lowend",
+    "power",
+    "telemetry",
+    "consumer-features",
+    "ultra-performance"
+  ],
+  "excludeTags": [
+    "appx-removal",
+    "security-lowering",
+    "experimental",
+    "repair",
+    "manual"
+  ],
+  "allowedRollback": [
+    "full"
+  ]
+}

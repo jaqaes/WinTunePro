@@ -1,0 +1,183 @@
+{
+    "v18List":  [
+                    {
+                        "SessionId":  "20260711-000958-selective-apply-laptop-gaming-safe-a0c7a9d9",
+                        "Damaged":  false,
+                        "Profile":  "laptop-gaming-safe",
+                        "PreviewOnly":  false,
+                        "RollbackableCount":  0,
+                        "Total":  6
+                    },
+                    {
+                        "SessionId":  "20260713-183352-selective-apply-maximum-2bb2a66c",
+                        "Damaged":  false,
+                        "Profile":  "maximum",
+                        "PreviewOnly":  false,
+                        "RollbackableCount":  0,
+                        "Total":  22
+                    },
+                    {
+                        "SessionId":  "20260728-195634-selective-apply-balanced-1efe89a5",
+                        "Damaged":  false,
+                        "Profile":  "balanced",
+                        "PreviewOnly":  false,
+                        "RollbackableCount":  7,
+                        "Total":  18
+                    },
+                    {
+                        "SessionId":  "20260908-221503-selective-apply-gaming-laptop-e4646c7d",
+                        "Damaged":  false,
+                        "Profile":  "gaming-laptop",
+                        "PreviewOnly":  false,
+                        "RollbackableCount":  1,
+                        "Total":  10
+                    },
+                    {
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "Damaged":  false,
+                        "Profile":  "safe",
+                        "PreviewOnly":  false,
+                        "RollbackableCount":  1,
+                        "Total":  16
+                    }
+                ],
+    "v18Entries":  {
+                       "20260711-000958-selective-apply-laptop-gaming-safe-a0c7a9d9":  [
+                                                                                           "dns.google|dns|Verified|RolledBack",
+                                                                                           "dns.cloudflare|dns|Skipped|NotRun",
+                                                                                           "dns.quad9|dns|Skipped|NotRun",
+                                                                                           "gaming.disable_game_dvr_enabled|registry|Skipped|NotRun",
+                                                                                           "gaming.disable_app_capture|registry|Skipped|NotRun",
+                                                                                           "service.wsearch.manual|service|Verified|RolledBack"
+                                                                                       ],
+                       "20260713-183352-selective-apply-maximum-2bb2a66c":  [
+                                                                                "dns.google|dns|Skipped|NotRun",
+                                                                                "power.use_high_performance|power|Verified|RolledBack",
+                                                                                "gaming.disable_game_dvr_enabled|registry|Skipped|NotRun",
+                                                                                "gaming.disable_app_capture|registry|Skipped|NotRun",
+                                                                                "privacy.disable_tailored_experiences|registry|Skipped|NotRun",
+                                                                                "privacy.disable_advertising_id|registry|Skipped|NotRun",
+                                                                                "privacy.disable_subscribed_content_338388|registry|Skipped|NotRun",
+                                                                                "privacy.telemetry_security_level|registry|Verified|RolledBack",
+                                                                                "privacy.disable_content_delivery_silent_apps|registry|Skipped|NotRun",
+                                                                                "privacy.disable_content_delivery_soft_landing|registry|Skipped|NotRun",
+                                                                                "privacy.disable_system_pane_suggestions|registry|Skipped|NotRun",
+                                                                                "privacy.disable_lock_screen_overlay_suggestions|registry|Skipped|NotRun",
+                                                                                "service.diagtrack.manual|service|Skipped|NotRun",
+                                                                                "service.dmwappushservice.manual|service|Skipped|NotRun",
+                                                                                "service.wsearch.manual|service|Verified|RolledBack",
+                                                                                "service.wersvc.manual|service|Skipped|NotRun",
+                                                                                "service.xboxgipsvc.manual|service|Skipped|NotRun",
+                                                                                "service.xblauthmanager.manual|service|Skipped|NotRun",
+                                                                                "task.disable_compat_appraiser|scheduledTask|Skipped|NotRun",
+                                                                                "task.disable_programdataupdater|scheduledTask|Skipped|NotRun",
+                                                                                "task.disable_customer_experience_consolidator|scheduledTask|Skipped|NotRun",
+                                                                                "task.disable_disk_diagnostic_collector|scheduledTask|Skipped|NotRun"
+                                                                            ],
+                       "20260728-195634-selective-apply-balanced-1efe89a5":  [
+                                                                                 "dns.google|dns|Skipped|NotRun",
+                                                                                 "gaming.disable_game_dvr_enabled|registry|Skipped|NotRun",
+                                                                                 "gaming.disable_app_capture|registry|Skipped|NotRun",
+                                                                                 "privacy.disable_tailored_experiences|registry|Verified|NotRun",
+                                                                                 "privacy.disable_advertising_id|registry|Verified|NotRun",
+                                                                                 "privacy.disable_subscribed_content_338388|registry|Skipped|NotRun",
+                                                                                 "privacy.telemetry_security_level|registry|Verified|NotRun",
+                                                                                 "privacy.disable_content_delivery_silent_apps|registry|Skipped|NotRun",
+                                                                                 "privacy.disable_content_delivery_soft_landing|registry|Skipped|NotRun",
+                                                                                 "privacy.disable_system_pane_suggestions|registry|Skipped|NotRun",
+                                                                                 "privacy.disable_lock_screen_overlay_suggestions|registry|Verified|NotRun",
+                                                                                 "service.diagtrack.manual|service|Verified|NotRun",
+                                                                                 "service.dmwappushservice.manual|service|Skipped|NotRun",
+                                                                                 "service.wersvc.manual|service|Skipped|NotRun",
+                                                                                 "task.disable_compat_appraiser|scheduledTask|Skipped|NotRun",
+                                                                                 "task.disable_programdataupdater|scheduledTask|Skipped|NotRun",
+                                                                                 "task.disable_customer_experience_consolidator|scheduledTask|Verified|NotRun",
+                                                                                 "task.disable_disk_diagnostic_collector|scheduledTask|Verified|NotRun"
+                                                                             ],
+                       "20260908-221503-selective-apply-gaming-laptop-e4646c7d":  [
+                                                                                      "dns.google|dns|Skipped|NotRun",
+                                                                                      "power.use_high_performance|power|Verified|NotRun",
+                                                                                      "gaming.disable_game_dvr_enabled|registry|Skipped|NotRun",
+                                                                                      "gaming.disable_app_capture|registry|Skipped|NotRun",
+                                                                                      "privacy.disable_advertising_id|registry|Skipped|NotRun",
+                                                                                      "privacy.disable_subscribed_content_338388|registry|Skipped|NotRun",
+                                                                                      "privacy.disable_content_delivery_silent_apps|registry|Skipped|NotRun",
+                                                                                      "privacy.disable_content_delivery_soft_landing|registry|Skipped|NotRun",
+                                                                                      "privacy.disable_system_pane_suggestions|registry|Skipped|NotRun",
+                                                                                      "privacy.disable_lock_screen_overlay_suggestions|registry|Skipped|NotRun"
+                                                                                  ],
+                       "20261119-232649-selective-apply-safe-e4a78304":  [
+                                                                             "dns.google|dns|Skipped|NotRun",
+                                                                             "gaming.disable_game_dvr_enabled|registry|Skipped|NotRun",
+                                                                             "gaming.disable_app_capture|registry|Skipped|NotRun",
+                                                                             "privacy.disable_tailored_experiences|registry|Skipped|NotRun",
+                                                                             "privacy.disable_advertising_id|registry|Skipped|NotRun",
+                                                                             "privacy.disable_subscribed_content_338388|registry|Skipped|NotRun",
+                                                                             "privacy.disable_content_delivery_silent_apps|registry|Skipped|NotRun",
+                                                                             "privacy.disable_content_delivery_soft_landing|registry|Skipped|NotRun",
+                                                                             "privacy.disable_system_pane_suggestions|registry|Skipped|NotRun",
+                                                                             "service.diagtrack.manual|service|Skipped|NotRun",
+                                                                             "service.wsearch.manual|service|Verified|NotRun",
+                                                                             "service.wersvc.manual|service|Skipped|NotRun",
+                                                                             "task.disable_compat_appraiser|scheduledTask|Skipped|NotRun",
+                                                                             "task.disable_programdataupdater|scheduledTask|Skipped|NotRun",
+                                                                             "task.disable_customer_experience_consolidator|scheduledTask|Skipped|NotRun",
+                                                                             "task.disable_disk_diagnostic_collector|scheduledTask|Skipped|NotRun"
+                                                                         ]
+                   },
+    "v18Trusted":  5,
+    "historyLocal":  [
+                         "20260711-000958-selective-apply-laptop-gaming-safe-a0c7a9d9",
+                         "20260713-183352-selective-apply-maximum-2bb2a66c",
+                         "20260728-195634-selective-apply-balanced-1efe89a5",
+                         "20260908-221503-selective-apply-gaming-laptop-e4646c7d",
+                         "20261119-232649-selective-apply-safe-e4a78304"
+                     ],
+    "historyOpenItems":  [
+                             "privacy.disable_advertising_id",
+                             "privacy.disable_lock_screen_overlay_suggestions",
+                             "privacy.disable_tailored_experiences",
+                             "privacy.telemetry_security_level",
+                             "service.diagtrack.manual",
+                             "task.disable_customer_experience_consolidator",
+                             "task.disable_disk_diagnostic_collector"
+                         ],
+    "v18RegistryUndo":  [
+                            "True:True:1",
+                            "False:True:absent"
+                        ],
+    "v18AfterWrite":  {
+                          "Damaged":  false,
+                          "RollbackableCount":  6
+                      },
+    "gameSession":  {
+                        "State":  "open",
+                        "Changes":  [
+                                        "priority:Normal:verified"
+                                    ]
+                    },
+    "debloatCounts":  {
+                          "ServiceStartup":  23,
+                          "StoppedServices":  21,
+                          "DisabledTasks":  14,
+                          "Registry":  4,
+                          "RunEntries":  1,
+                          "StartupFiles":  0,
+                          "RemovedAppx":  0,
+                          "Total":  63
+                      },
+    "classic":  [
+                    {
+                        "SessionId":  "20261201_120000_000_c0ffee01",
+                        "Mode":  "Hardening",
+                        "Modules":  [
+                                        "Registry",
+                                        "Services",
+                                        "Hardening"
+                                    ]
+                    }
+                ],
+    "wtp20Journal":  [
+                         "2fac8d51-492e-4bf5-b9b8-638d96a9e7fd|not-executed|not-required"
+                     ]
+}

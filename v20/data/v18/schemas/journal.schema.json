@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WinTunePro v18 transaction journal",
+  "type": "object",
+  "required": [
+    "SchemaVersion",
+    "SessionId",
+    "CreatedAt",
+    "UpdatedAt",
+    "Entries",
+    "Summary"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "type": "string"
+    },
+    "SessionId": {
+      "type": "string"
+    },
+    "Profile": {
+      "type": "string"
+    },
+    "CreatedAt": {
+      "type": "string"
+    },
+    "UpdatedAt": {
+      "type": "string"
+    },
+    "Entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "EntryId",
+          "SessionId",
+          "ActionId",
+          "Type",
+          "ApplyStatus",
+          "VerifyStatus",
+          "RollbackStatus",
+          "BeforeState",
+          "DesiredState",
+          "RollbackAt",
+          "RollbackError"
+        ],
+        "properties": {
+          "EntryId": {
+            "type": "string"
+          },
+          "SessionId": {
+            "type": "string"
+          },
+          "ActionId": {
+            "type": "string"
+          },
+          "Type": {
+            "type": "string"
+          },
+          "Category": {
+            "type": "string"
+          },
+          "Risk": {
+            "type": "string"
+          },
+          "Rollback": {
+            "type": "string"
+          },
+          "RequiresRestart": {
+            "type": "boolean"
+          },
+          "StartedAt": {
+            "type": "string"
+          },
+          "CompletedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ApplyStatus": {
+            "enum": [
+              "Planned",
+              "BackedUp",
+              "Applied",
+              "PartiallyApplied",
+              "Verified",
+              "Skipped",
+              "Failed",
+              "Blocked"
+            ]
+          },
+          "VerifyStatus": {
+            "enum": [
+              "NotRun",
+              "Verified",
+              "VerifyFailed"
+            ]
+          },
+          "RollbackStatus": {
+            "enum": [
+              "NotRun",
+              "RolledBack",
+              "RollbackFailed"
+            ]
+          },
+          "BeforeState": {},
+          "DesiredState": {},
+          "AfterState": {},
+          "Error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "RollbackAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "RollbackError": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "Summary": {
+      "type": "object"
+    }
+  }
+}

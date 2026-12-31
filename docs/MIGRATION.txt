@@ -1,0 +1,131 @@
+﻿WinTunePro 19.0.0 → 20.0.0
+Poniżej opisano etapy migracji. Zmiany do etapu 2 opisuje ULTIMATE.md, zmiany etapu 3
+i etapu 4 (pozycje RC3-*, RC4-*, A01–A11) rejestr AUDIT-CHANGES.json.
+Wyjątki i testy zawiera AUDIT-CHANGES.json.
+
+Paczka ma jeden stos. Folder v20\Components (kopia v19) i konsola v19
+(Centrum, v20\Console.ps1) zostały usunięte. Funkcje v19 używane przez okno
+działają z v20\classic i modułów v20.
+
+Okno odzyskało funkcje, których wcześniej brakowało:
+- ręczny Debloat z poziomami i zestawami Safe, Gaming, Minimal;
+- prowadzoną naprawę Renovation 2.0 (Basic, Auto, Follow-me) oraz
+  sprawdzanie i naprawy obrazu DISM/SFC w PowerLab;
+- dodatkowe grupy usług producentów (OEM) z opisami;
+- pomiar łącza pod obciążeniem (bufferbloat) i kontrolę dryfu ustawień;
+- receptury i akcje na wpisach historii w Bibliotece;
+- porównanie dowolnych dwóch zapisanych sesji;
+- zarządzanie Fast Startup;
+- pomoc kontekstową każdej strony i datę/ID werdyktu (UX-04).
+
+Stare kopie paska i menu Start z v19. Pliki taskband_before.reg
+i start2.bin.bak z folderu ProgramData\WinTunePro-State-v18\Legacy\<sesja>\
+Backups\Shell pojawiają się na liście „Przywróć pasek lub Start” z dopiskiem
+„WinTunePro 19”. Warunki: manifest sesji v19 wskazuje ten plik i to samo
+konto Windows, plik należy do administratora, SYSTEM albo tego konta, a jego
+zawartość przechodzi kontrolę (z kopii paska brane są tylko wartości
+Favorites, FavoritesResolve i FavoritesVersion). Po wyborze program zamienia
+plik na zwykłą kopię v20, zapisuje obecny układ jako osobną kopię i dopiero
+wtedy przywraca. Plik startlayout_before.xml (Windows 10) nie jest oferowany:
+Windows stosuje taki układ tylko do nowych profili. Zostaje na dysku.
+
+Funkcje centrum inżynierskiego v19 usunięte świadomie
+[15] Kontrola wydania. Sprawdzała paczkę przed wydaniem. Zastępstwo: przy
+     każdym starcie program sprawdza sumy SHA-256 plików, które uruchamia
+     (folder v20 i pliki uruchomieniowe; dokumenty sprawdza kontrola
+     wydania), a testerzy uruchamiają Test-WinTunePro.bat (pełny zestaw
+     testów Run-Tests.ps1).
+[20] Kreator profilu. Tworzył plik JSON profilu do ręcznego skopiowania.
+     Zastępstwo: wybór pojedynczych działań w planie na stronie Optymalizacja,
+     receptury na stronie Historia oraz profile gier na stronie Tryb gry.
+[22] Tryb sesji wydajności. Zastępstwo: sesja gry na stronie Tryb gry (start
+     i zakończenie z cofnięciem) oraz Debloat czasowy na 30, 60 lub 120 minut
+     z zaplanowanym przywróceniem.
+[24] Zaawansowane odzyskiwanie. Zastępstwo: strona Odzyskiwanie (jedna oś
+     zmian z cofaniem pojedynczych wpisów, folder, raport i identyfikator przy
+     wpisie, centrum aplikacji Appx, zapis planu odzyskiwania) oraz konsola
+     awaryjna Recovery-WinTunePro.bat poza oknem.
+Pozostałe pozycje tego centrum przeniesiono: [17] Otwórz folder sesji →
+przyciski przy wpisie historii (RC4-05), [19] Centrum reinstalacji Appx →
+centrum Appx na stronie Odzyskiwanie (RC4-02), [28] Napraw stare wpisy
+autostartu → przycisk „Napraw stary autostart WinTunePro 19” na stronie
+Debloat (RC4-03).
+
+Przywracanie aplikacji Appx (RC4-02)
+- automatycznie: aplikacje z otwartego dziennika Debloat tego konta; wraca
+  je przywrócenie Debloat (przycisk „Przywróć automatycznie”);
+- ręcznie: aplikacje, które przy wcześniejszym przywróceniu Windows oznaczył
+  jako do ręcznej instalacji; przy każdej jest przycisk otwierający jej stronę
+  w Sklepie Microsoft;
+- „Sprawdź ponownie” odczytuje, które aplikacje są już zainstalowane.
+
+Układ okna v20
+Okno ma jedną kolumnę stron po lewej i treść strony po prawej. Pierwsza grupa:
+Pulpit, Analiza, Smart, Optymalizacja, System, Naprawa, Plany zasilania,
+Pomiary, Raporty. Pod nagłówkiem „Więcej”: Tryb gry, Benchmark,
+Odzyskiwanie. Grupa „Narzędzia systemowe” z wersji 19: Specyfikacja, Debloat,
+Prywatność, Start Windows, Producent PC, Pasek zadań i Start, Programy,
+Harmonogram, Historia, Ochrona, Nowe konto, Kopia folderów, Polecenia,
+Przyczyny. Na końcu Ustawienia i Inżynier. Na dole okna pasek stanu pokazuje
+trwającą operację, jej krok i czas; przy dłuższych operacjach (Debloat,
+Renowacja) jest przycisk „Zatrzymaj po tym kroku” (RC4-01). Konsola v19
+z numerowanym menu nie jest częścią paczki.
+
+Pełna kopia stanu przed usunięciem jest poza paczką (snap-v20-stack-before-mig09).
+
+V19  Ekran v20 i wywołanie
+01   Smart/Aktualny stan. Select-Wtp20SmartProfile i plan Guarded.
+     Analiza → Pełna analiza adaptacyjna używa silnika v18.
+02   Optymalizacja. Wspólna mapa profili, DNS i indeksowanie. Plan, wybór
+     działań i wynik z Invoke-Wtp18Apply. Profile specjalne: wybór w oknie.
+03   Odzyskiwanie. Sesje Guarded i klasyczne, wybór pojedynczej akcji Guarded,
+     raport HTML i cofanie odpowiedniego dziennika. Osobne dzienniki gier i zasilania.
+04   Naprawa. Przegląd, sprawdzanie obrazu i naprawy DISM/SFC w PowerLab.
+     Renovation 2.0: diagnoza i naprawa wybranych znalezisk (Basic, Auto, Follow-me).
+05   Plany zasilania. Eksport, import wielu .pow, własny schemat i osobna
+     aktywacja. Zapis AC/DC używa weryfikacji v19. Usuwanie chroni aktywny
+     plan. Reset fabryczny wymaga kompletnej kopii i punktu przywracania.
+     Import dodaje schematy. Użytkownik wybiera aktywację osobno.
+06   Harmonogram. Stan zadania, instalacja i usunięcie przez moduł Automation.
+     Instalacja zachowuje kontrolę zaufania ścieżki i hosta z v19.
+07   Programy. Wybór i podgląd paczki JSON, eksport i import winget.
+     Instalacja może być częściowa i nie ma automatycznego cofania.
+08   Polecenia. Lokalny host głosowy i tryb tekstowy, słowo YES przy zapisie.
+09   Biblioteka. Receptury (wbudowana, v20 i v19 tylko do odczytu) i akcje
+     na wpisach; receptura wypełnia wybór na stronie Optymalizacja.
+10   Prywatność. Wybór pozycji, oryginalna operacja i cofnięcie przy błędzie.
+     Sesja do odtworzenia w Odzyskiwaniu → sesje klasyczne.
+11   Przyczyny. Invoke-RootCauseEngine z v19.
+12   Raporty. Próbki i porównanie v20, raport HTML sesji Guarded, porównanie
+     dowolnych dwóch zapisanych sesji w Bibliotece.
+13   Debloat. Oryginalny wykonawca, wybór trwałości i poziomu, udokumentowany
+     zapis przed zmianą, przywracanie. Appx i import katalogu w trybie
+     Zaawansowanym. Osobny tryb czasowy obejmuje wybrane usługi na 30,
+     60 lub 120 minut, z zaplanowanym przywróceniem i opcją ręczną.
+14   Specyfikacja. Export-DeviceSpec i okno zapisu TXT na Pulpicie, PL lub EN.
+15   Rozruch. Czasy ze zdarzenia 100 i zdarzenia opóźnień z grupy 101–110.
+     Fast Startup przełącza przycisk na stronie Rozruch; cofniesz go w Debloat.
+16   Ochrona. Recommended, Strict oraz włączenie i wyłączenie VBS
+     przez funkcje v19. Podgląd i cofanie korzystają z planu i dziennika.
+17   Producent. Wybór usług z listy OEM, cofanie przez dziennik Debloat.
+18   Nowe konta. Odczyt gotowości Sysprep oraz zapis i przywrócenie Default.
+     Program nie uruchamia sysprep.exe.
+19   Kopia. Manifest v19, kopia plików i odtworzenie zapisanej kopii.
+     Mapa źródeł i celów jest widoczna przed zgodą.
+20   Powłoka. Każdy reset ma wybieraną kopię. Czyszczenie historii jest
+     nieodwracalne. Stare kopie z v19 przechodzą kontrolę i import.
+21   Ustawienia. PL/EN, motyw i klawiatura. Pełny audyt dostępności otwarty.
+22   Biblioteka. Autotest Quick, Full, ParserOnly oraz raport.
+23   Inżynier. Przełącznik otwiera dodatkowe opcje w oknie v20.
+     Gry działają w sesji pulpitu.
+24/G Gry i pomiary. Procesy, sesja, profile ośmiu gier, odczyty, nagrania
+     FPS z ID sesji, porównanie i bufferbloat. Dryf ustawień wykrywa F-02.
+B/L  Przyciski i opisy PL/EN. Pomoc kontekstowa jest na każdej stronie.
+
+Sprawdzenie poza tym hostem
+Wykonanie i cofanie operacji systemowych wymaga próby na odtwarzalnym
+Windowsie. Zweryfikuj na standardowym koncie, na koncie administratora,
+przy anulowaniu UAC i przy podaniu danych innego administratora.
+Proces administratora wykonuje zmiany całego komputera. Operacje
+dotyczące profilu wymagają właściwego konta. Paczka nie ma podpisu wydawcy.
+Co sprawdzono, a czego nie, podaje TEST-RESULTS.txt.

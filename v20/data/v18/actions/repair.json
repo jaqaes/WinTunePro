@@ -1,0 +1,301 @@
+{
+  "actions": [
+    {
+      "id": "repair.windows_update_guard",
+      "type": "repairRecipe",
+      "category": "repair",
+      "risk": "low",
+      "rollback": "none",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "manualOnly": false,
+      "tags": [
+        "repair",
+        "windows-update",
+        "guard",
+        "readonly"
+      ],
+      "description": "Read-only Windows Update Guard precheck. It detects pending reboot, core service state and selected update policies.",
+      "targets": [
+        {
+          "recipe": "windowsUpdateGuard",
+          "mode": "scanOnly"
+        }
+      ],
+      "verify": [
+        {
+          "recipe": "windowsUpdateGuard",
+          "state": "reported"
+        }
+      ],
+      "title": {
+        "pl": "Kontrola Windows Update",
+        "en": "Windows Update check"
+      },
+      "userText": {
+        "pl": "Tylko odczyt: sprawdza oczekujący restart, stan usług i wybrane polityki aktualizacji. Nie zmienia systemu.",
+        "en": "Read-only: checks pending reboot, service state and selected update policies. It does not change the system."
+      },
+      "impactClass": "none-measured",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "repair.windows_update_service_restart",
+      "type": "repairRecipe",
+      "category": "repair",
+      "risk": "medium",
+      "rollback": "manual",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "manualOnly": false,
+      "tags": [
+        "repair",
+        "windows-update",
+        "services",
+        "guarded"
+      ],
+      "description": "Guarded restart/start of selected Windows Update services. No cache deletion and no SoftwareDistribution/Catroot2 rename in the guarded repair flow.",
+      "targets": [
+        {
+          "recipe": "windowsUpdateServiceRestart",
+          "services": [
+            "wuauserv",
+            "bits",
+            "cryptsvc"
+          ]
+        }
+      ],
+      "verify": [
+        {
+          "recipe": "windowsUpdateServiceRestart",
+          "servicesExist": true,
+          "notDisabled": true
+        }
+      ],
+      "title": {
+        "pl": "Restart usług Windows Update",
+        "en": "Restart Windows Update services"
+      },
+      "userText": {
+        "pl": "Nadzorowany restart lub uruchomienie wybranych usług Windows Update. Bez usuwania pamięci podręcznej i bez zmiany nazw SoftwareDistribution/Catroot2.",
+        "en": "Guarded restart or start of selected Windows Update services. No cache deletion and no SoftwareDistribution/Catroot2 rename."
+      },
+      "impactClass": "none-measured",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "repair.microsoft_store_manual",
+      "type": "repairRecipe",
+      "category": "repair",
+      "risk": "medium",
+      "rollback": "manual",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "manualOnly": true,
+      "tags": [
+        "repair",
+        "store",
+        "manual"
+      ],
+      "description": "Microsoft Store repair placeholder. The guarded repair flow documents the recipe but does not automatically run wsreset/Appx re-registration.",
+      "targets": [
+        {
+          "recipe": "microsoftStoreManual",
+          "manualCommand": "wsreset.exe"
+        }
+      ],
+      "verify": [
+        {
+          "recipe": "microsoftStoreManual",
+          "state": "manual"
+        }
+      ],
+      "title": {
+        "pl": "Naprawa Sklepu Microsoft",
+        "en": "Microsoft Store repair"
+      },
+      "userText": {
+        "pl": "Recepta naprawy Sklepu jest tylko dokumentowana; przepływ nadzorowany nie uruchamia automatycznie wsreset ani ponownej rejestracji Appx.",
+        "en": "The Store repair recipe is documented only; the guarded flow does not automatically run wsreset or Appx re-registration."
+      },
+      "impactClass": "none-measured",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "repair.network_stack_manual",
+      "type": "repairRecipe",
+      "category": "repair",
+      "risk": "medium",
+      "rollback": "manual",
+      "requiresRestart": true,
+      "requiresConsent": true,
+      "manualOnly": true,
+      "tags": [
+        "repair",
+        "network",
+        "manual"
+      ],
+      "description": "Network stack repair placeholder. The guarded repair flow records the recipe but does not automatically run netsh resets.",
+      "targets": [
+        {
+          "recipe": "networkStackManual",
+          "manualCommands": [
+            "ipconfig /flushdns",
+            "netsh winsock reset",
+            "netsh int ip reset"
+          ]
+        }
+      ],
+      "verify": [
+        {
+          "recipe": "networkStackManual",
+          "state": "manual"
+        }
+      ],
+      "title": {
+        "pl": "Naprawa stosu sieciowego",
+        "en": "Network stack repair"
+      },
+      "userText": {
+        "pl": "Recepta naprawy sieci jest tylko dokumentowana; przepływ nadzorowany nie uruchamia automatycznie resetów netsh.",
+        "en": "The network repair recipe is documented only; the guarded flow does not automatically run netsh resets."
+      },
+      "impactClass": "none-measured",
+      "rebootRequired": true,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "repair.power_plan_sanity",
+      "type": "repairRecipe",
+      "category": "repair",
+      "risk": "low",
+      "rollback": "none",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "manualOnly": true,
+      "tags": [
+        "repair",
+        "power",
+        "readonly"
+      ],
+      "description": "Power plan sanity check. The guarded repair flow reports the active power plan; restore-defaultschemes is not executed automatically.",
+      "targets": [
+        {
+          "recipe": "powerPlanSanity",
+          "mode": "scanOnly"
+        }
+      ],
+      "verify": [
+        {
+          "recipe": "powerPlanSanity",
+          "state": "reported"
+        }
+      ],
+      "title": {
+        "pl": "Kontrola planu zasilania",
+        "en": "Power plan sanity check"
+      },
+      "userText": {
+        "pl": "Sprawdza aktywny plan zasilania. Przepływ nadzorowany nie uruchamia automatycznie restore-defaultschemes.",
+        "en": "Checks the active power plan. The guarded flow does not automatically run restore-defaultschemes."
+      },
+      "impactClass": "none-measured",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "repair.system_image_manual",
+      "type": "repairRecipe",
+      "category": "repair",
+      "risk": "medium",
+      "rollback": "manual",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "manualOnly": true,
+      "tags": [
+        "repair",
+        "dism",
+        "sfc",
+        "manual"
+      ],
+      "description": "System image repair placeholder. The guarded repair flow documents the DISM/SFC process but does not launch long-running repairs automatically.",
+      "targets": [
+        {
+          "recipe": "systemImageManual",
+          "manualCommands": [
+            "DISM /Online /Cleanup-Image /ScanHealth",
+            "sfc /scannow"
+          ]
+        }
+      ],
+      "verify": [
+        {
+          "recipe": "systemImageManual",
+          "state": "manual"
+        }
+      ],
+      "title": {
+        "pl": "Naprawa obrazu systemu",
+        "en": "System image repair"
+      },
+      "userText": {
+        "pl": "Recepta DISM/SFC jest tylko dokumentowana; przepływ nadzorowany nie uruchamia automatycznie długotrwałych napraw.",
+        "en": "The DISM/SFC recipe is documented only; the guarded flow does not automatically launch long-running repairs."
+      },
+      "impactClass": "none-measured",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WinTunePro v18 mode plan",
+  "type": "object",
+  "required": [
+    "SchemaVersion",
+    "GeneratedAt",
+    "Mode",
+    "Profile",
+    "Plan",
+    "ModeSummary"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "type": "string"
+    },
+    "GeneratedAt": {
+      "type": "string"
+    },
+    "Mode": {
+      "type": "string"
+    },
+    "Profile": {
+      "type": "string"
+    },
+    "ReadOnly": {
+      "type": "boolean"
+    },
+    "Plan": {
+      "type": "object"
+    },
+    "ModeSummary": {
+      "type": "object"
+    }
+  }
+}

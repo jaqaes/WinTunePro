@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WinTunePro v18 Post-Optimize Verdict",
+  "type": "object",
+  "required": [
+    "SchemaVersion",
+    "GeneratedAt",
+    "Mode",
+    "BeforeScan",
+    "AfterScan",
+    "Score",
+    "Improved",
+    "NeedsRestart",
+    "StillLimitsScore"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "type": "string"
+    },
+    "GeneratedAt": {
+      "type": "string"
+    },
+    "Mode": {
+      "const": "PostOptimizeVerdict"
+    },
+    "Source": {
+      "type": "string"
+    },
+    "SessionId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "Path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "BeforeScan": {
+      "type": "string"
+    },
+    "AfterScan": {
+      "type": "string"
+    },
+    "Diff": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "Journal": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "Plan": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "Score": {
+      "type": "object",
+      "required": [
+        "Before",
+        "After",
+        "Delta",
+        "Verdict",
+        "Confidence"
+      ],
+      "properties": {
+        "Before": {
+          "type": [
+            "integer",
+            "number"
+          ]
+        },
+        "After": {
+          "type": [
+            "integer",
+            "number"
+          ]
+        },
+        "Delta": {
+          "type": [
+            "integer",
+            "number"
+          ]
+        },
+        "GradeBefore": {
+          "type": "string"
+        },
+        "GradeAfter": {
+          "type": "string"
+        },
+        "Verdict": {
+          "type": "string"
+        },
+        "Confidence": {
+          "type": "string"
+        }
+      }
+    },
+    "CategoryScores": {
+      "type": "object"
+    },
+    "Measurement": {
+      "type": "object"
+    },
+    "JournalSummary": {
+      "type": "object"
+    },
+    "Improved": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "NeedsRestart": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "StillLimitsScore": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "Regressions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "Guidance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ConsoleSummary": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "OutputPath": {
+      "type": "string"
+    },
+    "TextOutputPath": {
+      "type": "string"
+    }
+  }
+}

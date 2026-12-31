@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WinTunePro v18 mode catalog",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "modes",
+    "guardrails"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "modes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "profile",
+          "title",
+          "category",
+          "intent",
+          "canApplyInPreview",
+          "defaultApplyTypes",
+          "blockedApplyTypes",
+          "requiresExplicitConsent"
+        ]
+      }
+    },
+    "guardrails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

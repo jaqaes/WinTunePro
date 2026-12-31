@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WinTunePro v18 Scan Diff",
+  "type": "object",
+  "required": [
+    "SchemaVersion",
+    "GeneratedAt",
+    "BeforeScan",
+    "AfterScan",
+    "Performance"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "type": "string"
+    },
+    "GeneratedAt": {
+      "type": "string"
+    },
+    "BeforeScan": {
+      "type": "string"
+    },
+    "AfterScan": {
+      "type": "string"
+    },
+    "Performance": {
+      "type": "object"
+    },
+    "Counts": {
+      "type": "object"
+    },
+    "Notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WinTunePro v18 profile",
+  "type": "object",
+  "required": [
+    "name",
+    "maxRisk",
+    "includeTags",
+    "excludeTags",
+    "allowedRollback"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "maxRisk": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "experimental"
+      ]
+    },
+    "includeTags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "excludeTags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowedRollback": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "full",
+          "partial",
+          "manual",
+          "none"
+        ]
+      }
+    },
+    "description": {
+      "type": "string"
+    },
+    "excludeActions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

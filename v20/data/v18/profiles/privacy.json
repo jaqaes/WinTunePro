@@ -1,0 +1,17 @@
+{
+  "name": "privacy",
+  "description": "Privacy profile: telemetry and consumer-experience reduction with rollback metadata.",
+  "maxRisk": "medium",
+  "includeTags": [
+    "privacy",
+    "telemetry"
+  ],
+  "excludeTags": [
+    "appx-removal",
+    "security-lowering",
+    "experimental"
+  ],
+  "allowedRollback": [
+    "full"
+  ]
+}

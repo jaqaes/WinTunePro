@@ -1,0 +1,24 @@
+{
+  "name": "laptop",
+  "description": "Everyday laptop profile: conservative reversible background and consumer-feature changes that avoid forced high-performance power plans and gaming-specific actions.",
+  "maxRisk": "medium",
+  "includeTags": [
+    "safe",
+    "privacy",
+    "background",
+    "consumer-features"
+  ],
+  "excludeTags": [
+    "gaming",
+    "power",
+    "telemetry",
+    "xbox",
+    "gamebar",
+    "appx-removal",
+    "security-lowering",
+    "experimental"
+  ],
+  "allowedRollback": [
+    "full"
+  ]
+}

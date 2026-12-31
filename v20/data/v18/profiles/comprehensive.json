@@ -1,0 +1,46 @@
+{
+  "name": "comprehensive",
+  "description": "Controlled comprehensive mode. Builds one broad plan across performance, privacy, debloat and guarded repair areas while keeping high-risk/destructive items consent-gated.",
+  "modeClass": "comprehensive",
+  "maxRisk": "high",
+  "includeTags": [
+    "safe",
+    "gaming",
+    "performance",
+    "privacy",
+    "background",
+    "lowend",
+    "power",
+    "telemetry",
+    "consumer-features",
+    "ultra-debloat",
+    "appx-removal",
+    "consumer-app",
+    "xbox",
+    "gamebar",
+    "repair",
+    "windows-update",
+    "guarded",
+    "manual",
+    "readonly"
+  ],
+  "excludeTags": [
+    "security-lowering",
+    "experimental"
+  ],
+  "allowedRollback": [
+    "full",
+    "partial",
+    "manual"
+  ],
+  "requiresExplicitConsent": true,
+  "notes": [
+    "This is the replacement for a broad old-style 'do everything' flow, but it remains plan-first and consent-gated.",
+    "Appx and manual repair actions are planned, explained and marked partial/manual; the guarded v18 Apply flow does not run destructive Appx removal."
+  ],
+  "excludeActions": [
+    "appx.remove_xbox_gaming_overlay",
+    "appx.remove_xbox_app",
+    "appx.remove_gaming_app"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "19.0.0",
+  "description": "Smart Analysis Engine scoring rules. This is not AI; it is transparent rule-based profile selection.",
+  "principles": [
+    "Analyze first, do not ask the user to guess a profile before scan.",
+    "Do not recommend Maximum/Ultra just because the machine is a laptop or has many processes.",
+    "Aggressive and partial-rollback profiles stay manual or not recommended unless clear conditions are met.",
+    "Work/MDM/domain devices get conservative recommendations.",
+    "Game Pass/Xbox detection protects Xbox/Appx components from automatic debloat."
+  ],
+  "primaryCandidateProfiles": [
+    "safe",
+    "gaming",
+    "performance",
+    "privacy",
+    "ultra-performance"
+  ],
+  "manualOnlyProfiles": [
+    "ultra-debloat",
+    "comprehensive",
+    "extreme-lab"
+  ],
+  "signals": {
+    "laptop": "Prefer Safe/Performance; do not recommend Ultra Debloat.",
+    "gamePass": "Prefer Gaming-safe path; do not recommend Xbox/Appx removal.",
+    "workManaged": "Recommend Safe only; aggressive profiles not recommended.",
+    "pendingReboot": "Defer Apply/Repair until reboot.",
+    "highProcessCount": "Prefer Performance/Ultra Performance only when other guards allow it.",
+    "lowRam": "Prefer reversible cleanup; do not use low RAM alone to justify destructive debloat."
+  }
+}

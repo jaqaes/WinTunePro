@@ -1,0 +1,171 @@
+WinTunePro 20.0.0
+
+ULTIMATE Edition. Zobacz docs/ULTIMATE.md (funkcje wersji 20), docs/EXTENSIONS.md oraz docs/TEST-RESULTS.txt.
+
+Paczka niepodpisana.
+Uruchamiacz: Start-WinTunePro.bat. Wymagany host: Windows PowerShell 5.1.
+Tag: v20.0.0. Załącznik wydania: WinTunePro-20.0.0.zip.
+Sprawdzenie po pobraniu:
+  Get-FileHash .\WinTunePro-20.0.0.zip -Algorithm SHA256
+Wynik musi być równy sumie podanej w opisie tego wydania na GitHubie.
+Suma potwierdza tylko zgodność pliku; wydawcę potwierdziłby podpis cyfrowy.
+Uruchamiacz awaryjny: Recovery-WinTunePro.bat (konsola odzyskiwania,
+gdy okno się nie uruchamia).
+
+Zmiany względem etapu 3 — zewnętrzny audyt etapu 3 i testy (ID A01–A04, A11
+i RC4-10 w AUDIT-CHANGES.json):
+- A01: cofanie zmiany przerwanej awarią nie nadpisuje ustawień
+  zmienionych później; przy niezgodności zgłasza konflikt.
+- A02: konsola awaryjna pisze „Gotowe” tylko po pełnym cofnięciu;
+  w innym razie podaje przyczynę, a zmiana zostaje na liście.
+- A03: kopia zapasowa bez części plików nie jest przywracana; po
+  kopiowaniu program podaje pliki, których brakuje w profilu.
+- A04: przerwana naprawa autostartu WinTunePro 19 zostaje otwarta
+  w Historii i daje się cofnąć.
+- A11: README mówi, które pliki są sprawdzane przy starcie; suma ZIP-a
+  w opisie wydania, wydawcę potwierdza podpis; szablon zgłoszenia dla wersji 20.
+- RC4-10: nazwy planów zasilania z polskimi literami.
+- A05–A10 obejmują reguły zasilania, Debloat, konsolę, Appx, prywatność raportu i test cofania. Szczegóły w CHANGELOG.md.
+
+Zmiany względem etapu 2 — audyt inżynierski etapu 2 i plan etapu 4 (ID RC3-01–RC3-33,
+RC4-01–RC4-08 w AUDIT-CHANGES.json):
+- RC3-01–RC3-33: cofanie sesji klasycznych i Debloat, kolejka wydruku,
+  WMI, usługi Windows Update, teksty błędów, motyw i lista zmian w
+  Odzyskiwaniu (szczegóły w rejestrze).
+- RC4-01: postęp długich operacji na pasku stanu i „Zatrzymaj po tym
+  kroku” w Debloat i Renowacji.
+- RC4-02: centrum aplikacji Appx na stronie Odzyskiwanie.
+- RC4-03: naprawa starego autostartu WinTunePro 19 z kopią i cofaniem.
+- RC4-04: plan odzyskiwania na Pulpicie i konsola Recovery-WinTunePro.bat.
+- RC4-05: folder, raport i identyfikator przy wpisach historii.
+- RC4-06: stare kopie paska i Start z v19 przywracane po kontroli (zamyka A2-09).
+- RC4-07: kolejka wydruku w stanie „Usuwanie – błąd” do naprawy.
+- RC4-08: bez surowych wyjątków w oknie, polskie znaki w starych
+  komunikatach, przegląd Windows Update po polsku.
+- Lista funkcji centrum inżynierskiego v19 usuniętych świadomie, z
+  zastępstwami, oraz opis układu okna: docs/MIGRATION.txt.
+
+Zmiany względem etapu 1 — zgłoszenia z prób (ID RC2-01–RC2-13, szczegóły:
+docs/ULTIMATE.md i AUDIT-CHANGES.json):
+- Plan zasilania jednym kliknięciem, jak w v19; Przywróć wraca do planu
+  sprzed ostatniej zmiany (RC2-08).
+- Ocena stała między analizami (RC2-01); mniej pracy w tle (RC2-04).
+- Kopiowanie każdego tekstu i otwieranie ścieżek w Eksploratorze
+  (RC2-02, RC2-03); ciemny motyw bez białych elementów (RC2-06, RC2-13).
+- Debloat pokazuje stan dziennika i potwierdzone zmiany (RC2-05);
+  Minimum CPU do wyboru (RC2-07).
+- Przyczyny i Renowacja nie biorą własnego Debloat za obcy debloater
+  (RC2-09); strona Pasek zadań i Start (RC2-10); jedna historia zmian
+  w Odzyskiwaniu (RC2-11); szybka lista programów (RC2-12).
+
+Ultimate Edition (szczegóły: docs/ULTIMATE.md):
+- Bezpieczeństwo: punkt przywracania z limitem Windows
+  (U15-RP), właściciel pulpitu po UAC (U15-UAC), porównanie stanu przed
+  cofnięciem (U15-DRIFT), sesja gry pod blokadą (U15-GAME), Ultra tylko
+  w szablonach usług (U15-ULTRA), przerwanie Debloat po błędzie
+  (U15-PART), porównanie stanu po restarcie (U15-CHECK).
+- Architektura: wspólny zapis dowodów przed / cel / odczyt /
+  weryfikacja (U16-TX), węższe profile (U16-PROFILES), fokus, nazwy dla
+  czytników ekranu, F6 i skala Ctrl + / − / 0 (U16-UI).
+- Smart Optimize 2.0 z pomiarami, porównaniem CSV PresentMon
+  i historią eksperymentów (U17-LAB).
+- Automation 2.0 — reguły planu zasilania dla programów i gier,
+  AC/bateria, obciążenie CPU/GPU/RAM, dni i godziny, priorytety,
+  konflikty, histereza, przywracanie i historia (U18-RULES).
+- Extension Manager — deklaratywne rozszerzenia JSON z
+  profilami i recepturami, paczka z SHA-256, uprawnienia, wersje,
+  dokumentacja docs/EXTENSIONS.md; bez wykonywania kodu (U19-EXT).
+- Po przerwanym Debloat okno od razu proponuje cofnięcie (U15-PART);
+  dziennik Debloat i pozostałe operacje classic mają wspólny zapis
+  dowodów (U16-TX); test okna sprawdza, że każdy z 258 przycisków ma
+  akcję (RC-BUTTONS); brakujące tłumaczenie elevated_worker_no_result;
+  napisy wersji w oknie. Rejestr: 0 pozycji partial.
+
+Debloat i zgodność (ID w AUDIT-CHANGES.json):
+- Debloat robi to, co widać: Maksymalny i Ultra ustawiają usługi z listy
+  (DiagTrack, dmwappushservice, MapsBroker, RetailDemo, PcaSvc, TrkWks i
+  inne) na „wyłączony” zamiast „ręczny”; lfsvc i WerSvc jako zaznaczona
+  opcja (B14-P3). Komunikatory, chmura, launchery i programy w tle są w
+  oknie zgody zaznaczone z góry (B14-P2). Okno zgody mówi, co znaczy
+  „ręczny” i „wyłączony” (S5); jedno podsumowanie na końcu, z osobnym
+  licznikiem pominiętych z powodu sprzętu (S6).
+- W1: zmiana stanu usługi między podglądem a UAC nie blokuje Debloatu.
+- W2: konflikt dziennika Debloat (inne konto, uszkodzony, sama kopia .bak)
+  rozstrzygasz w oknie: przejmij, zarchiwizuj albo wczytaj kopię.
+- W3: punkt przywracania liczy się tylko, gdy powstał nowy (SequenceNumber).
+- W4: usługi użytkownika w Ultra: w dzienniku tylko szablony.
+- W5 W7: oprogramowanie myszy/RGB i aktualizatory nie są wyłączane z góry.
+- W6: ponowny Debloat po cofnięciu znowu zapisuje stan do przywrócenia.
+- S1–S3, S8–S11: zatrzymanie usług bez częściowych zmian, sprawdzenie
+  zewnętrznego katalogu, tłumaczenia kodów błędów, powiadomienia jako
+  opcja, SharedAccess pomijane przy Hyper-V/WSL, ostrzeżenie przy pakietach
+  logowania Xbox, pliki OneDrive nie są brane za dowiązania.
+- S4: zmiana README ani dokumentów nie blokuje startu ani instalacji
+  zadania automatyzacji; .gitattributes (* -text);
+  budowanie paczki w PowerShell: SHA256.json na końcu, ZIP z tych bajtów.
+- S7: Debloat OEM zaznacza z góry tylko dodatki producenta; usługi
+  klawiszy Fn, wentylatorów i baterii są niezaznaczone z ostrzeżeniem.
+- N1–N11: drobne poprawki (wersja w raporcie HTML, nazwa funkcji kompilacji,
+  Steam z polskimi znakami, numery seryjne w JSON, zapis odpowiedzi
+  administratora przez uchwyt, cofanie Renowacji nie wyłącza Defendera,
+  BOM i końce linii, ConsumerFeatures tylko w Enterprise/Education,
+  Microsoft Family jako opcja, TaskbarDa chronione przez UCPD pomijane).
+- Zaplanowane, jeszcze nie w tej wersji (B15-*): menedżer autostartu, zasady przeglądarek
+  i CrossDevice, pozostałe usługi z listy audytu, grupowanie svchost,
+  pomiar efektu Debloat przed i po restarcie.
+
+Wspólny plan i teksty silnika:
+- D-09: Prywatność, Appx, usługi OEM i Fast Startup mają jeden plan
+  podglądu i wykonania z SHA-256; wykonawca odmawia przy zmienionej
+  liście lub stanie. D-09 zamknięte jako done (F-05 dotyczyło profili).
+- MIG-12: teksty silnika przeniesione do pl-PL.json i en-US.json
+  (klucze engine.*); test wykrywa polskie znaki w kodzie silnika.
+- MIG-13: odwołania do stanu skryptu, bez komentarzy:
+  classic 527 → 524, silnik 39 → 33. Liczniki cofania i dane
+  potrzebne funkcjom są przekazywane w parametrach.
+- A2-09: konwersja starych kopii powłoki v19 przeniesiona do v21
+  (README.md, sekcja "Czego nie ma w v20"). W etapie 3 zamknięte przez RC4-06.
+- A2-10: nagranie FPS niesie identyfikator sesji gry.
+- Rejestr AUDIT-CHANGES.json uzgodniony z kodem: 0 pozycji partial.
+
+Operacje klasyczne w v20:
+- MIG-09: operacje klasyczne i zadanie automatyzacji działają z
+  v20\classic (Classic.ps1 -Daemon); chroniona kopia zadania obejmuje
+  pliki z SHA256.json. Zadania z v19 nadal da się sprawdzić i usunąć.
+- MIG-10: usunięto v20\Components (kopia v19) i konsolę v19 (Centrum).
+  Wejście Inżynier otwiera tryb Inżynier okna. Autotest Quick/Full/
+  ParserOnly sprawdza paczkę v20 i zapisuje raport na Pulpicie.
+  Lista funkcji, które były tylko w Centrum: docs\MIGRATION.txt.
+- MIG-11: okno (App.ps1), Suite.ps1 i Test-Engine.ps1 podzielone na pliki
+  do 800 linii; stan okna w jednym obiekcie $script:windowState.
+- Run-Tests.ps1: parser PS 5.1 i testy silnika, zgodności, classic
+  i migracji w PS 5.1 i 7.
+
+Pomiary, profile gier i raport:
+- F-01: pomiar 5 odczytów przed i 5 po zastosowaniu profilu; werdykt
+  pomogło / brak różnicy / pogorszyło (próg 5%); przy pogorszeniu
+  propozycja cofnięcia sesji.
+- F-02: przy starcie porównanie kompilacji Windows z poprzednim
+  uruchomieniem; ustawienia cofnięte przez aktualizację pokazane jako
+  było / teraz / ustawi; ponowne ustawienie jako nowa sesja do cofnięcia.
+- F-03: profil gry dla pliku .exe (Steam, Epic, dowolna gra): sesja
+  startuje sama, cofanie 30 s po zamknięciu gry, zadanie awaryjne po 6 h.
+- F-04: raport do zgłoszenia błędu: jeden ZIP na Pulpicie, bez nazwy
+  użytkownika i komputera, SID, MAC, IP i numerów seryjnych.
+- F-05: podgląd planu z obecną i nową wartością, ryzykiem, restartem
+  i zakresem cofania; skrót SHA-256 planu sprawdzany przez wykonawcę.
+- F-06: rady dla tego sprzętu (laptop, GPU, RAM, dysk, domena, MDM),
+  reguły w v20\data\recommend-rules.json.
+
+MIG-01 zamknięte: skan v18 i odczyt classic pomijają wpisy
+Local/Deploy/Cloud Authority i WMI_Bridge_Server; zgadzają się z
+Test-Wtp20MdmEnrolled.
+
+AUDIT-CHANGES.json jest rejestrem zmian do odbioru. Każde ID jest stałe.
+Files wskazuje pliki z tym ID przy zmianie, References pozostałe
+powiązane pliki, Tests identyfikatory zaliczeń testu. Obecność ID
+w kodzie służy do znalezienia implementacji, a test określa zakres
+zweryfikowanego zachowania.
+
+Co sprawdzono, a czego nie, podaje docs/TEST-RESULTS.txt. Próby ręczne na
+maszynie wirtualnej opisuje TESTING.txt.

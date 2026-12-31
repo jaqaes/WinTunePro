@@ -1,0 +1,29 @@
+{
+  "name": "office-laptop",
+  "description": "Office laptop profile: reversible consumer-experience and background cleanup without gaming, telemetry policy or forced performance-plan changes.",
+  "maxRisk": "medium",
+  "includeTags": [
+    "safe",
+    "privacy",
+    "background",
+    "consumer-features"
+  ],
+  "excludeTags": [
+    "gaming",
+    "power",
+    "telemetry",
+    "xbox",
+    "gamebar",
+    "appx-removal",
+    "security-lowering",
+    "experimental"
+  ],
+  "allowedRollback": [
+    "full"
+  ],
+  "excludeActions": [
+    "performance.disable_windows_consumer_features",
+    "privacy.disable_advertising_id",
+    "privacy.disable_lock_screen_overlay_suggestions"
+  ]
+}

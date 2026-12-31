@@ -1,0 +1,24 @@
+{
+  "name": "battery-saver",
+  "description": "Battery profile: activates a session-scoped Power saver clone and applies only conservative reversible background changes.",
+  "maxRisk": "medium",
+  "includeTags": [
+    "battery-saver",
+    "safe",
+    "background",
+    "consumer-features"
+  ],
+  "excludeTags": [
+    "gaming",
+    "performance",
+    "telemetry",
+    "xbox",
+    "gamebar",
+    "appx-removal",
+    "security-lowering",
+    "experimental"
+  ],
+  "allowedRollback": [
+    "full"
+  ]
+}

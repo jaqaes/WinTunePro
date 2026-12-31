@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WinTunePro v18 Smart Analysis result",
+  "type": "object",
+  "required": [
+    "SchemaVersion",
+    "GeneratedAt",
+    "Mode",
+    "SessionId",
+    "Scan",
+    "SuggestedProfile",
+    "CandidateProfiles",
+    "Summary"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "type": "string"
+    },
+    "GeneratedAt": {
+      "type": "string"
+    },
+    "Mode": {
+      "const": "SmartAnalysisEngine"
+    },
+    "SessionId": {
+      "type": "string"
+    },
+    "Path": {
+      "type": "string"
+    },
+    "Scan": {
+      "type": "string"
+    },
+    "Plan": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "RecommendedFix": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "SuggestedProfile": {
+      "type": "string"
+    },
+    "Confidence": {
+      "type": "string"
+    },
+    "Score": {
+      "type": [
+        "number",
+        "integer",
+        "null"
+      ]
+    },
+    "DeviceTraits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "CandidateProfiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "Profile",
+          "Decision"
+        ],
+        "properties": {
+          "Profile": {
+            "type": "string"
+          },
+          "Score": {
+            "type": [
+              "number",
+              "integer",
+              "null"
+            ]
+          },
+          "Decision": {
+            "type": "string"
+          },
+          "Planned": {
+            "type": [
+              "number",
+              "integer",
+              "null"
+            ]
+          },
+          "Recommended": {
+            "type": [
+              "number",
+              "integer",
+              "null"
+            ]
+          },
+          "Optional": {
+            "type": [
+              "number",
+              "integer",
+              "null"
+            ]
+          },
+          "Blocked": {
+            "type": [
+              "number",
+              "integer",
+              "null"
+            ]
+          },
+          "Reasons": {
+            "type": "array"
+          },
+          "RiskNotes": {
+            "type": "array"
+          },
+          "Deferred": {
+            "type": [
+              "number",
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "Summary": {
+      "type": "object",
+      "properties": {
+        "Recommended": {
+          "type": [
+            "number",
+            "integer"
+          ]
+        },
+        "Optional": {
+          "type": [
+            "number",
+            "integer"
+          ]
+        },
+        "Deferred": {
+          "type": [
+            "number",
+            "integer"
+          ]
+        },
+        "NotRecommended": {
+          "type": [
+            "number",
+            "integer"
+          ]
+        },
+        "Blocked": {
+          "type": [
+            "number",
+            "integer"
+          ]
+        }
+      }
+    },
+    "DeferredActionId": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "PostOptimizeVerdict": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "PolicyConflictReport": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "WhyNotMaximumReport": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "RollbackHealth": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "PolicyConflicts": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "WhyNotMaximum": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "RollbackHealthCheck": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

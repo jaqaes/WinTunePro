@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0",
+  "profiles": [
+    {
+      "menuIndex": 1,
+      "legacyName": "Safe",
+      "catalogProfile": "safe"
+    },
+    {
+      "menuIndex": 2,
+      "legacyName": "Balanced",
+      "catalogProfile": "balanced"
+    },
+    {
+      "menuIndex": 3,
+      "legacyName": "Maximum",
+      "catalogProfile": "maximum",
+      "forceIncludeActionIds": [
+        "power.use_high_performance"
+      ]
+    },
+    {
+      "menuIndex": 4,
+      "legacyName": "Gaming",
+      "catalogProfile": "gaming",
+      "forceIncludeActionIds": [
+        "power.use_high_performance"
+      ],
+      "forceExcludeActionIds": [
+        "service.xboxgipsvc.manual",
+        "service.xblauthmanager.manual"
+      ]
+    },
+    {
+      "menuIndex": 5,
+      "legacyName": "Workstation",
+      "catalogProfile": "workstation"
+    },
+    {
+      "menuIndex": 6,
+      "legacyName": "LowEnd",
+      "catalogProfile": "low-end"
+    },
+    {
+      "menuIndex": 7,
+      "legacyName": "Laptop",
+      "catalogProfile": "laptop"
+    },
+    {
+      "menuIndex": 8,
+      "legacyName": "LaptopGamingSafe",
+      "catalogProfile": "laptop-gaming-safe"
+    },
+    {
+      "menuIndex": 9,
+      "legacyName": "GamingLaptop",
+      "catalogProfile": "gaming-laptop",
+      "forceIncludeActionIds": [
+        "power.use_high_performance"
+      ],
+      "approvedActionIds": [
+        "gaming.disable_game_dvr_enabled",
+        "gaming.disable_app_capture"
+      ]
+    },
+    {
+      "menuIndex": 10,
+      "legacyName": "OfficeLaptop",
+      "catalogProfile": "office-laptop"
+    },
+    {
+      "menuIndex": 11,
+      "legacyName": "LowRAM",
+      "catalogProfile": "low-ram"
+    },
+    {
+      "menuIndex": 12,
+      "legacyName": "BatterySaver",
+      "catalogProfile": "battery-saver",
+      "forceIncludeActionIds": [
+        "power.use_power_saver"
+      ],
+      "approvedActionIds": [
+        "power.use_power_saver"
+      ]
+    },
+    {
+      "menuIndex": 13,
+      "legacyName": "Snappy",
+      "catalogProfile": "snappy"
+    },
+    {
+      "menuIndex": 14,
+      "legacyName": "AutoSafe",
+      "catalogProfile": "auto-safe"
+    },
+    {
+      "menuIndex": 15,
+      "legacyName": "AutoFull",
+      "catalogProfile": "auto-full",
+      "forceIncludeActionIds": [
+        "power.use_high_performance"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WinTunePro v18 Policy Conflict Report",
+  "type": "object",
+  "required": [
+    "SchemaVersion",
+    "GeneratedAt",
+    "Mode",
+    "Status",
+    "Summary",
+    "Findings"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "type": "string"
+    },
+    "GeneratedAt": {
+      "type": "string"
+    },
+    "Mode": {
+      "const": "PolicyConflictReport"
+    },
+    "Source": {
+      "type": "string"
+    },
+    "ScanPath": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "PlanPath": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "Status": {
+      "type": "string"
+    },
+    "Summary": {
+      "type": "object"
+    },
+    "Findings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

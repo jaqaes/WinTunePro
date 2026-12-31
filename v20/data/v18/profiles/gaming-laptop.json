@@ -1,0 +1,23 @@
+{
+  "name": "gaming-laptop",
+  "description": "Laptop Max gaming profile: reversible capture/Game DVR and background changes plus a session-scoped High performance plan, while avoiding telemetry, Xbox removal and security lowering.",
+  "maxRisk": "medium",
+  "includeTags": [
+    "laptop-gaming-safe",
+    "gaming",
+    "performance",
+    "power",
+    "background"
+  ],
+  "excludeTags": [
+    "telemetry",
+    "xbox",
+    "gamepass",
+    "appx-removal",
+    "security-lowering",
+    "experimental"
+  ],
+  "allowedRollback": [
+    "full"
+  ]
+}

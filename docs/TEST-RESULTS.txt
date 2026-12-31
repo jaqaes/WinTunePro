@@ -1,0 +1,80 @@
+WinTunePro 20.0.0 — wyniki testów / test results
+Stan na 17.12.2026. Paczka nie ma podpisu cyfrowego.
+
+Testy automatyczne, 15.12.2026
+Windows 11 Pro (kompilacja 26300), konto standardowe, kopia rozpakowana
+z ZIP-a do folderu ze spacją i polskimi literami w nazwie.
+
+- Run-Tests: 11 z 11 zestawów. Parser (135 plików, 0 błędów), integralność
+  pakietu, Ultimate i migracja. Silnik 380/380, Classic 56/56 i Compat 11/11
+  w Windows PowerShell 5.1 i PowerShell 7.6.11.
+- Okno PL i EN przez Start-WinTunePro.bat: po 445 przycisków, ustawienia
+  Windows bez zmian.
+- Test-WinTunePro.bat, tryby autotestu, oczekiwana blokada przy zasadzie
+  Restricted, ekran startowy Esc i Enter.
+- Konsola odzyskiwania uruchomiona tylko do odczytu i zamknięta przez Q.
+- A01–A05, A08 i A11 sprawdzono automatycznie, A06 w kodzie, a A07, A09
+  i A10 na danych próbnych.
+
+Po tym przebiegu zmieniono kod. Ostatnia kopia z 15.12.2026 przeszła Run-Tests
+na dwóch komputerach.
+
+Próba jako administrator, 15.12.2026
+Debloat Ultra, razem z etapem Maksymalnym, doszedł do końca bez błędów.
+
+Przywrócenie Debloat Ultra, 17.12.2026
+Dziennik tego przebiegu ma 69 zmian. Wróciło 66: 39 zadań harmonogramu,
+15 wpisów usług, 9 wartości rejestru i 3 wpisy autostartu. Jednej wartości
+Windows nie pozwolił zmienić już przy Debloat, więc nie było czego cofać.
+Dwa wpisy zostały otwarte. Oba dotyczą usługi SysMain, której typ startu
+zmieniono później poza Debloat; program zostawił tę zmianę i ją zgłosił.
+
+Zmiany po tych testach, 17.12.2026
+Sprawdzono składnię wszystkich skryptów i symulacje poza Windows, a potem
+Run-Tests na Windows 17.12.2026: bez błędów.
+
+- Odtworzenie kopii folderów działa też wtedy, gdy w Dokumentach są łącza
+  My Music, My Pictures i My Videos, które tworzy sam Windows.
+- Import katalogu Debloat przyjmuje plik wyeksportowany po Ultra. Wyłączenie
+  wszystkich powiadomień jest przy imporcie pomijane.
+- Zadanie automatyzacji uruchamia się przy domyślnej zasadzie Restricted.
+
+Bez zapisanego wyniku (kroki w TESTING.txt)
+Windows 10, odmowa UAC i zgoda danymi innego administratora, dwa konta Windows
+jednocześnie, zanik zasilania w trakcie zmian, reguły Automation 2.0
+na baterii i w grze, czytnik ekranu.
+
+ENGLISH
+
+Status on 17 December 2026. The package is not digitally signed.
+
+Automated tests, 15 December 2026: Windows 11 Pro build 26300, standard
+account, a copy unpacked from the ZIP. All 11 suites passed: parser, package
+integrity, Ultimate, migration, and 380 engine, 56 Classic and 11 Compat checks
+on Windows PowerShell 5.1 and PowerShell 7.6.11. The Polish and English window
+tests (445 buttons each), Test-WinTunePro.bat, the self-test modes, the expected
+Restricted block and the intro keys passed as well. Recovery was opened and
+closed without applying changes. A06 had code review only; A07, A09 and A10
+used fixtures. The code changed after that run; the last copy of that day passed
+Run-Tests on two computers.
+
+Elevated trial, 15 December 2026: Ultra Debloat, including the Maximum stage,
+finished without errors.
+
+Undo of that Ultra run, 17 December 2026: its journal holds 69 changes and 66
+were restored (39 scheduled tasks, 15 service entries, 9 registry values and
+3 startup entries). Windows had refused one value during Debloat, so there was
+nothing to undo. Two entries stayed open, both for the SysMain service: its
+startup type was changed later outside Debloat, and the program kept and
+reported that change.
+
+Changed on 17 December 2026, after the tests of 15 December, then checked with
+the syntax of all scripts, simulations outside Windows and Run-Tests on Windows
+the same day, without errors: restoring a folder backup when Documents
+holds the Windows links My Music, My Pictures and My Videos; importing a Debloat
+catalog exported after Ultra (the switch for all notifications is left out); the
+automation task under the default Restricted policy.
+
+No recorded result (steps in TESTING.txt): Windows 10, a declined UAC prompt and
+another administrator's credentials, two Windows accounts at once, power loss
+during changes, Automation 2.0 rules on battery and in a game, a screen reader.

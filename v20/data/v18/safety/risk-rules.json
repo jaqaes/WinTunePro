@@ -1,0 +1,28 @@
+{
+  "rules": [
+    {
+      "id": "medium_high_requires_rollback",
+      "description": "Medium/high/experimental actions must not have rollback=none."
+    },
+    {
+      "id": "appx_requires_consent",
+      "description": "Appx removal requires explicit consent and is treated as partial rollback by default."
+    },
+    {
+      "id": "silent_blocks_high_risk",
+      "description": "Silent mode should not execute high/experimental risk actions without an explicit risk override."
+    },
+    {
+      "id": "extreme_lab_preview_only",
+      "description": "Extreme Lab is planning-only for virtual machines and test benches. Apply is blocked by default."
+    },
+    {
+      "id": "comprehensive_requires_mode_summary",
+      "description": "Comprehensive mode must expose risk, rollback and unsupported apply types before any guarded apply."
+    },
+    {
+      "id": "ultra_performance_no_appx",
+      "description": "Ultra Performance must not include Appx removal or manual repair recipes."
+    }
+  ]
+}

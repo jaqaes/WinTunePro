@@ -1,0 +1,293 @@
+{
+  "actions": [
+    {
+      "id": "service.diagtrack.manual",
+      "type": "service",
+      "category": "services",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "tags": [
+        "safe",
+        "telemetry",
+        "background",
+        "performance"
+      ],
+      "description": "Set Connected User Experiences and Telemetry service to Manual instead of automatic background start.",
+      "targets": [
+        {
+          "name": "DiagTrack",
+          "desiredStartType": "Manual",
+          "desiredStatus": "Stopped"
+        }
+      ],
+      "verify": [
+        {
+          "name": "DiagTrack",
+          "startType": "Manual",
+          "status": "Stopped"
+        }
+      ],
+      "title": {
+        "pl": "Usługa telemetrii (DiagTrack)",
+        "en": "Telemetry service (DiagTrack)"
+      },
+      "userText": {
+        "pl": "Ustawia usługę Connected User Experiences and Telemetry na ręczną zamiast automatycznego startu w tle. Rollback przywraca poprzedni tryb.",
+        "en": "Sets the Connected User Experiences and Telemetry service to Manual instead of automatic background start. Rollback restores the previous mode."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "service.dmwappushservice.manual",
+      "type": "service",
+      "category": "services",
+      "risk": "medium",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "tags": [
+        "telemetry",
+        "background",
+        "performance"
+      ],
+      "description": "Set dmwappushservice to Manual. Useful for aggressive background reduction, but not part of Safe.",
+      "targets": [
+        {
+          "name": "dmwappushservice",
+          "desiredStartType": "Manual",
+          "desiredStatus": "Stopped"
+        }
+      ],
+      "verify": [
+        {
+          "name": "dmwappushservice",
+          "startType": "Manual",
+          "status": "Stopped"
+        }
+      ],
+      "title": {
+        "pl": "Usługa dmwappushservice",
+        "en": "dmwappushservice"
+      },
+      "userText": {
+        "pl": "Ustawia usługę dmwappushservice na ręczną. Przydatne przy agresywnym ograniczaniu tła, ale nie jest częścią profilu Safe.",
+        "en": "Sets dmwappushservice to Manual. Useful for aggressive background reduction, but not part of the Safe profile."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "service.wsearch.manual",
+      "type": "service",
+      "category": "services",
+      "risk": "medium",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "performance",
+        "lowend",
+        "indexing"
+      ],
+      "description": "Set Windows Search indexing to Manual. Can reduce background I/O but affects search/indexing quality.",
+      "targets": [
+        {
+          "name": "WSearch",
+          "desiredStartType": "Manual",
+          "desiredStatus": "Stopped"
+        }
+      ],
+      "verify": [
+        {
+          "name": "WSearch",
+          "startType": "Manual",
+          "status": "Stopped"
+        }
+      ],
+      "title": {
+        "pl": "Windows Search",
+        "en": "Windows Search"
+      },
+      "userText": {
+        "pl": "Ustawia indeksowanie Windows Search na ręczne. Może ograniczyć I/O w tle, ale wpływa na jakość wyszukiwania i indeksowania.",
+        "en": "Sets Windows Search indexing to Manual. Can reduce background I/O but affects search and indexing quality."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "service.wersvc.manual",
+      "type": "service",
+      "category": "services",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "tags": [
+        "safe",
+        "background",
+        "performance",
+        "telemetry"
+      ],
+      "description": "Windows Error Reporting. Setting to Manual can reduce background reporting activity but may affect automatic crash reporting.",
+      "targets": [
+        {
+          "name": "WerSvc",
+          "desiredStartType": "Manual"
+        }
+      ],
+      "verify": [
+        {
+          "name": "WerSvc",
+          "startType": "Manual"
+        }
+      ],
+      "title": {
+        "pl": "Raportowanie błędów (WER)",
+        "en": "Error Reporting (WER)"
+      },
+      "userText": {
+        "pl": "Ustawia usługę Windows Error Reporting na ręczną. Może ograniczyć raportowanie w tle, ale wpływa na automatyczne raporty awarii.",
+        "en": "Sets Windows Error Reporting to Manual. Can reduce background reporting but affects automatic crash reports."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "service.xboxgipsvc.manual",
+      "type": "service",
+      "category": "services",
+      "risk": "medium",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "ultra-performance",
+        "ultra-debloat",
+        "xbox",
+        "background",
+        "performance"
+      ],
+      "description": "Xbox accessory service. Set to Manual only for users not relying on Xbox accessories.",
+      "targets": [
+        {
+          "name": "XboxGipSvc",
+          "desiredStartType": "Manual"
+        }
+      ],
+      "verify": [
+        {
+          "name": "XboxGipSvc",
+          "startType": "Manual"
+        }
+      ],
+      "title": {
+        "pl": "Usługa akcesoriów Xbox",
+        "en": "Xbox accessory service"
+      },
+      "userText": {
+        "pl": "Ustawia usługę akcesoriów Xbox na ręczną. Zalecane tylko, jeśli nie używasz akcesoriów Xbox.",
+        "en": "Sets the Xbox accessory service to Manual. Recommended only if Xbox accessories are not used."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "service.xblauthmanager.manual",
+      "type": "service",
+      "category": "services",
+      "risk": "medium",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": true,
+      "tags": [
+        "ultra-performance",
+        "ultra-debloat",
+        "xbox",
+        "gamepass",
+        "background",
+        "performance"
+      ],
+      "description": "Xbox Live Auth Manager. Set to Manual only when Xbox/Game Pass login flows are not needed.",
+      "targets": [
+        {
+          "name": "XblAuthManager",
+          "desiredStartType": "Manual"
+        }
+      ],
+      "verify": [
+        {
+          "name": "XblAuthManager",
+          "startType": "Manual"
+        }
+      ],
+      "title": {
+        "pl": "Xbox Live Auth Manager",
+        "en": "Xbox Live Auth Manager"
+      },
+      "userText": {
+        "pl": "Ustawia Xbox Live Auth Manager na ręczny. Zalecane tylko, gdy logowanie Xbox/Game Pass nie jest potrzebne.",
+        "en": "Sets Xbox Live Auth Manager to Manual. Recommended only when Xbox/Game Pass sign-in is not needed."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    }
+  ]
+}

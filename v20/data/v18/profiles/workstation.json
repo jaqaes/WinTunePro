@@ -1,0 +1,29 @@
+{
+  "name": "workstation",
+  "description": "Workstation profile: reversible background, power and productivity changes without gaming, Xbox or destructive debloat actions.",
+  "maxRisk": "medium",
+  "includeTags": [
+    "performance",
+    "background",
+    "lowend",
+    "consumer-features"
+  ],
+  "excludeTags": [
+    "gaming",
+    "xbox",
+    "gamebar",
+    "appx-removal",
+    "security-lowering",
+    "experimental"
+  ],
+  "allowedRollback": [
+    "full"
+  ],
+  "excludeActions": [
+    "service.wsearch.manual",
+    "service.wersvc.manual",
+    "privacy.telemetry_security_level",
+    "service.diagtrack.manual",
+    "service.dmwappushservice.manual"
+  ]
+}

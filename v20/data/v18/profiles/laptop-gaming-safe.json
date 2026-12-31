@@ -1,0 +1,25 @@
+{
+  "name": "laptop-gaming-safe",
+  "description": "Laptop gaming profile: reversible capture, background and consumer-feature changes tuned for everyday gaming laptops. No forced high-performance power plan, telemetry, Xbox removal, Appx, VBS or experimental changes by default.",
+  "maxRisk": "medium",
+  "includeTags": [
+    "laptop-gaming-safe",
+    "safe",
+    "background",
+    "consumer-features",
+    "performance"
+  ],
+  "excludeTags": [
+    "appx-removal",
+    "security-lowering",
+    "experimental",
+    "telemetry",
+    "xbox",
+    "gamepass",
+    "power",
+    "desktop-high-performance"
+  ],
+  "allowedRollback": [
+    "full"
+  ]
+}

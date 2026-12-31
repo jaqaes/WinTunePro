@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WinTunePro v18 Why Not Maximum",
+  "type": "object",
+  "required": [
+    "SchemaVersion",
+    "GeneratedAt",
+    "Mode",
+    "Decision",
+    "Reasons"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "type": "string"
+    },
+    "GeneratedAt": {
+      "type": "string"
+    },
+    "Mode": {
+      "const": "WhyNotMaximum"
+    },
+    "Source": {
+      "type": "string"
+    },
+    "ScanPath": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "SuggestedProfile": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "Decision": {
+      "type": "string"
+    },
+    "Reasons": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "Guidance": {
+      "type": "string"
+    }
+  }
+}

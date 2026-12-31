@@ -1,0 +1,292 @@
+{
+  "SchemaVersion": "18.0.0",
+  "SessionId": "20260711-000958-selective-apply-laptop-gaming-safe-a0c7a9d9",
+  "CreatedAt": "2026-07-11T00:27:13.9346719+02:00",
+  "Profile": "laptop-gaming-safe",
+  "Engine": "WinTunePro.Engine.V18",
+  "PreviewOnly": false,
+  "ScanPath": "C:\\ProgramData\\WinTunePro\\runs\\v18\\20260711-000958-selective-apply-laptop-gaming-safe-a0c7a9d9\\scan-before.json",
+  "PlanPath": "C:\\ProgramData\\WinTunePro\\runs\\v18\\20260711-000958-selective-apply-laptop-gaming-safe-a0c7a9d9\\plan.json",
+  "JournalPath": "C:\\ProgramData\\WinTunePro\\runs\\v18\\20260711-000958-selective-apply-laptop-gaming-safe-a0c7a9d9\\journal.json",
+  "AfterScanPath": "",
+  "DiffPath": "",
+  "Journal": [
+    {
+      "EntryId": "c1c155b4b47642fdbcc2e40a5008261d",
+      "SessionId": "20260711-000958-selective-apply-laptop-gaming-safe-a0c7a9d9",
+      "ActionId": "dns.google",
+      "Type": "dns",
+      "Category": "network",
+      "Risk": "medium",
+      "Rollback": "full",
+      "RequiresRestart": false,
+      "StartedAt": "2026-07-11T00:10:10.9631522+02:00",
+      "CompletedAt": "2026-07-11T00:10:11.4489089+02:00",
+      "ApplyStatus": "Verified",
+      "VerifyStatus": "Verified",
+      "RollbackStatus": "RolledBack",
+      "RollbackAt": "2026-07-11T00:27:13.8733608+02:00",
+      "RollbackError": null,
+      "BeforeState": {
+        "Scope": "PhysicalUp",
+        "Exists": true,
+        "Adapters": [
+          {
+            "InterfaceGuid": "{00000000-0000-4000-8000-000000000001}",
+            "InterfaceIndex": 19,
+            "Name": "Wi-Fi",
+            "InterfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+            "AssignmentMode": "Static",
+            "IPv4AssignmentMode": "Static",
+            "IPv6AssignmentMode": "Static",
+            "IPv4": [
+              "8.8.4.4",
+              "8.8.8.8"
+            ],
+            "IPv6": [
+              "2001:4860:4860::8844",
+              "2001:4860:4860::8888"
+            ],
+            "Servers": [
+              "8.8.4.4",
+              "8.8.8.8",
+              "2001:4860:4860::8844",
+              "2001:4860:4860::8888"
+            ],
+            "Error": null
+          }
+        ],
+        "Error": null
+      },
+      "DesiredState": {
+        "Scope": "PhysicalUp",
+        "Provider": "Google",
+        "ServerAddresses": [
+          "8.8.8.8",
+          "8.8.4.4",
+          "2001:4860:4860::8888",
+          "2001:4860:4860::8844"
+        ]
+      },
+      "AfterState": {
+        "Scope": "PhysicalUp",
+        "Exists": true,
+        "Adapters": [
+          {
+            "InterfaceGuid": "{00000000-0000-4000-8000-000000000001}",
+            "InterfaceIndex": 19,
+            "Name": "Wi-Fi",
+            "InterfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+            "AssignmentMode": "Static",
+            "IPv4AssignmentMode": "Static",
+            "IPv6AssignmentMode": "Static",
+            "IPv4": [
+              "8.8.8.8",
+              "8.8.4.4"
+            ],
+            "IPv6": [
+              "2001:4860:4860::8888",
+              "2001:4860:4860::8844"
+            ],
+            "Servers": [
+              "8.8.8.8",
+              "8.8.4.4",
+              "2001:4860:4860::8888",
+              "2001:4860:4860::8844"
+            ],
+            "Error": null
+          }
+        ],
+        "Error": null
+      },
+      "Error": ""
+    },
+    {
+      "EntryId": "af6a7ddb59ba4f439d243c9f8002ff16",
+      "SessionId": "20260711-000958-selective-apply-laptop-gaming-safe-a0c7a9d9",
+      "ActionId": "dns.cloudflare",
+      "Type": "dns",
+      "Category": "network",
+      "Risk": "medium",
+      "Rollback": "full",
+      "RequiresRestart": false,
+      "StartedAt": "2026-07-11T00:10:11.5450279+02:00",
+      "CompletedAt": "2026-07-11T00:10:11.546032+02:00",
+      "ApplyStatus": "Skipped",
+      "VerifyStatus": "NotRun",
+      "RollbackStatus": "NotRun",
+      "RollbackAt": null,
+      "RollbackError": null,
+      "BeforeState": [],
+      "DesiredState": [],
+      "AfterState": null,
+      "Error": "Skipped by selective apply exclude filter."
+    },
+    {
+      "EntryId": "91cb7cabd91b4c23b5a8aa0a3ac5f1c4",
+      "SessionId": "20260711-000958-selective-apply-laptop-gaming-safe-a0c7a9d9",
+      "ActionId": "dns.quad9",
+      "Type": "dns",
+      "Category": "network",
+      "Risk": "medium",
+      "Rollback": "full",
+      "RequiresRestart": false,
+      "StartedAt": "2026-07-11T00:10:11.630066+02:00",
+      "CompletedAt": "2026-07-11T00:10:11.6301795+02:00",
+      "ApplyStatus": "Skipped",
+      "VerifyStatus": "NotRun",
+      "RollbackStatus": "NotRun",
+      "RollbackAt": null,
+      "RollbackError": null,
+      "BeforeState": [],
+      "DesiredState": [],
+      "AfterState": null,
+      "Error": "Skipped by selective apply exclude filter."
+    },
+    {
+      "EntryId": "8a079bbd22144ec4b2384bef91c48c91",
+      "SessionId": "20260711-000958-selective-apply-laptop-gaming-safe-a0c7a9d9",
+      "ActionId": "gaming.disable_game_dvr_enabled",
+      "Type": "registry",
+      "Category": "gaming",
+      "Risk": "low",
+      "Rollback": "full",
+      "RequiresRestart": true,
+      "StartedAt": "2026-07-11T00:10:11.7670126+02:00",
+      "CompletedAt": "2026-07-11T00:10:11.7671291+02:00",
+      "ApplyStatus": "Skipped",
+      "VerifyStatus": "Verified",
+      "RollbackStatus": "NotRun",
+      "RollbackAt": null,
+      "RollbackError": null,
+      "BeforeState": {
+        "Path": "HKCU:\\System\\GameConfigStore",
+        "Name": "GameDVR_Enabled",
+        "PathExists": true,
+        "Exists": true,
+        "Value": 0,
+        "ValueType": "DWord",
+        "ValueTypeUnknown": false,
+        "ReadSucceeded": true,
+        "Error": null
+      },
+      "DesiredState": {
+        "Path": "HKCU:\\System\\GameConfigStore",
+        "Name": "GameDVR_Enabled",
+        "Desired": 0,
+        "ValueType": "DWord"
+      },
+      "AfterState": {
+        "Path": "HKCU:\\System\\GameConfigStore",
+        "Name": "GameDVR_Enabled",
+        "PathExists": true,
+        "Exists": true,
+        "Value": 0,
+        "ValueType": "DWord",
+        "ValueTypeUnknown": false,
+        "ReadSucceeded": true,
+        "Error": null
+      },
+      "Error": "No change required; desired state was already present."
+    },
+    {
+      "EntryId": "3ee15bf3805b41abae4f213a38c96b77",
+      "SessionId": "20260711-000958-selective-apply-laptop-gaming-safe-a0c7a9d9",
+      "ActionId": "gaming.disable_app_capture",
+      "Type": "registry",
+      "Category": "gaming",
+      "Risk": "low",
+      "Rollback": "full",
+      "RequiresRestart": true,
+      "StartedAt": "2026-07-11T00:10:11.8681467+02:00",
+      "CompletedAt": "2026-07-11T00:10:11.8682634+02:00",
+      "ApplyStatus": "Skipped",
+      "VerifyStatus": "Verified",
+      "RollbackStatus": "NotRun",
+      "RollbackAt": null,
+      "RollbackError": null,
+      "BeforeState": {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+        "Name": "AppCaptureEnabled",
+        "PathExists": true,
+        "Exists": true,
+        "Value": 0,
+        "ValueType": "DWord",
+        "ValueTypeUnknown": false,
+        "ReadSucceeded": true,
+        "Error": null
+      },
+      "DesiredState": {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+        "Name": "AppCaptureEnabled",
+        "Desired": 0,
+        "ValueType": "DWord"
+      },
+      "AfterState": {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+        "Name": "AppCaptureEnabled",
+        "PathExists": true,
+        "Exists": true,
+        "Value": 0,
+        "ValueType": "DWord",
+        "ValueTypeUnknown": false,
+        "ReadSucceeded": true,
+        "Error": null
+      },
+      "Error": "No change required; desired state was already present."
+    },
+    {
+      "EntryId": "374cd7bc9389414db09fae591f303af0",
+      "SessionId": "20260711-000958-selective-apply-laptop-gaming-safe-a0c7a9d9",
+      "ActionId": "service.wsearch.manual",
+      "Type": "service",
+      "Category": "services",
+      "Risk": "medium",
+      "Rollback": "full",
+      "RequiresRestart": false,
+      "StartedAt": "2026-07-11T00:10:13.3637246+02:00",
+      "CompletedAt": "2026-07-11T00:10:15.3500237+02:00",
+      "ApplyStatus": "Verified",
+      "VerifyStatus": "Verified",
+      "RollbackStatus": "RolledBack",
+      "RollbackAt": "2026-07-11T00:27:11.4565142+02:00",
+      "RollbackError": null,
+      "BeforeState": {
+        "Name": "WSearch",
+        "Exists": true,
+        "StartMode": "Manual",
+        "StartupType": "Manual",
+        "DelayedAutoStartExists": true,
+        "DelayedAutoStartValue": 0,
+        "State": "Running",
+        "Status": "OK",
+        "ReadSucceeded": true,
+        "Error": null
+      },
+      "DesiredState": {
+        "Name": "WSearch",
+        "DesiredStartType": "Manual",
+        "DesiredStatus": "Stopped"
+      },
+      "AfterState": {
+        "Name": "WSearch",
+        "Exists": true,
+        "StartMode": "Manual",
+        "StartupType": "Manual",
+        "DelayedAutoStartExists": true,
+        "DelayedAutoStartValue": 0,
+        "State": "Stopped",
+        "Status": "OK",
+        "ReadSucceeded": true,
+        "Error": null
+      },
+      "Error": ""
+    }
+  ],
+  "RollbackCoverage": {
+    "Full": 4,
+    "Partial": 0,
+    "Manual": 0,
+    "None": 0
+  }
+}

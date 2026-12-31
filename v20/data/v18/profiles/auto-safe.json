@@ -1,0 +1,20 @@
+{
+  "name": "auto-safe",
+  "description": "Automatic safe profile: conservative low-risk full-rollback actions plus explicit user choices.",
+  "maxRisk": "low",
+  "includeTags": [
+    "safe",
+    "background"
+  ],
+  "excludeTags": [
+    "power",
+    "appx-removal",
+    "security-lowering",
+    "experimental",
+    "xbox",
+    "gamepass"
+  ],
+  "allowedRollback": [
+    "full"
+  ]
+}

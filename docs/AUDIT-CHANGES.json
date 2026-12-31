@@ -1,0 +1,4882 @@
+{
+  "SchemaVersion": "wtp20.audit-changes/1",
+  "Release": "20.0.0",
+  "Audit": "WinTunePro 20.0.0 – rejestr zmian od wersji beta 7, migracja z 19 i weryfikacja audytu A01–A11 z 14.12.2026.",
+  "MarkerRule": "Files lists portable source paths with an AUDIT: line containing the exact Id. References lists related paths without a required marker. A marker identifies code to inspect.",
+  "Statuses": {
+    "done": "Implemented in code. The listed tests and Note state the verification limits.",
+    "planned": "The behavior is open. Note identifies the current alternative or the missing work.",
+    "manual": "Verification depends on release signing or a specific Windows test environment.",
+    "removed": "Removed with the WinTunePro 19 console in beta 12 (MIG-10). Note names what is gone.",
+    "partial": "Part of the behavior is in code; Note names the missing part and the item that completes it.",
+    "blocked": "Waiting for something outside the code (hardware, a Windows version, a decision); Note names it."
+  },
+  "Items": [
+    {
+      "Id": "P0-01",
+      "Area": "P0",
+      "Title": "Self-test from the window: -NoOpen and the whole release folder",
+      "Status": "done",
+      "Files": [
+        "v20/SelfTest.ps1"
+      ],
+      "Tests": [
+        "parse-whole-release",
+        "QA:SelfTest-modes"
+      ],
+      "Note": "Autotest Quick, Full i ParserOnly sprawdza paczkę v20 (SelfTest.ps1, MIG-10); most zwraca wynik i ścieżkę raportu na Pulpicie.",
+      "References": []
+    },
+    {
+      "Id": "P0-02",
+      "Area": "P0",
+      "Title": "Voice assistant: paths without U+000B, built with Join-Path",
+      "Status": "done",
+      "Files": [
+        "v20/SuiteUi.ps1"
+      ],
+      "Tests": [
+        "text-hygiene",
+        "voice-host-present"
+      ],
+      "Note": "Obie ścieżki złożone z katalogów. Nasłuch i wariant bez mikrofonu sprawdza tester.",
+      "References": []
+    },
+    {
+      "Id": "P0-03",
+      "Area": "P0",
+      "Title": "Hardening undo: scope from the session journal and a read-back of every value",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Sessions.ps1",
+        "v20/ManagementUi.ps1"
+      ],
+      "Tests": [
+        "QA:Migration-5.1"
+      ],
+      "Note": "Zakres wynika z dziennika. Silnik sprawdza wartość i typ w rejestrze, a przy braku wcześniejszej wartości sprawdza jej usunięcie. Rzeczywiste cofanie Hardening wymaga próby ACC-05.",
+      "References": [
+        "v20/Guarded.ps1"
+      ]
+    },
+    {
+      "Id": "P0-04",
+      "Area": "P0",
+      "Title": "Hardening consent matches execution; four states per item; VBS disable",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Classic.ps1",
+        "v20/Engine.psm1",
+        "v20/Guarded.ps1",
+        "v20/Suite.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "suite-read-hardening-read",
+        "suite-consent-hardening-apply"
+      ],
+      "Note": "Wyświetla stan, docelową wartość, brak wartości i brak dostępu. Przywrócono ścieżkę VBS. Rzeczywiste wykonanie wymaga ACC-05.",
+      "References": []
+    },
+    {
+      "Id": "P0-05",
+      "Area": "P0",
+      "Title": "Debloat: allowed durations per tier, full scope in the consent, graceful close and session filter",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Classic.ps1",
+        "v20/classic/DebloatServices.ps1",
+        "v20/DebloatCatalog.ps1",
+        "v20/Engine.psm1",
+        "v20/Suite.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Suite.Tools.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "debloat-durations",
+        "debloat-plan-hash",
+        "debloat-plan-shape",
+        "debloat-rules-device-skips"
+      ],
+      "Note": "Zgoda pokazuje zakres według poziomu. Usuwanie pakietów Appx jest osobną, wyraźnie opisaną operacją. Tryb czasowy rozlicza D-16.",
+      "References": [
+        "v20/Test-Engine.ps1",
+        "v20/classic/DebloatJournal.ps1"
+      ]
+    },
+    {
+      "Id": "P0-06",
+      "Area": "P0",
+      "Title": "History without UAC; one damaged entry does not block the list",
+      "Status": "done",
+      "Files": [
+        "v20/engine/Rollback.ps1",
+        "v20/classic/Classic.ps1",
+        "v20/GamePresets.ps1",
+        "v20/Gaming.ps1",
+        "v20/Guarded.ps1",
+        "v20/PowerTransaction.ps1",
+        "v20/App.Actions.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "QA:BAT-PL",
+        "QA:BAT-EN"
+      ],
+      "Note": "Guarded czyta ProgramData i profil użytkownika bez UAC, pokazuje źródło oraz uszkodzone wpisy. Starsze kopie cofania sprawdza ACC-03.",
+      "References": [
+        "v20/ManagementUi.ps1",
+        "v20/App.ps1",
+        "v20/Suite.ps1"
+      ]
+    },
+    {
+      "Id": "P0-07",
+      "Area": "P0",
+      "Title": "Interrupted game session: recovery bar at start, question on close, choice of session",
+      "Status": "done",
+      "Files": [
+        "v20/Commands.ps1",
+        "v20/Engine.psm1",
+        "v20/Gaming.ps1",
+        "v20/Workflows.ps1",
+        "v20/App.Actions.ps1",
+        "v20/App.Events.ps1",
+        "v20/App.Pages.ps1"
+      ],
+      "Tests": [
+        "game-targets-read",
+        "QA:BAT-PL"
+      ],
+      "Note": "Wybór otwartej sesji, przywracanie i komunikat przy zamykaniu. Próba zabicia GUI z prawdziwą grą jest w ACC-04.",
+      "References": [
+        "v20/App.ps1"
+      ]
+    },
+    {
+      "Id": "P0-08",
+      "Area": "P0",
+      "Title": "Game preset: intent journal before the change; v19 records listed",
+      "Status": "done",
+      "Files": [
+        "v20/GamePresets.ps1",
+        "v20/Workflows.ps1"
+      ],
+      "Tests": [
+        "QA:Migration-5.1",
+        "profile-file-byte-identical-rollback"
+      ],
+      "Note": "Zapisywany jest oczekiwany stan przed zmianą pliku. Historia obsługuje dzienniki v19 i v20. Przerwanie zapisu na żywo sprawdza ACC-04.",
+      "References": []
+    },
+    {
+      "Id": "P0-09",
+      "Area": "P0",
+      "Title": "Standard account: Administrators membership instead of the same SID",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Classic.ps1",
+        "v20/classic/State.ps1",
+        "v20/Elevated.ps1",
+        "v20/Engine.psm1",
+        "v20/Guarded.ps1",
+        "v20/Platform.ps1",
+        "v20/PowerTransaction.ps1",
+        "v20/Profiles.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "foreign-admin-operations",
+        "foreign-admin-debloat-keys",
+        "foreign-admin-owner-state"
+      ],
+      "Note": "Proces administratora wykonuje zmiany komputera. Operacje konta, których nie da się wykonać w profilu właściwego użytkownika, zwracają czytelny błąd. Potwierdzenie prawdziwego UAC wymaga ACC-01.",
+      "References": [
+        "v20/Test-Engine.ps1",
+        "v20/classic/DebloatPlan.ps1",
+        "v20/shared/Backup.ps1"
+      ]
+    },
+    {
+      "Id": "P0-10",
+      "Area": "P0",
+      "Title": "A hung operation does not block closing; time limits",
+      "Status": "done",
+      "Files": [
+        "v20/Guarded.ps1",
+        "v20/Start.ps1",
+        "v20/Platform.ps1",
+        "v20/Test-Engine.ps1",
+        "v20/App.Events.ps1"
+      ],
+      "Tests": [
+        "elevated-time-limit",
+        "repair-elevated-time-limit",
+        "tool-timeout-ends-process",
+        "QA:BAT-PL"
+      ],
+      "Note": "Okno można zamknąć po jednym ostrzeżeniu; po takim zamknięciu Start.ps1 kończy proces, nawet jeśli wątek czeka na narzędzie. Narzędzia mają limity czasu (Z-13). Proces administratora (UAC) może dokończyć zmianę po zamknięciu okna, bo konto standardowe nie może go zakończyć; blokada zmian chroni przed drugą zmianą.",
+      "References": [
+        "v20/LiveUi.ps1",
+        "v20/App.ps1"
+      ]
+    },
+    {
+      "Id": "P0-11",
+      "Area": "P0",
+      "Title": "Window size from the work area; fits 1366x768 and 150-200% scaling",
+      "Status": "done",
+      "Files": [
+        "v20/App.ps1"
+      ],
+      "Tests": [
+        "QA:BAT-PL",
+        "QA:BAT-EN"
+      ],
+      "Note": "Okno dopasowuje się do obszaru roboczego i ma przewijanie. Skalowania 150% i 200% są w ACC-01.",
+      "References": []
+    },
+    {
+      "Id": "P1-01a",
+      "Area": "P1",
+      "Title": "Engineering Center opens with -Advanced",
+      "Status": "removed",
+      "Files": [],
+      "Tests": [],
+      "Note": "Beta 12 (MIG-10): konsola v19 (Centrum) usunięta. Wejście Inżynier otwiera tryb Inżynier okna.",
+      "References": [
+        "v20/App.ps1"
+      ]
+    },
+    {
+      "Id": "P1-01b",
+      "Area": "P1",
+      "Title": "Program Files install no longer installs the bare 19.0.0 engine",
+      "Status": "removed",
+      "Files": [],
+      "Tests": [],
+      "Note": "Beta 12 (MIG-10): instalator z konsoli v19 usunięty razem z nią. Instalacja do Program Files wymagała podpisu Authenticode, którego beta nie ma.",
+      "References": []
+    },
+    {
+      "Id": "P1-01c",
+      "Area": "P1",
+      "Title": "One version source: v20/version.json",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Bootstrap.ps1",
+        "v20/Suite.ps1",
+        "v20/Verify-Package.ps1"
+      ],
+      "Data": [
+        "v20/version.json"
+      ],
+      "Tests": [
+        "release-version-file",
+        "QA:Migration-5.1"
+      ],
+      "Note": "Wersja wydania jest w v20/version.json.",
+      "References": [
+        "v20/Test-Migration.ps1"
+      ]
+    },
+    {
+      "Id": "P1-02",
+      "Area": "P1",
+      "Title": "One result envelope per worker (impact cards no longer fail)",
+      "Status": "done",
+      "Files": [
+        "v20/Commands.ps1",
+        "v20/Workflows.ps1"
+      ],
+      "Tests": [
+        "QA:BAT-PL",
+        "catalog-parity"
+      ],
+      "Note": "Pola Ok, Items, Error i Language w cyklu wywołania. Karty wpływu zachowują 0, 1 lub więcej wyników.",
+      "References": []
+    },
+    {
+      "Id": "P1-03",
+      "Area": "P1",
+      "Title": "FPS comparison reads v19 and v20 reports; duration and phase choice",
+      "Status": "done",
+      "Files": [
+        "v20/Commands.ps1",
+        "v20/Engine.psm1",
+        "v20/Gaming.ps1",
+        "v20/Workflows.ps1"
+      ],
+      "Tests": [
+        "frame-csv",
+        "frame-time-column",
+        "frame-column-missing"
+      ],
+      "Note": "Wczytuje raporty obu generacji, rozpoznaje metrykę oraz zachowuje zakres od 30 sekund do 60 minut i fazę. Próba samego pomiaru wymaga PresentMon i gry.",
+      "References": []
+    },
+    {
+      "Id": "P1-04",
+      "Area": "P1",
+      "Title": "PresentMon: signature or known hash instead of a typed SHA-256; titled before/after choice",
+      "Status": "done",
+      "Files": [
+        "v20/Commands.ps1",
+        "v20/games/GamePresets.ps1",
+        "v20/Gaming.ps1",
+        "v20/Workflows.ps1"
+      ],
+      "Tests": [
+        "frame-csv",
+        "frame-time-column"
+      ],
+      "Note": "Lista zapisanych pomiarów i opisane okna wyboru. Program uznaje podpis Intela lub sumę oficjalnego wydania v2.4.1. Rzeczywista sesja ETW wymaga odpowiednich uprawnień.",
+      "References": []
+    },
+    {
+      "Id": "P1-05a",
+      "Area": "P1",
+      "Title": "Custom power plan: final check inside cleanup; failure removes the plan",
+      "Status": "done",
+      "Files": [
+        "v20/PowerPresets.ps1"
+      ],
+      "Tests": [
+        "transaction-target-readback",
+        "rollback-idempotent"
+      ],
+      "Note": "Kontrola końcowa planu jest w bloku sprzątającym. Prawdziwy import i usunięcie zapasowego planu powinny być sprawdzone w odtwarzalnym systemie.",
+      "References": [
+        "v20/PowerTransaction.ps1"
+      ]
+    },
+    {
+      "Id": "P1-05b",
+      "Area": "P1",
+      "Title": "Custom power plan window: units, ranges, validation",
+      "Status": "done",
+      "Files": [
+        "v20/Engine.psm1",
+        "v20/ManagementUi.ps1",
+        "v20/PowerPresets.ps1"
+      ],
+      "Tests": [
+        "QA:BAT-PL",
+        "QA:BAT-EN"
+      ],
+      "Note": "Jednostki, dopuszczalne zakresy i walidacja w oknie i silniku.",
+      "References": []
+    },
+    {
+      "Id": "P1-06",
+      "Area": "P1",
+      "Title": "Appx and service reads off the window thread",
+      "Status": "done",
+      "Files": [
+        "v20/SuiteUi.ps1"
+      ],
+      "Tests": [
+        "QA:BAT-PL",
+        "QA:BAT-EN"
+      ],
+      "Note": "Odczyt pakietów i usług działa w puli, wybór pojawia się po wyniku.",
+      "References": [
+        "v20/Suite.ps1",
+        "v20/Suite.Tools.ps1"
+      ]
+    },
+    {
+      "Id": "P1-07a",
+      "Area": "P1",
+      "Title": "Full analysis shows RollbackHealthCheck, not the report path",
+      "Status": "done",
+      "Files": [
+        "v20/Commands.ps1",
+        "v20/Workflows.ps1"
+      ],
+      "Tests": [
+        "QA:BAT-PL"
+      ],
+      "Note": "Widok pobiera RollbackHealthCheck. Werdykt ostatniego wykonania rozlicza A2-01.",
+      "References": []
+    },
+    {
+      "Id": "P1-07b",
+      "Area": "P1",
+      "Title": "Cause analysis keeps RepairKey (cause to repair link)",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Classic.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Test-Engine.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "causes-repair-key",
+        "suite-read-causes"
+      ],
+      "Note": "Most przekazuje RepairKey i wyświetla drogę z przyczyny na ekran naprawy lub Debloat.",
+      "References": [
+        "v20/Suite.ps1"
+      ]
+    },
+    {
+      "Id": "P1-08",
+      "Area": "P1",
+      "Title": "Localized Windows: CIM first, Get-Counter only as fallback",
+      "Status": "done",
+      "Files": [
+        "v20/engine/Signals.ps1"
+      ],
+      "Tests": [
+        "cpu-sample",
+        "QA:Engine-5.1"
+      ],
+      "Note": "CIM działa niezależnie od języka. Stary moduł ma zapasowy odczyt, jeśli CIM nie działa.",
+      "References": []
+    },
+    {
+      "Id": "P1-09",
+      "Area": "P1",
+      "Title": "Restore point: consent says System Protection may be turned on; policy reason shown",
+      "Status": "done",
+      "Files": [
+        "v20/Engine.psm1",
+        "v20/Guarded.ps1",
+        "v20/Platform.ps1",
+        "v20/Suite.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Test-Engine.ps1"
+      ],
+      "Tests": [
+        "restore-point-operations",
+        "restore-point-policy-read",
+        "restore-point-policy-blocks",
+        "restore-point-consent-line"
+      ],
+      "Note": "Informacja o włączeniu Ochrony systemu i blokadzie ustawionej polityką.",
+      "References": []
+    },
+    {
+      "Id": "P1-10",
+      "Area": "P1",
+      "Title": "Windows repair runs through elevation with a time limit",
+      "Status": "done",
+      "Files": [
+        "v20/Commands.ps1",
+        "v20/Guarded.ps1",
+        "v20/Test-Engine.ps1",
+        "v20/Workflows.ps1"
+      ],
+      "Tests": [
+        "repair-guarded-operation",
+        "repair-elevated-time-limit",
+        "repair-write-is-lab-only"
+      ],
+      "Note": "Okno prowadzi do UAC, pokazuje postęp i ogranicza oczekiwanie. Test automatyczny nie uruchamia DISM ani SFC.",
+      "References": []
+    },
+    {
+      "Id": "P1-11a",
+      "Area": "P1",
+      "Title": "Library shows more than 12 folders",
+      "Status": "done",
+      "Files": [
+        "v20/Test-Engine.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "library-all-folders",
+        "suite-read-library"
+      ],
+      "Note": "Lista bez limitu 12. Operacje na recepturach opisuje A2-13.",
+      "References": [
+        "v20/Suite.ps1"
+      ]
+    },
+    {
+      "Id": "P1-11b",
+      "Area": "P1",
+      "Title": "Boot report reads more than event 100",
+      "Status": "done",
+      "Files": [
+        "v20/Guarded.ps1",
+        "v20/Suite.ps1",
+        "v20/Test-Engine.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "boot-delays",
+        "boot-read-route"
+      ],
+      "Note": "Rozruch i zdarzenia opóźnień. Gdy standardowy odczyt jest niedostępny, użytkownik wybiera odczyt przez UAC.",
+      "References": [
+        "v20/SuiteUi.ps1"
+      ]
+    },
+    {
+      "Id": "P1-11c",
+      "Area": "P1",
+      "Title": "Network list shows more than 6 adapters",
+      "Status": "done",
+      "Files": [
+        "v20/Suite.ps1"
+      ],
+      "Tests": [
+        "suite-read-spec",
+        "QA:Migration-5.1"
+      ],
+      "Note": "Pełna lista wykrytych kart w specyfikacji i eksport.",
+      "References": []
+    },
+    {
+      "Id": "P1-11d",
+      "Area": "P1",
+      "Title": "Automation shows its state, not only the log path",
+      "Status": "done",
+      "Files": [
+        "v20/Test-Engine.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "automation-state",
+        "suite-read-automation"
+      ],
+      "Note": "Pokazuje stan i dane ostatniego uruchomienia.",
+      "References": [
+        "v20/Suite.ps1"
+      ]
+    },
+    {
+      "Id": "P1-11e",
+      "Area": "P1",
+      "Title": "winget result per package (see D-15)",
+      "Status": "done",
+      "Files": [
+        "v20/Test-Engine.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "winget-per-package-codes"
+      ],
+      "Note": "Wynik każdego pakietu, także pominięcia i błędy.",
+      "References": [
+        "v20/Suite.ps1"
+      ]
+    },
+    {
+      "Id": "P1-11f",
+      "Area": "P1",
+      "Title": "Start menu reset also on Windows 10",
+      "Status": "done",
+      "Files": [
+        "v20/Test-Engine.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "start10-keys",
+        "suite-consent-shell-start",
+        "suite-consent-shell-restore"
+      ],
+      "Note": "Oddzielny wariant dla Windows 10 i odtwarzanie. Rzeczywisty reset sprawdza ACC-01.",
+      "References": [
+        "v20/Suite.ps1"
+      ]
+    },
+    {
+      "Id": "D-01",
+      "Area": "D",
+      "Title": "Live measurements: one runspace started with the window, synchronized hashtable read every 1 s",
+      "Status": "done",
+      "Files": [
+        "v20/Engine.psm1",
+        "v20/LiveUi.ps1",
+        "v20/Sampler.ps1",
+        "v20/App.SelfTest.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "sampler-runs",
+        "sampler-stops",
+        "QA:BAT-PL"
+      ],
+      "Note": "Jeden runspace samplera, z aktualizacją okna co sekundę. Etap 2 (RC2-04): próbnik czyta co 2 s na Pulpicie, co 4 s na innych stronach i podczas operacji, co 1 s przy nagrywaniu gry; okno sprawdza nowe dane co sekundę i rysuje kafelki tylko po nowym odczycie.",
+      "References": [
+        "v20/App.ps1",
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "D-02",
+      "Area": "D",
+      "Title": "CPU load from ProcessorInformation _Total PercentProcessorUtility, capped at 100",
+      "Status": "done",
+      "Files": [
+        "v20/Native.ps1",
+        "v20/Sampler.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "cpu-sample",
+        "native-helper"
+      ],
+      "Note": "PercentProcessorUtility, zapasowo GetSystemTimes. Dokładność na różnych CPU sprawdza ACC-06.",
+      "References": [
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "D-03",
+      "Area": "D",
+      "Title": "GPU load and VRAM from GPUEngine and GPUAdapterMemory counters",
+      "Status": "done",
+      "Files": [
+        "v20/Sampler.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "native-helper",
+        "sampler-runs"
+      ],
+      "Note": "Obciążenie używa najbardziej zajętego silnika GPU, VRAM używa licznika pamięci. Maszyna bez GPU pozostaje w ACC-06.",
+      "References": [
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "D-04",
+      "Area": "D",
+      "Title": "GPU temperature from D3DKMT (WDDM 2.4+), nvidia-smi fallback; no CPU temperature",
+      "Status": "done",
+      "Files": [
+        "v20/Sampler.ps1"
+      ],
+      "Tests": [
+        "native-helper"
+      ],
+      "Note": "D3DKMT i sprawdzane nvidia-smi. Faktyczne temperatury na GPU różnych producentów wymagają sprzętu.",
+      "References": []
+    },
+    {
+      "Id": "D-05",
+      "Area": "D",
+      "Title": "CPU throttling from PercentPerformanceLimit",
+      "Status": "done",
+      "Files": [
+        "v20/Sampler.ps1"
+      ],
+      "Tests": [
+        "cpu-sample"
+      ],
+      "Note": "Limit i efektywna wydajność z liczników ProcessorInformation.",
+      "References": []
+    },
+    {
+      "Id": "D-06",
+      "Area": "D",
+      "Title": "Refresh rate per monitor from EnumDisplaySettings",
+      "Status": "done",
+      "Files": [
+        "v20/Sampler.ps1"
+      ],
+      "Tests": [
+        "native-helper",
+        "QA:BAT-PL"
+      ],
+      "Note": "Odczyt poszczególnych ekranów, odpytywanie i aktualizacja po komunikacie o zmianie.",
+      "References": []
+    },
+    {
+      "Id": "D-07",
+      "Area": "D",
+      "Title": "Operations: RunspacePool opened once, queue, one change at a time, time limit, cancel",
+      "Status": "done",
+      "Files": [
+        "v20/App.ps1",
+        "v20/Guarded.ps1"
+      ],
+      "Tests": [
+        "package-check-once",
+        "mutation-lock-reentrant",
+        "QA:BAT-PL"
+      ],
+      "Note": "Pula runspace, osobny sampler, kolejka i blokada jednej zmiany. Odczyty można anulować; operacje podniesione do administratora mają limit czasu, a część kończy się niezależnie od okna. Testy package-check-once i mutation-lock-reentrant.",
+      "References": []
+    },
+    {
+      "Id": "D-08",
+      "Area": "D",
+      "Title": "Privileges: HKCU in the user process, one UAC per decision, ProgramData state with explicit ACL",
+      "Status": "done",
+      "Files": [
+        "v20/Elevated.ps1",
+        "v20/Guarded.ps1",
+        "v20/Platform.ps1",
+        "v20/Suite.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "foreign-admin-operations",
+        "foreign-admin-debloat-keys",
+        "foreign-admin-owner-state"
+      ],
+      "Note": "Odczyt w procesie użytkownika, HKCU w procesie użytkownika, jedna zgoda UAC na decyzję, stan w ProgramData z jawnym ACL. Dzienniki zostają zgodne ze starszymi zapisami; mieszane operacje konta przy UAC innej osoby mogą wymagać wykonania z pierwotnego konta. Testy foreign-admin-*.",
+      "References": []
+    },
+    {
+      "Id": "D-09",
+      "Area": "D",
+      "Title": "One plan for preview and execution, with SHA-256; executor refuses a changed system",
+      "Status": "done",
+      "Files": [
+        "v20/SelectionPlan.ps1",
+        "v20/classic/DebloatPlan.ps1",
+        "v20/DebloatCatalog.ps1",
+        "v20/Guarded.ps1",
+        "v20/Profiles.ps1",
+        "v20/Suite.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Suite.Tools.ps1",
+        "v20/Test-Engine.Integration.ps1",
+        "v20/ToolsUi.ps1",
+        "v20/classic/Renovation.ps1"
+      ],
+      "Tests": [
+        "debloat-plan-hash",
+        "profile-plan-hash-wired",
+        "profile-plan-executor-refuses",
+        "selection-plan-hash",
+        "selection-plan-executor-refuses",
+        "selection-candidates-carry-state",
+        "timed-debloat-preview",
+        "restored-selection-plans",
+        "preview-plan-digests"
+      ],
+      "Note": "F-05 obejmowało tylko profile. D-09 obejmuje także Debloat, Debloat czasowy, Hardening, Prywatność, Appx, OEM, Fast Startup i Renovation. Okno wiąże podgląd z żądaniem skrótem SHA-256. Wykonawca sprawdza skrót, a dla pozycji z możliwym odczytem weryfikuje stan przed zapisem. Pozycje chronione, których stanu nie można odczytać przed UAC, są oznaczone warunkowo. Import listy Debloat i paczki aplikacji sprawdza również skrót pliku.",
+      "References": [
+        "v20/Test-Engine.ps1",
+        "v20/classic/DebloatJournal.ps1"
+      ]
+    },
+    {
+      "Id": "D-10",
+      "Area": "D",
+      "Title": "Journals: intent before the change and an atomic file change",
+      "Status": "done",
+      "Files": [
+        "v20/GamePresets.ps1"
+      ],
+      "Tests": [
+        "intent-written-before-adapter",
+        "interrupted-apply-can-be-restored",
+        "QA:Migration-5.1"
+      ],
+      "Note": "Zapis zamierzonego stanu przed zmianą i atomowa zamiana pliku.",
+      "References": []
+    },
+    {
+      "Id": "D-11",
+      "Area": "D",
+      "Title": "Startup list like Task Manager: Run keys and folders with StartupApproved state",
+      "Status": "done",
+      "Files": [
+        "v20/Engine.psm1",
+        "v20/Sampler.ps1",
+        "v20/App.Actions.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "startup-task-manager-list"
+      ],
+      "Note": "Run, foldery Autostart i stan StartupApproved. Zadania nie zawyżają liczby aplikacji startowych.",
+      "References": [
+        "v20/App.ps1",
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "D-12",
+      "Area": "D",
+      "Title": "Antivirus from SecurityCenter2; Get-MpComputerStatus on Windows Server",
+      "Status": "done",
+      "Files": [
+        "v20/Engine.psm1",
+        "v20/Sampler.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "antivirus-read",
+        "score-antivirus"
+      ],
+      "Note": "Stan w SecurityCenter2, Defender jako zapasowe źródło.",
+      "References": [
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "D-13",
+      "Area": "D",
+      "Title": "Ping through System.Net.NetworkInformation.Ping",
+      "Status": "done",
+      "Files": [
+        "v20/measure/Measure.ps1"
+      ],
+      "Tests": [
+        "QA:Engine-5.1"
+      ],
+      "Note": "Pomiar opóźnienia przez .NET Ping. Interfejs testu pod obciążeniem rozlicza A2-11.",
+      "References": []
+    },
+    {
+      "Id": "D-14",
+      "Area": "D",
+      "Title": "Closing apps: CloseMainWindow, wait up to 10 s, then ask",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Classic.ps1",
+        "v20/classic/DebloatServices.ps1",
+        "v20/DebloatCatalog.ps1",
+        "v20/Suite.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "debloat-launchers",
+        "debloat-rules-device-skips"
+      ],
+      "Note": "Próba zwykłego zamknięcia, oczekiwanie i osobny wybór wymuszenia. Tylko procesy właściwej sesji.",
+      "References": []
+    },
+    {
+      "Id": "D-15",
+      "Area": "D",
+      "Title": "winget: one package at a time with an exit code per package",
+      "Status": "done",
+      "Files": [
+        "v20/Test-Engine.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "winget-per-package-codes"
+      ],
+      "Note": "Instalacja i wynik osobno dla każdego pakietu. Test nie instaluje aplikacji.",
+      "References": [
+        "v20/Suite.ps1"
+      ]
+    },
+    {
+      "Id": "D-16",
+      "Area": "D",
+      "Title": "Timed debloat: one-time SYSTEM task runs the undo; overdue check at start",
+      "Status": "done",
+      "Files": [
+        "v20/LiveUi.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Test-Engine.ps1",
+        "v20/TimedDebloat.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "timed-debloat-preview",
+        "timed-debloat-consent",
+        "timed-debloat-durable-journal"
+      ],
+      "Note": "30, 60 lub 120 minut dla wybranych usług; od beta 10 start ręczny zamiast wyłączenia (BETA-01). Zadanie SYSTEM korzysta z chronionego skryptu i dziennika. Harmonogram, cofanie po restarcie i rzeczywista zmiana usług wymagają próby w VM.",
+      "References": [
+        "v20/Suite.ps1"
+      ]
+    },
+    {
+      "Id": "D-17",
+      "Area": "D",
+      "Title": "Modern Standby laptops: power mode overlay or ms-settings:powersleep",
+      "Status": "done",
+      "Files": [
+        "v20/Engine.psm1",
+        "v20/ManagementUi.ps1",
+        "v20/Native.ps1",
+        "v20/PowerNative.ps1",
+        "v20/Sampler.ps1"
+      ],
+      "Tests": [
+        "native-helper",
+        "QA:BAT-PL"
+      ],
+      "Note": "Wykrywa Modern Standby, próbuje ustawić tryb z kontrolnym odczytem i wskazuje Ustawienia. Test na właściwym laptopie w ACC-01.",
+      "References": []
+    },
+    {
+      "Id": "D-18",
+      "Area": "D",
+      "Title": "Running game detection every 3 s in the sampler",
+      "Status": "done",
+      "Files": [
+        "v20/LiveUi.ps1",
+        "v20/Sampler.ps1"
+      ],
+      "Tests": [
+        "game-targets-read",
+        "sampler-runs"
+      ],
+      "Note": "Wykrywanie gier w samplerze z rozróżnieniem sesji.",
+      "References": []
+    },
+    {
+      "Id": "D-19",
+      "Area": "D",
+      "Title": "Window size: 92% of WorkArea, at most 1380x880, minimum about 900x600",
+      "Status": "done",
+      "Files": [
+        "v20/App.ps1"
+      ],
+      "Tests": [
+        "QA:BAT-PL",
+        "QA:BAT-EN"
+      ],
+      "Note": "Rozmiar z WorkArea, przewijany panel i zmienna liczba kolumn wykresów. Pełna matryca DPI w ACC-01.",
+      "References": []
+    },
+    {
+      "Id": "D-20",
+      "Area": "D",
+      "Title": "Integrity check once at start, not on every Engine import",
+      "Status": "done",
+      "Files": [
+        "v20/Verify-Package.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "package-check-once"
+      ],
+      "Note": "Kontrola zawartości i podręczny zapis znaczników plików ograniczają ponowne liczenie skrótów.",
+      "References": [
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "D-21",
+      "Area": "D",
+      "Title": "One native helper class compiled once with Add-Type",
+      "Status": "done",
+      "Files": [
+        "v20/Native.ps1",
+        "v20/PowerNative.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "native-helper"
+      ],
+      "Note": "Jedna współdzielona klasa skompilowana raz w procesie, także przy kilku runspace.",
+      "References": [
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "Z-01",
+      "Area": "Z",
+      "Title": "Windows PowerShell 5.1 only; 5.1 parser over all files",
+      "Status": "done",
+      "Files": [
+        "v20/Start.ps1"
+      ],
+      "Tests": [
+        "parse-whole-release",
+        "QA:Engine-5.1"
+      ],
+      "Note": "Składnia całej paczki sprawdzona w Windows PowerShell 5.1.",
+      "References": []
+    },
+    {
+      "Id": "Z-02",
+      "Area": "Z",
+      "Title": "64-bit: Sysnative in .bat, Start.ps1 relaunch, if not defined",
+      "Status": "done",
+      "Files": [
+        "Start-WinTunePro.bat",
+        "Test-WinTunePro.bat",
+        "v20/Start.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Verify-Package.ps1"
+      ],
+      "Tests": [
+        "windows-powershell-path",
+        "QA:BAT-PL"
+      ],
+      "Note": "Sysnative dla procesu 32-bitowego oraz ponowny start w Windows PowerShell.",
+      "References": []
+    },
+    {
+      "Id": "Z-03",
+      "Area": "Z",
+      "Title": "System language: no parsing of tool text, counters through CIM, invariant culture, no wmic",
+      "Status": "done",
+      "Files": [
+        "v20/engine/Signals.ps1",
+        "v20/Native.ps1",
+        "v20/Sampler.ps1"
+      ],
+      "Tests": [
+        "cpu-sample",
+        "frame-csv",
+        "power-list-parse"
+      ],
+      "Note": "Silnik nie parsuje tekstu narzędzi: liczniki przez CIM lub funkcje Windows, kultura invariant, brak wmic (poza wzorcem testu). Test no-language-text-cim-limits.",
+      "References": []
+    },
+    {
+      "Id": "Z-04",
+      "Area": "Z",
+      "Title": "CIM locally through DCOM, always with a time limit",
+      "Status": "done",
+      "Files": [
+        "v20/engine/Core.ps1",
+        "v20/Sampler.ps1",
+        "v20/shared/SpecSheet.ps1"
+      ],
+      "Tests": [
+        "sampler-runs",
+        "cpu-sample"
+      ],
+      "Note": "Każde wywołanie CIM w v20 ma OperationTimeoutSec albo jawny limit; sampler używa lokalnego DCOM. Testy sampler-runs, cpu-sample i no-language-text-cim-limits.",
+      "References": []
+    },
+    {
+      "Id": "Z-05",
+      "Area": "Z",
+      "Title": "Standard account and UAC with another administrator; UAC refusal is Cancelled",
+      "Status": "done",
+      "Files": [
+        "v20/Elevated.ps1",
+        "v20/Guarded.ps1"
+      ],
+      "Tests": [
+        "foreign-admin-operations",
+        "foreign-admin-owner-state"
+      ],
+      "Note": "Ścieżka rozdziela konto przy biurku od konta podniesionego. Rzeczywistą odmowę i podanie danych innego administratora sprawdza tester.",
+      "References": [
+        "v20/Platform.ps1"
+      ]
+    },
+    {
+      "Id": "Z-06",
+      "Area": "Z",
+      "Title": "Organization policies: Constrained Language message, GPO message in .bat, policy values marked",
+      "Status": "done",
+      "Files": [
+        "Start-WinTunePro.bat",
+        "Test-WinTunePro.bat",
+        "v20/Guarded.ps1",
+        "v20/Start.ps1",
+        "v20/Suite.ps1"
+      ],
+      "Tests": [
+        "restore-point-policy-blocks",
+        "domain-read-only",
+        "QA:Restricted-control"
+      ],
+      "Note": "Komunikat Constrained Language w Start.ps1, komunikat GPO w plikach .bat, blokada domeny i oznaczenie istniejących zasad w Hardening i Ochronie systemu. Próbna kontrola WDAC/AppLocker na komputerze z polityką jest ręczna (ACC-02); kod obsługi jest kompletny.",
+      "References": []
+    },
+    {
+      "Id": "Z-07",
+      "Area": "Z",
+      "Title": "Authenticode signature on all scripts before a public release",
+      "Status": "manual",
+      "Files": [],
+      "Tests": [],
+      "Note": "Prywatna beta jest niepodpisana. Wydanie publiczne wymaga zaufanego podpisu Authenticode.",
+      "References": []
+    },
+    {
+      "Id": "Z-08",
+      "Area": "Z",
+      "Title": "Encoding: UTF-8 with BOM for non-ASCII scripts, .bat ASCII with CRLF",
+      "Status": "done",
+      "Files": [
+        "Start-WinTunePro.bat",
+        "Test-WinTunePro.bat"
+      ],
+      "Tests": [
+        "text-hygiene",
+        "QA:Restricted-control"
+      ],
+      "Note": "Skrypty z polskimi znakami mają UTF-8 z BOM, uruchamiacze są ASCII z CRLF.",
+      "References": [
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "Z-09",
+      "Area": "Z",
+      "Title": "Windows version by build number (Windows 11 is build 22000 or later)",
+      "Status": "done",
+      "Files": [
+        "v20/Appearance.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "start10-keys",
+        "QA:BAT-PL"
+      ],
+      "Note": "Widok identyfikuje Windows 11 po kompilacji. Windows 10 wymaga próby ACC-01.",
+      "References": [
+        "v20/Suite.ps1"
+      ]
+    },
+    {
+      "Id": "Z-10",
+      "Area": "Z",
+      "Title": "Hardware: laptop by ChassisTypes, GPU vendor by PNPDeviceID, VRAM by qwMemorySize",
+      "Status": "done",
+      "Files": [
+        "v20/Engine.psm1",
+        "v20/Sampler.ps1",
+        "v20/App.Pages.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "hardware-read"
+      ],
+      "Note": "ChassisTypes, identyfikator producenta z PNPDeviceID, pamięć z qwMemorySize, obsługa Intel Arc. Weryfikacja sprzętowa w ACC-01.",
+      "References": [
+        "v20/App.ps1",
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "Z-11",
+      "Area": "Z",
+      "Title": "Antivirus by D-12; Defender state read back after a change",
+      "Status": "done",
+      "Files": [
+        "v20/Sampler.ps1"
+      ],
+      "Tests": [
+        "antivirus-read",
+        "score-antivirus"
+      ],
+      "Note": "Stan Defendera jest odczytywany przez D-12 i po zmianie odczytywany ponownie. Rzeczywista zmiana przy włączonej Tamper Protection wymaga komputera testowego (ACC-05/ACC-06); nie brakuje kodu.",
+      "References": []
+    },
+    {
+      "Id": "Z-12",
+      "Area": "Z",
+      "Title": "Paths from GetFolderPath; no C:\\ or C:\\Users\\Default assumptions",
+      "Status": "done",
+      "Files": [
+        "v20/classic/State.ps1",
+        "v20/classic/Optimize.ps1",
+        "v20/Suite.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "QA:Migration-5.1",
+        "package-paths"
+      ],
+      "Note": "Ścieżki pochodzą z GetFolderPath i SpecialFolder; w zmienianych ścieżkach nie ma założeń C:\\ ani C:\\Users\\Default. Test package-paths obejmuje spacje i znak Unicode; profil z polskimi znakami pozostaje próbą ręczną (ACC-01).",
+      "References": [
+        "v20/classic/System.ps1"
+      ]
+    },
+    {
+      "Id": "Z-13",
+      "Area": "Z",
+      "Title": "powercfg, winget, DISM, sfc always with a time limit",
+      "Status": "done",
+      "Files": [
+        "v20/engine/Power.ps1",
+        "v20/classic/System.ps1",
+        "v20/games/GameSession.ps1",
+        "v20/Guarded.ps1",
+        "v20/measure/Measure.ps1",
+        "v20/Platform.ps1",
+        "v20/PowerNative.ps1",
+        "v20/Sampler.ps1",
+        "v20/shared/Power.ps1",
+        "v20/Start.ps1",
+        "v20/Test-Engine.ps1",
+        "v20/voice-host.ps1",
+        "v20/App.Events.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "repair-elevated-time-limit",
+        "winget-per-package-codes",
+        "elevated-time-limit",
+        "tool-time-limits",
+        "tool-timeout-ends-process",
+        "powercfg-shared-time-limit",
+        "tool-time-limits-everywhere"
+      ],
+      "Note": "Beta 10: powercfg 60 s, winget 10 min, DISM i SFC 30 min (CheckHealth 10 min) w GUI v20, modułach wspólnych i v20\\classic. Po limicie proces jest kończony po własnym PID (DISM/SFC razem z procesami potomnymi przez taskkill /PID /T), nigdy po nazwie. Test skanuje wszystkie skrypty wykonawcze pod kątem wywołań bez limitu. Zachowanie bez sieci (winget) sprawdza tester.",
+      "References": [
+        "v20/App.ps1",
+        "v20/Suite.ps1",
+        "v20/classic/State.ps1"
+      ]
+    },
+    {
+      "Id": "Z-14",
+      "Area": "Z",
+      "Title": "One instance per user: Local mutex, second start brings the first window forward",
+      "Status": "done",
+      "Files": [
+        "v20/Start.ps1",
+        "v20/TimedDebloat.ps1"
+      ],
+      "Tests": [
+        "mutation-lock-reentrant",
+        "concurrent-write-is-refused"
+      ],
+      "Note": "Jedno okno na SID użytkownika i jawna kontrola dostępu do blokady zmiany. Przekazanie okna między dwiema instancjami oraz ACL między kontami wymagają osobnego sprawdzenia.",
+      "References": []
+    },
+    {
+      "Id": "Z-15",
+      "Area": "Z",
+      "Title": "Look like Windows: theme from AppsUseLightTheme, high contrast, Segoe UI Variable on Windows 11",
+      "Status": "done",
+      "Files": [
+        "v20/App.ps1",
+        "v20/Appearance.ps1"
+      ],
+      "Tests": [
+        "QA:BAT-PL",
+        "QA:BAT-EN"
+      ],
+      "Note": "Motyw, kontrast systemowy i czcionka według wersji Windows.",
+      "References": []
+    },
+    {
+      "Id": "DB-01",
+      "Area": "DB",
+      "Title": "Xbox services skipped when Gaming Services or the Xbox app is installed",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "debloat-rules-device-skips"
+      ],
+      "Note": "Zachowuje usługi Xbox, gdy wykryto Xbox lub Gaming Services.",
+      "References": [
+        "v20/Test-Engine.ps1",
+        "v20/classic/DebloatServices.ps1"
+      ]
+    },
+    {
+      "Id": "DB-02",
+      "Area": "DB",
+      "Title": "WbioSrvc skipped when a biometric reader exists",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "debloat-rules-device-skips"
+      ],
+      "Note": "Zachowuje Windows Hello dla urządzeń biometrycznych.",
+      "References": [
+        "v20/Test-Engine.ps1",
+        "v20/classic/DebloatServices.ps1"
+      ]
+    },
+    {
+      "Id": "DB-03",
+      "Area": "DB",
+      "Title": "TabletInputService and sensor services skipped on touch screens and with sensors",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "debloat-rules-device-skips"
+      ],
+      "Note": "Zachowuje obsługę dotyku i czujników, jeśli je wykryto.",
+      "References": [
+        "v20/Test-Engine.ps1",
+        "v20/classic/DebloatServices.ps1"
+      ]
+    },
+    {
+      "Id": "DB-04",
+      "Area": "DB",
+      "Title": "SCardSvr, WebClient, CscService skipped on domain computers",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "debloat-rules-device-skips",
+        "domain-read-only"
+      ],
+      "Note": "Zachowuje usługi kart, WebDAV i plików offline na komputerze w domenie.",
+      "References": [
+        "v20/Test-Engine.ps1",
+        "v20/classic/DebloatServices.ps1"
+      ]
+    },
+    {
+      "Id": "DB-05",
+      "Area": "DB",
+      "Title": "Spooler and stisvc skipped when printers or scanners exist",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "debloat-rules-device-skips"
+      ],
+      "Note": "Zachowuje obsługę drukarek i skanerów przy wykryciu sprzętu.",
+      "References": [
+        "v20/Test-Engine.ps1",
+        "v20/classic/DebloatServices.ps1"
+      ]
+    },
+    {
+      "Id": "DB-06",
+      "Area": "DB",
+      "Title": "SharedAccess and icssvc only after asking (mobile hotspot)",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "debloat-rules-plain-pc"
+      ],
+      "Note": "Hotspot wymaga zaznaczenia usług.",
+      "References": [
+        "v20/Test-Engine.ps1",
+        "v20/classic/DebloatServices.ps1"
+      ]
+    },
+    {
+      "Id": "DB-07",
+      "Area": "DB",
+      "Title": "FontCache3.0.0.0 removed from the list",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "debloat-catalog-removals"
+      ],
+      "Note": "Usunięto FontCache3.0.0.0.",
+      "References": [
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "DB-08",
+      "Area": "DB",
+      "Title": "WpnService only on an explicit choice",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "debloat-rules-plain-pc"
+      ],
+      "Note": "Powiadomienia wymagają zaznaczenia usługi.",
+      "References": [
+        "v20/Test-Engine.ps1",
+        "v20/classic/DebloatServices.ps1"
+      ]
+    },
+    {
+      "Id": "DB-09",
+      "Area": "DB",
+      "Title": "WSearch and DoSvc effects described in the preview",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "debloat-rules-plain-pc"
+      ],
+      "Note": "Podgląd opisuje wpływ na wyszukiwanie i dostarczanie aktualizacji.",
+      "References": [
+        "v20/Test-Engine.ps1",
+        "v20/classic/DebloatServices.ps1"
+      ]
+    },
+    {
+      "Id": "DB-10",
+      "Area": "DB",
+      "Title": "msedgewebview2 process removed from the list",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "debloat-catalog-removals"
+      ],
+      "Note": "Wyłączono propozycję zamykania msedgewebview2.",
+      "References": [
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "DB-11",
+      "Area": "DB",
+      "Title": "lghub, iCUE, Armoury Crate not closed by default",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/SuiteUi.ps1"
+      ],
+      "Tests": [
+        "debloat-plan-shape"
+      ],
+      "Note": "Programy peryferiów są opcjonalne i domyślnie odznaczone.",
+      "References": [
+        "v20/classic/DebloatServices.ps1"
+      ]
+    },
+    {
+      "Id": "DB-12",
+      "Area": "DB",
+      "Title": "Never close the launcher of a game that is running",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatServices.ps1",
+        "v20/DebloatCatalog.ps1",
+        "v20/SuiteUi.ps1"
+      ],
+      "Tests": [
+        "debloat-launchers",
+        "game-targets-read"
+      ],
+      "Note": "Launcher i komunikator są zachowane po wykryciu aktywnej gry.",
+      "References": []
+    },
+    {
+      "Id": "SC-01",
+      "Area": "SC",
+      "Title": "Health score: startup count by D-11",
+      "Status": "done",
+      "Files": [
+        "v20/Engine.psm1",
+        "v20/Sampler.ps1",
+        "v20/App.Actions.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "startup-task-manager-list"
+      ],
+      "Note": "Wynik bierze liczbę włączonych wpisów autostartu.",
+      "References": [
+        "v20/App.ps1",
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "SC-02",
+      "Area": "SC",
+      "Title": "Health score: antivirus by D-12, no Defender-off penalty with another antivirus",
+      "Status": "done",
+      "Files": [
+        "v20/Engine.psm1",
+        "v20/Sampler.ps1",
+        "v20/App.Pages.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "score-antivirus"
+      ],
+      "Note": "Brak kary przy włączonym innym antywirusie.",
+      "References": [
+        "v20/App.ps1",
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "SC-03",
+      "Area": "SC",
+      "Title": "Health score: process count penalty removed",
+      "Status": "done",
+      "Files": [
+        "v20/Engine.psm1",
+        "v20/Test-Engine.ps1"
+      ],
+      "Tests": [
+        "score-clear",
+        "smart-ignores-process-count"
+      ],
+      "Note": "Liczba procesów pozostaje odczytem informacyjnym.",
+      "References": []
+    },
+    {
+      "Id": "SC-04",
+      "Area": "SC",
+      "Title": "Health score: CPU as a 10-second average from the sampler",
+      "Status": "done",
+      "Files": [
+        "v20/Engine.psm1",
+        "v20/LiveUi.ps1",
+        "v20/Sampler.ps1",
+        "v20/App.Actions.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "sampler-cpu-average"
+      ],
+      "Note": "Okno rzeczywistych 10 sekund, z zapasowym pomiarem przy braku próbek. Etap 2 (RC2-01): średnia CPU nie wpływa już na wynik; zostaje pomiarem analizy i kafelków.",
+      "References": [
+        "v20/App.ps1",
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "SC-05",
+      "Area": "SC",
+      "Title": "Health score: available RAM, no WorkingSet sum shown as used RAM",
+      "Status": "done",
+      "Files": [
+        "v20/Engine.psm1",
+        "v20/Sampler.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "transient-score-0",
+        "transient-score-100"
+      ],
+      "Note": "Dostępna pamięć z Windows, bez sumowania zestawów roboczych. Etap 2 (RC2-01): wolna pamięć nie wpływa już na wynik; zostaje pomiarem analizy i kafelków.",
+      "References": [
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "SC-06",
+      "Area": "SC",
+      "Title": "Smart profile: goal question plus detected hardware instead of a process threshold",
+      "Status": "done",
+      "Files": [
+        "v20/App.ps1",
+        "v20/LiveUi.ps1",
+        "v20/Profiles.ps1",
+        "v20/Test-Engine.ps1"
+      ],
+      "Tests": [
+        "smart-goal-desktop",
+        "smart-goal-laptop",
+        "smart-battery"
+      ],
+      "Note": "Wybór celu i decyzja oparta na sprzęcie.",
+      "References": []
+    },
+    {
+      "Id": "NF-01",
+      "Area": "NF",
+      "Title": "Live dashboard tiles with 60-second charts and stale marking",
+      "Status": "done",
+      "Files": [
+        "v20/App.ps1",
+        "v20/LiveUi.ps1",
+        "v20/Sampler.ps1",
+        "v20/App.Actions.ps1",
+        "v20/App.SelfTest.ps1"
+      ],
+      "Tests": [
+        "sampler-runs",
+        "sampler-stops",
+        "QA:BAT-PL",
+        "QA:BAT-EN"
+      ],
+      "Note": "Kafle, okno 60 sekund i oznaczenie starych odczytów. Wydajność i dokładność pomiaru w ACC-06.",
+      "References": [
+        "v20/Native.ps1"
+      ]
+    },
+    {
+      "Id": "NF-02",
+      "Area": "NF",
+      "Title": "Game panel: GOG and Ubisoft Connect discovery, running-game badge, browsers for cloud gaming",
+      "Status": "done",
+      "Files": [
+        "v20/Engine.psm1",
+        "v20/Gaming.ps1",
+        "v20/shared/GameApps.ps1",
+        "v20/App.Actions.ps1"
+      ],
+      "Tests": [
+        "game-targets-read",
+        "QA:BAT-PL"
+      ],
+      "Note": "GOG i Ubisoft Connect są wykrywane, działająca gra ma plakietkę, a przeglądarki obsługują chmurę. Test game-targets-read i testy restored-*.",
+      "References": [
+        "v20/App.ps1"
+      ]
+    },
+    {
+      "Id": "NF-03",
+      "Area": "NF",
+      "Title": "DNS: use the fastest after a measurement, with preview and undo",
+      "Status": "done",
+      "Files": [
+        "v20/App.ps1",
+        "v20/Engine.psm1",
+        "v20/Profiles.ps1",
+        "v20/Test-Engine.ps1",
+        "v20/App.Actions.ps1",
+        "v20/App.Events.ps1",
+        "v20/App.Pages.ps1"
+      ],
+      "Tests": [
+        "dns-provider-map",
+        "dns-fastest-only-public"
+      ],
+      "Note": "Wynik wybiera znanego dostawcę, następnie podgląd i cofanie Guarded.",
+      "References": []
+    },
+    {
+      "Id": "NF-04",
+      "Area": "NF",
+      "Title": "Status bar: administrator, power, plan, last analysis, running tasks with Cancel",
+      "Status": "done",
+      "Files": [
+        "v20/App.ps1",
+        "v20/LiveUi.ps1",
+        "v20/Native.ps1",
+        "v20/Sampler.ps1"
+      ],
+      "Tests": [
+        "QA:BAT-PL",
+        "QA:BAT-EN"
+      ],
+      "Note": "Pasek stanu z zasilaniem, uprawnieniami i anulowaniem odczytów.",
+      "References": []
+    },
+    {
+      "Id": "NF-05",
+      "Area": "NF",
+      "Title": "Restore the warm beige light theme",
+      "Status": "done",
+      "Files": [
+        "v20/Appearance.ps1",
+        "v20/App.SelfTest.ps1"
+      ],
+      "Tests": [
+        "QA:BAT-PL",
+        "QA:BAT-EN"
+      ],
+      "Note": "Przywrócono ciepłą paletę z bety 7 po uwagach testera do jasnego motywu bety 8.",
+      "References": [
+        "v20/App.ps1"
+      ]
+    },
+    {
+      "Id": "NF-06",
+      "Area": "NF",
+      "Title": "Honest privacy texts: AllowTelemetry=0 on Home/Pro, Copilot policy read back",
+      "Status": "done",
+      "Files": [
+        "v20/Suite.ps1",
+        "v20/Test-Engine.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "privacy-telemetry-edition",
+        "privacy-honest-state"
+      ],
+      "Note": "Wyjaśnia polityki Telemetrii i Copilota oraz odczytuje wartości po zmianie.",
+      "References": []
+    },
+    {
+      "Id": "NF-07",
+      "Area": "NF",
+      "Title": "Domain computers: read-only mode with a clear message",
+      "Status": "done",
+      "Files": [
+        "v20/App.ps1",
+        "v20/Engine.psm1",
+        "v20/Guarded.ps1",
+        "v20/LiveUi.ps1",
+        "v20/Native.ps1",
+        "v20/Platform.ps1",
+        "v20/PowerNative.ps1",
+        "v20/Sampler.ps1",
+        "v20/Test-Engine.ps1",
+        "v20/App.Actions.ps1",
+        "v20/App.Pages.ps1"
+      ],
+      "Tests": [
+        "domain-join-read",
+        "domain-read-only",
+        "domain-undo-allowed"
+      ],
+      "Note": "Tryb odczytu w domenie, z możliwością cofnięcia własnych wcześniejszych zmian.",
+      "References": []
+    },
+    {
+      "Id": "T-01",
+      "Area": "T",
+      "Title": "Package test: 5.1 parser over the whole release",
+      "Status": "done",
+      "Files": [
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "parse-whole-release",
+        "QA:Engine-5.1"
+      ],
+      "Note": "Parser Windows PowerShell 5.1 obejmuje całą paczkę v20 (Run-Tests i autotest).",
+      "References": [
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "T-02",
+      "Area": "T",
+      "Title": "Package test: no control characters below 0x20 except TAB, CR, LF",
+      "Status": "done",
+      "Files": [
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "text-hygiene"
+      ],
+      "Note": "Kontrola znaków sterujących.",
+      "References": [
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "T-03",
+      "Area": "T",
+      "Title": "Package test: every package path literal exists",
+      "Status": "done",
+      "Files": [
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "package-paths",
+        "voice-host-present"
+      ],
+      "Note": "Kontrola jawnych ścieżek runtime, w tym tych używanych przez mosty WPF.",
+      "References": [
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "T-04",
+      "Area": "T",
+      "Title": "Package test: non-ASCII scripts have a UTF-8 BOM",
+      "Status": "done",
+      "Files": [
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "text-hygiene"
+      ],
+      "Note": "Kontrola BOM i formatu uruchamiaczy.",
+      "References": [
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "ACC-01",
+      "Area": "ACC",
+      "Title": "Test matrix: Windows 10 22H2 PL, Windows 11 24H2 PL/EN, standard and admin, Modern Standby, NVIDIA/AMD/Intel, VM without GPU, 100/150/200%, 1366x768",
+      "Status": "manual",
+      "Files": [],
+      "Tests": [],
+      "Note": "Dostępny komputer to Windows 11 build 26300, konto bez podniesienia. Pełna macierz Windows 10 i 11, kont, GPU, laptopów i skalowań jest do sprawdzenia.",
+      "References": []
+    },
+    {
+      "Id": "ACC-02",
+      "Area": "ACC",
+      "Title": "Start from .bat on a fresh profile with Restricted policy; policies unchanged",
+      "Status": "manual",
+      "Files": [],
+      "Tests": [
+        "QA:Restricted-control",
+        "QA:BAT-PL",
+        "QA:BAT-EN"
+      ],
+      "Note": "Na komputerze kompilacji sprawdza się negatywną kontrolę Restricted i BAT w procesie z blokadą. Świeży profil na innej instalacji nadal wymaga testera.",
+      "References": []
+    },
+    {
+      "Id": "ACC-03",
+      "Area": "ACC",
+      "Title": "v19 data visible and restorable in v20",
+      "Status": "manual",
+      "Files": [],
+      "Tests": [
+        "QA:Migration-5.1"
+      ],
+      "Note": "Automatyczna zgodność na danych testowych. Pełna próba z historią użytkownika v19 pozostaje do wykonania.",
+      "References": []
+    },
+    {
+      "Id": "ACC-04",
+      "Area": "ACC",
+      "Title": "Interruptions: kill during a game session, between file change and journal, mid action group; one damaged journal",
+      "Status": "manual",
+      "Files": [
+        "v20/Test-RollbackState.ps1"
+      ],
+      "Tests": [
+        "test-process-terminated-after-write",
+        "interrupted-apply-can-be-restored"
+      ],
+      "Note": "Automatyczny test przerwania transakcji zasilania z wykonawcą testowym. Przerwanie prawdziwej sesji gry, Debloat i zapisu konfiguracji gry jest ręczne.",
+      "References": []
+    },
+    {
+      "Id": "ACC-05",
+      "Area": "ACC",
+      "Title": "Consent matches the journal after execution, item by item",
+      "Status": "manual",
+      "Files": [
+        "v20/Test-RollbackState.ps1"
+      ],
+      "Tests": [
+        "debloat-plan-shape",
+        "restore-point-consent-line"
+      ],
+      "Note": "Porównać podgląd, zapis dziennika i stan po cofnięciu na odtwarzalnym systemie.",
+      "References": []
+    },
+    {
+      "Id": "ACC-06",
+      "Area": "ACC",
+      "Title": "Measurement accuracy against Task Manager (CPU 5, RAM 3, GPU 10 points)",
+      "Status": "manual",
+      "Files": [],
+      "Tests": [
+        "sampler-runs",
+        "cpu-sample",
+        "native-helper"
+      ],
+      "Note": "CPU ±5, RAM ±3 i GPU ±10 punktów, zużycie samplera i VM bez GPU wymagają odrębnych prób.",
+      "References": []
+    },
+    {
+      "Id": "ACC-07",
+      "Area": "ACC",
+      "Title": "Keyboard and screen reader path in Polish and English",
+      "Status": "manual",
+      "Files": [],
+      "Tests": [
+        "QA:BAT-PL",
+        "QA:BAT-EN"
+      ],
+      "Note": "Autotest przechodzi po przyciskach WPF. Pełną obsługę Narratorem i samą klawiaturą sprawdza tester.",
+      "References": []
+    },
+    {
+      "Id": "L-01",
+      "Area": "L",
+      "Title": "Background monitor outside the operation slot, with pause reasons",
+      "Status": "done",
+      "Files": [
+        "v20/Commands.ps1",
+        "v20/Timeline.ps1",
+        "v20/Workflows.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "timeline-read-only",
+        "QA:BAT-PL"
+      ],
+      "Note": "Monitor pracuje poza kolejką użytkownika. Informuje osobno o baterii, minimalizacji i braku informacji o zasilaniu."
+    },
+    {
+      "Id": "L-02",
+      "Area": "L",
+      "Title": "Compare five before and five after samples by median and variation",
+      "Status": "done",
+      "Files": [
+        "v20/Commands.ps1",
+        "v20/Test-Engine.ps1",
+        "v20/Timeline.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "timeline-five-per-phase",
+        "timeline-worse",
+        "timeline-unchanged",
+        "timeline-context-changed",
+        "timeline-requires-five"
+      ],
+      "Note": "Serie przed i po, mediany i rozrzut. Wynik wymaga porównywalnego kontekstu i opisuje CPU oraz RAM."
+    },
+    {
+      "Id": "L-03",
+      "Area": "L",
+      "Title": "Game-session hardware readings persisted as a one-second CSV stream",
+      "Status": "done",
+      "Files": [
+        "v20/Sampler.ps1",
+        "v20/Workflows.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "game-session-csv",
+        "sampler-runs"
+      ],
+      "Note": "CSV z czasem UTC i liczbami w stałym formacie. Sprawdzenie z rzeczywistą grą pozostaje ręczne."
+    },
+    {
+      "Id": "L-04",
+      "Area": "L",
+      "Title": "Background refresh of restart, GPU and startup facts",
+      "Status": "done",
+      "Files": [
+        "v20/LiveUi.ps1",
+        "v20/Sampler.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "QA:BAT-PL",
+        "sampler-runs"
+      ],
+      "Note": "Karty stanu odświeżane w tle, wynik analizy zachowuje własny czas i wartości."
+    },
+    {
+      "Id": "A2-01",
+      "Area": "A2",
+      "Title": "Adaptive analysis reads the v19 Score.Verdict field",
+      "Status": "done",
+      "Files": [
+        "v20/Workflows.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "QA:BAT-PL"
+      ],
+      "Note": "Pełna analiza wyświetla Score.Verdict dla zapisanego wyniku v19."
+    },
+    {
+      "Id": "A2-02",
+      "Area": "A2",
+      "Title": "Reconcile every v19 profile with the v20 selection",
+      "Status": "done",
+      "Files": [
+        "v20/Profiles.ps1"
+      ],
+      "References": [
+        "v20/App.ps1"
+      ],
+      "Tests": [
+        "catalog-parity",
+        "QA:Migration-5.1",
+        "profiles-v19-reconciled"
+      ],
+      "Note": "Wszystkie 21 definicji v19 ma miejsce w oknie: 15 profili przez mapę v19, profile katalogowe oraz comprehensive i extreme-lab jako podglądy, których wykonawca odmawia. Test profiles-v19-reconciled."
+    },
+    {
+      "Id": "A2-03",
+      "Area": "A2",
+      "Title": "Guided, automatic and lab Windows repair flows",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Renovation.ps1",
+        "v20/ToolsUi.ps1"
+      ],
+      "References": [
+        "v20/Platform.ps1",
+        "v20/Workflows.ps1"
+      ],
+      "Tests": [
+        "repair-guarded-operation",
+        "repair-write-is-lab-only",
+        "restored-classic-executors",
+        "restored-window-wiring"
+      ],
+      "Note": "Renovation 2.0 (Basic, Auto, Follow-me) w classic\\Renovation.ps1 jako diagnoza i naprawa wybranych znalezisk; DISM/SFC w PowerLab. Testy repair-*, restored-window-wiring."
+    },
+    {
+      "Id": "A2-04",
+      "Area": "A2",
+      "Title": "Privacy access failures and group rollback result",
+      "Status": "done",
+      "Files": [
+        "v20/Suite.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "privacy-honest-state"
+      ],
+      "Note": "Brak dostępu jest odróżniony od braku wartości; odczyt po zmianie w procesie użytkownika; nieudana pozycja przerywa partię i zostaje w dzienniku do cofnięcia. Test privacy-honest-state."
+    },
+    {
+      "Id": "A2-05",
+      "Area": "A2",
+      "Title": "Detailed optional power-setting and interrupted import results",
+      "Status": "done",
+      "Files": [
+        "v20/PowerPresets.ps1"
+      ],
+      "References": [
+        "v20/ManagementUi.ps1"
+      ],
+      "Tests": [
+        "QA:Migration-5.1"
+      ],
+      "Note": "9 opcjonalnych ustawień zasilania z klasyfikacją wymagane/opcjonalne i licznikami verified/skipped; import i usuwanie zapisują wynik każdej pozycji (State/Error) oraz stan partial. Test QA:Migration-5.1."
+    },
+    {
+      "Id": "A2-06",
+      "Area": "A2",
+      "Title": "Full v19 Appx catalog and preset sets",
+      "Status": "done",
+      "Files": [
+        "v20/RemovalSets.ps1",
+        "v20/SuiteUi.ps1"
+      ],
+      "References": [
+        "v20/Profiles.ps1",
+        "v20/Suite.ps1"
+      ],
+      "Tests": [
+        "suite-debloat-tiers",
+        "debloat-plan-shape",
+        "restored-appx-presets"
+      ],
+      "Note": "Pełny katalog Appx i zestawy Safe, Gaming, Minimal oraz ręczny wybór w oknie. Testy restored-appx-presets, suite-debloat-tiers i debloat-plan-shape."
+    },
+    {
+      "Id": "A2-07",
+      "Area": "A2",
+      "Title": "Additional OEM service groups, apps and effects",
+      "Status": "done",
+      "Files": [
+        "v20/RemovalSets.ps1"
+      ],
+      "References": [
+        "v20/Suite.ps1"
+      ],
+      "Tests": [
+        "suite-read-oem-scan",
+        "restored-vendor-groups"
+      ],
+      "Note": "8 grup usług OEM z tymi samymi usługami i oznaczeniami HIGH co lista classic. Test restored-vendor-groups."
+    },
+    {
+      "Id": "A2-08",
+      "Area": "A2",
+      "Title": "Show real backup restore mapping and partial result",
+      "Status": "done",
+      "Files": [
+        "v20/shared/UserDataRestore.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "References": [
+        "v20/Suite.ps1"
+      ],
+      "Tests": [
+        "QA:Migration-5.1"
+      ],
+      "Note": "Plan źródło->cel jest pokazany przed zgodą i porównywany przed kopiowaniem; wynik zapisuje ukończone foldery i flagę Partial. Test QA:Migration-5.1."
+    },
+    {
+      "Id": "A2-09",
+      "Area": "A2",
+      "Title": "Restore v19 shell-backup formats and handle drift",
+      "Status": "done",
+      "Files": [
+        "v20/LegacyShell.ps1"
+      ],
+      "References": [
+        "v20/Suite.ps1",
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "rc4-legacy-shell-import",
+        "start10-keys",
+        "suite-consent-shell-restore"
+      ],
+      "Note": "Kopie powłoki v20 (taskbar, start2.bin, startlayout) są tworzone i przywracane z weryfikacją. Stare kopie v19 taskband_before.reg i start2.bin.bak są przywracane po kontroli i imporcie do formatu v20 (RC4-06, etap 3): manifest sesji v19 wskazuje plik i to samo konto, plik należy do administratora, SYSTEM albo tego konta, treść przechodzi kontrolę. startlayout_before.xml (Windows 10) zostaje na dysku, bo Windows stosuje taki układ tylko do nowych profili."
+    },
+    {
+      "Id": "A2-10",
+      "Area": "A2",
+      "Title": "Associate the FPS captures with the same session",
+      "Status": "done",
+      "Files": [
+        "v20/Gaming.ps1",
+        "v20/Commands.ps1",
+        "v20/Workflows.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "frame-csv",
+        "frame-time-column",
+        "restored-capture-session"
+      ],
+      "Note": "Nagranie FPS niesie identyfikator sesji gry (SessionId); lista zapisanych nagrań pokazuje sesję, a okno przekazuje bieżącą sesję do nagrania. Test restored-capture-session."
+    },
+    {
+      "Id": "A2-11",
+      "Area": "A2",
+      "Title": "GUI bufferbloat and settings drift workflows",
+      "Status": "done",
+      "Files": [
+        "v20/Commands.ps1",
+        "v20/Workflows.ps1"
+      ],
+      "References": [
+        "v20/measure/Measure.ps1"
+      ],
+      "Tests": [
+        "restored-bufferbloat",
+        "restored-window-wiring"
+      ],
+      "Note": "Pomiar bufferbloat i dryf ustawień są w oknie: bufferbloat w module measure z tekstami dla każdego werdyktu, dryf wykrywa F-02. Testy restored-bufferbloat i restored-window-wiring."
+    },
+    {
+      "Id": "A2-12",
+      "Area": "A2",
+      "Title": "Context guide and PL/EN workflow messages",
+      "Status": "done",
+      "Files": [
+        "v20/ToolsUi.ps1"
+      ],
+      "References": [
+        "v20/SuiteUi.ps1"
+      ],
+      "Tests": [
+        "catalog-parity",
+        "restored-texts-in-catalogs"
+      ],
+      "Note": "Pomoc kontekstowa Show-Wtp20PageHelp dla każdej strony i komunikaty PL/EN z katalogów. Test restored-texts-in-catalogs sprawdza klucze help_*."
+    },
+    {
+      "Id": "A2-13",
+      "Area": "A2",
+      "Title": "Library recipes and actions on individual entries",
+      "Status": "done",
+      "Files": [
+        "v20/LibraryTools.ps1",
+        "v20/SuiteUi.ps1"
+      ],
+      "References": [
+        "v20/Suite.ps1"
+      ],
+      "Tests": [
+        "library-all-folders",
+        "restored-recipes"
+      ],
+      "Note": "Biblioteka z recepturami (wbudowana, v20 i v19 tylko do odczytu) i akcjami na wpisach; receptura wypełnia wybór na stronie Optymalizacja, plan i zgoda pozostają profilu. Testy restored-recipes i library-all-folders."
+    },
+    {
+      "Id": "A2-14",
+      "Area": "A2",
+      "Title": "Compare any two saved sessions and display the verdict",
+      "Status": "done",
+      "Files": [
+        "v20/LibraryTools.ps1",
+        "v20/SuiteUi.ps1"
+      ],
+      "References": [
+        "v20/Timeline.ps1",
+        "v20/Workflows.ps1"
+      ],
+      "Tests": [
+        "timeline-five-per-phase",
+        "restored-session-compare"
+      ],
+      "Note": "Porównanie dowolnych dwóch zapisanych sesji z werdyktem i odmowa dla tej samej sesji lub braku pomiaru. Test restored-session-compare."
+    },
+    {
+      "Id": "A2-15",
+      "Area": "A2",
+      "Title": "Startup management and Fast Startup in the GUI",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Classic.ps1",
+        "v20/ToolsUi.ps1",
+        "v20/RepairViews.ps1"
+      ],
+      "References": [
+        "v20/Sampler.ps1",
+        "v20/Suite.ps1"
+      ],
+      "Tests": [
+        "boot-delays",
+        "startup-task-manager-list",
+        "restored-fast-startup-read"
+      ],
+      "Note": "Fast Startup: odczyt HiberbootEnabled i HibernateEnabled, wybór HiberbootEnabled=0/1 w planie wyboru, wykonanie w classic. Testy restored-fast-startup-read, boot-delays i startup-task-manager-list."
+    },
+    {
+      "Id": "A2-16",
+      "Area": "A2",
+      "Title": "Engineering menu validation and launch errors",
+      "Status": "removed",
+      "Files": [],
+      "References": [
+        "v20/App.ps1",
+        "v20/Verify-Package.ps1"
+      ],
+      "Tests": [
+        "package-check-once",
+        "QA:BAT-PL"
+      ],
+      "Note": "Beta 12 (MIG-10): menu konsoli v19 usunięte. Cała paczka jest sprawdzana przy starcie okna; błąd startu pokazuje Start-WinTunePro.bat."
+    },
+    {
+      "Id": "UX-01",
+      "Area": "UX",
+      "Title": "Show an explicit optimization outcome and action count",
+      "Status": "done",
+      "Files": [
+        "v20/engine/Apply.ps1",
+        "v20/Profiles.ps1",
+        "v20/App.Pages.ps1"
+      ],
+      "Tests": [
+        "QA:BAT-PL",
+        "QA:BAT-EN",
+        "QA:Migration-5.1"
+      ],
+      "Note": "Liczba działań dostępnych do zatwierdzenia, komunikat o wykonaniu, zgodności lub problemie. Przebiegi wykonania w autotestach są symulowane.",
+      "References": [
+        "v20/App.ps1"
+      ]
+    },
+    {
+      "Id": "UX-02",
+      "Area": "UX",
+      "Title": "Distinguish health and profile match scores from optimization",
+      "Status": "done",
+      "Files": [
+        "v20/App.Actions.ps1"
+      ],
+      "Tests": [
+        "QA:BAT-PL",
+        "QA:BAT-EN",
+        "QA:SmartHistory"
+      ],
+      "Note": "Ocena stanu jest wyświetlana w oknie jako punkty /100. Podpis dopasowania profilu w konsoli v19 zniknął razem z nią (MIG-10).",
+      "References": [
+        "v20/App.ps1"
+      ]
+    },
+    {
+      "Id": "UX-03",
+      "Area": "UX",
+      "Title": "Label verified pre-existing settings and prioritize applied changes in console output",
+      "Status": "done",
+      "Files": [
+        "v20/hardening/Hardening.ps1"
+      ],
+      "Tests": [
+        "QA:ChangeRecord"
+      ],
+      "Note": "Zweryfikowana zgodność otrzymuje osobną etykietę w module Hardening. Wyjście konsoli v19 usunięte (MIG-10).",
+      "References": []
+    },
+    {
+      "Id": "UX-04",
+      "Area": "UX",
+      "Title": "Date and identify the historical optimization verdict in Smart Analysis",
+      "Status": "done",
+      "Files": [
+        "v20/Workflows.ps1"
+      ],
+      "Tests": [
+        "restored-window-wiring"
+      ],
+      "Note": "Werdykt w Smart Analysis pokazuje identyfikator sesji i datę zapisu (flowVerdictSaved), z tekstem braku daty. Test restored-window-wiring.",
+      "References": []
+    },
+    {
+      "Id": "BETA-01",
+      "Area": "BETA",
+      "Title": "Timed Debloat sets Manual instead of Disabled; undo also handles beta 9 sessions",
+      "Status": "done",
+      "Files": [
+        "v20/TimedDebloat.ps1",
+        "v20/Test-Engine.ps1"
+      ],
+      "Tests": [
+        "timed-debloat-plan-skips-noop",
+        "timed-debloat-manual-restore",
+        "timed-debloat-manual-source",
+        "timed-debloat-preview"
+      ],
+      "Note": "Set-Service -StartupType Manual, kontrola Start = 3. Usługa na starcie ręcznym może zostać uruchomiona przez wyzwalacz, więc efekt jest słabszy niż przy wyłączeniu. Plan pomija usługi ręczne już zatrzymane. Cofanie sprawdzone na symulowanych usługach; rzeczywista próba 30 min na VM jest w TESTING.txt, punkt 8.",
+      "References": [
+        "v20/pl-PL.json",
+        "v20/en-US.json",
+        "README.txt"
+      ]
+    },
+    {
+      "Id": "BETA-02",
+      "Area": "BETA",
+      "Title": "Read-only VM rollback check: services, power plan and HKLM\\SOFTWARE before and after",
+      "Status": "done",
+      "Files": [
+        "v20/Test-RollbackState.ps1"
+      ],
+      "Tests": [
+        "parse-Test-RollbackState.ps1"
+      ],
+      "Note": "Narzędzie zapisuje before/after i porównuje Compare-Object Name,StartType (kod 0 = brak różnic). Sprawdzone na komputerze kompilacji bez zmian między zapisami (usługi identyczne). Same próby ACC-01, ACC-04 i ACC-05 wykonuje tester.",
+      "References": [
+        "TESTING.txt"
+      ]
+    },
+    {
+      "Id": "BETA-03",
+      "Area": "BETA",
+      "Title": "Beta warning at the top of README in Polish and English",
+      "Status": "done",
+      "Files": [
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "readme-beta-warning"
+      ],
+      "Note": "Beta, brak podpisu, punkt przywracania, Windows PowerShell 5.1 i link do zgłoszeń. Link do zgłoszeń: https://github.com/jaqaes/WinTunePro/issues (repozytorium publiczne, zgłoszenia włączone, sprawdzone 2026-12-04).",
+      "References": [
+        "README.txt",
+        "README.md",
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "BETA-04",
+      "Area": "BETA",
+      "Title": "GitHub bug report template",
+      "Status": "done",
+      "Files": [
+        ".github/ISSUE_TEMPLATE/bug_report.md"
+      ],
+      "Tests": [],
+      "Note": "Pola: wersja WinTunePro, wersja i kompilacja Windows, konto administratora lub standardowe, co się stało, ścieżka do raportu z programu.",
+      "References": []
+    },
+    {
+      "Id": "BETA-05",
+      "Area": "BETA",
+      "Title": "One version number in version.json, README, release notes and the ZIP name",
+      "Status": "done",
+      "Files": [
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "release-version-unified",
+        "release-version-file"
+      ],
+      "Note": "20.0.0-beta.11, etykieta 20 beta 11, ZIP WinTunePro-20-beta-11.zip, tag v20.0.0-beta.11. Publikację pre-release i porównanie Get-FileHash z SHA256SUMS.txt wykonuje właściciel repozytorium.",
+      "References": [
+        "v20/version.json",
+        "README.txt",
+        "docs/RELEASE.txt",
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "F-04",
+      "Area": "F",
+      "Title": "Health report for a bug report: one anonymised ZIP on the Desktop",
+      "Status": "done",
+      "Files": [
+        "v20/HealthReport.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Suite.Tools.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "health-report-scrub-rules",
+        "health-report-zip"
+      ],
+      "Note": "Pliki system.json, hardware.json, transactions.json, errors.txt i README.txt powstają w pamięci, użytkownik widzi listę i może odznaczyć pliki przed zapisem. Nazwa użytkownika i komputera, SID, MAC, IP i numery seryjne są zastępowane znacznikami. ZIP powyżej 2 MB nie jest zapisywany. Nic nie jest wysyłane.",
+      "References": [
+        ".github/ISSUE_TEMPLATE/bug_report.md",
+        "v20/Suite.ps1",
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "F-05",
+      "Area": "F",
+      "Title": "Plan preview with risk, current and new value, restart and rollback; SHA-256 checked by the executor",
+      "Status": "done",
+      "Files": [
+        "v20/Profiles.ps1",
+        "v20/Guarded.ps1",
+        "v20/App.Actions.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "profile-plan-hash",
+        "profile-plan-row-columns",
+        "profile-plan-state-read-only",
+        "profile-plan-executor-refuses",
+        "profile-plan-hash-wired"
+      ],
+      "Note": "Każda pozycja profilu pokazuje obecną i nową wartość, ryzyko (brak = średnie), restart i zakres cofania; każdą można odznaczyć. Skrót SHA-256 obejmuje profil, plan zasilania i dla każdej zaznaczonej pozycji klucz planu, wartość obecną i docelową. Wykonawca odrzuca żądanie z innym skrótem (profile_plan_hash_mismatch) i odczytuje system ponownie; inny wynik daje profile_plan_changed, zanim silnik v18 otworzy sesję. Sprawdzono na planie Gaming: 18 pozycji, ponowny odczyt daje ten sam skrót.",
+      "References": [
+        "v20/engine/Targets.ps1",
+        "v20/App.ps1",
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "F-06",
+      "Area": "F",
+      "Title": "Recommendations from the hardware: two lists with reasons, rules in data/recommend-rules.json",
+      "Status": "done",
+      "Files": [
+        "v20/Recommend.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Suite.Tools.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "recommend-rules-valid",
+        "recommend-desktop-gpu",
+        "recommend-managed-no-high-risk",
+        "recommend-unknown-facts-no-advice",
+        "recommend-live-read-only",
+        "recommend-mdm-ignores-built-in-enrollments"
+      ],
+      "Note": "Fakty tylko z CIM i rejestru: obudowa/bateria, dostawca GPU z PNPDeviceID, RAM, MSFT_PhysicalDisk (BusType/MediaType) dysku systemowego, domena (Test-Wtp20DomainMember) i aktywna rejestracja MDM bez wbudowanych wpisów Windows. Reguła z nieznanym faktem nie działa. Niepolecane wygrywa z polecanym; na komputerze zarządzanym wszystkie akcje i profile wysokiego ryzyka są niepolecane. Tylko odczyt. Na tym komputerze testowym: laptop, NVIDIA, NVMe, bez domeny i MDM.",
+      "References": [
+        "v20/data/recommend-rules.json",
+        "v20/Sampler.ps1",
+        "v20/Suite.ps1",
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "MIG-01",
+      "Area": "MIG",
+      "Title": "v18 scan counts Windows built-in enrollments (Local/Deploy/Cloud Authority) as MDM",
+      "Status": "done",
+      "Files": [
+        "v20/engine/Scan.ps1",
+        "v20/classic/SystemInfo.ps1"
+      ],
+      "Tests": [
+        "mdm-built-in-enrollments-everywhere"
+      ],
+      "Note": "Skan v18 i odczyt classic pomijają Local/Deploy/Cloud Authority i WMI_Bridge_Server; zgadzają się z Test-Wtp20MdmEnrolled. Test mdm-built-in-enrollments-everywhere.",
+      "References": [
+        "v20/Recommend.ps1"
+      ]
+    },
+    {
+      "Id": "F-02",
+      "Area": "F",
+      "Title": "Settings put back by a Windows update: build check at start, was / now / will set, re-apply as a new session",
+      "Status": "done",
+      "Files": [
+        "v20/Drift.ps1",
+        "v20/Profiles.ps1",
+        "v20/App.Actions.ps1",
+        "v20/App.Events.ps1",
+        "v20/App.Pages.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "drift-first-run-journal",
+        "drift-build-baseline",
+        "drift-reapply-extra-action-in-plan",
+        "drift-startup-wired"
+      ],
+      "Note": "Raz po starcie, w tle i po kontroli sesji gier: CurrentBuild.UBR porównywany z ostatnim uruchomieniem (drift\\last-run.json). Przy zmianie kompilacji lub pierwszym uruchomieniu najnowsza zweryfikowana i niecofnięta zmiana każdej akcji rejestru, usługi i zadania z dzienników v18 jest sprawdzana weryfikacją katalogu. Okno pokazuje: było (przed WinTunePro), teraz, ustawi. Wybrane pozycje idą przez zwykły podgląd F-05 ze słowem YES i skrótem SHA-256 do nowej sesji, którą cofa Odzyskiwanie. Na komputerze w domenie tylko odczyt. Nie sprawdzono z prawdziwą aktualizacją Windows; test używa sztucznego dziennika.",
+      "References": [
+        "v20/engine/Targets.ps1",
+        "v20/Guarded.ps1",
+        "v20/App.ps1",
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "F-03",
+      "Area": "F",
+      "Title": "Game profile per game: automatic session, undo 30 s after the game closes, 6-hour safety task",
+      "Status": "done",
+      "Files": [
+        "v20/GameProfiles.ps1",
+        "v20/GameRestore.ps1",
+        "v20/Commands.ps1",
+        "v20/Workflows.ps1",
+        "v20/App.Events.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "game-profile-store",
+        "game-profile-finds-running-game",
+        "game-profile-fallback-task",
+        "game-profile-fallback-removed",
+        "game-profile-remove-and-missing",
+        "game-profile-window-wired"
+      ],
+      "Note": "Priorytet i opcjonalny plan Wysoka wydajność przypisane do pliku .exe gry (Steam, Epic lub dowolna) po wpisaniu słowa zgody; launchery i programy systemowe są odrzucane. Okno co 5 s szuka przypisanej gry (tylko procesy o tej nazwie) i uruchamia istniejącą sesję gry z dziennikiem; jedna sesja naraz. Cofnięcie 30 s po zniknięciu procesu; zadanie harmonogramu zalogowanego użytkownika (bez uprawnień administratora) cofa sesję po 6 h przez GameRestore.ps1; bez zadania sesja jest od razu cofana. Przy zamykaniu okna pytanie jak przy ręcznej sesji. Nie sprawdzono z prawdziwą grą ani uruchomienia zadania po 6 h; test używa PING.EXE.",
+      "References": [
+        "v20/Gaming.ps1",
+        "v20/TimedDebloat.ps1",
+        "v20/App.ps1",
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "F-01",
+      "Area": "F",
+      "Title": "Before/after measurement around a profile apply with a verdict: helped / no difference / harmed",
+      "Status": "done",
+      "Files": [
+        "v20/Measurement.ps1",
+        "v20/App.Events.ps1",
+        "v20/App.Pages.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "measure-verdict-threshold",
+        "measure-apply-record",
+        "measure-real-samples",
+        "measure-window-wired"
+      ],
+      "Note": "5 odczytów przed i 5 po (po 5 s na ustabilizowanie) wokół zastosowania profilu; porównanie median z progiem 5% (CPU w punktach procentowych, wolna pamięć względnie); Compare-Wtp20TimelinePhases zapisany w szczegółach. Zmiana kompilacji, sterowników lub pamięci daje brak werdyktu. Zapis Measurement dla każdej sesji v18 w measurements\\<SessionId>.json stanu użytkownika (dziennik sesji w ProgramData należy do administratora, więc pomiar jest obok niego, nie w nim). Werdykt „pogorszyło” pyta o cofnięcie sesji zwykłym rollbackiem. Pomiar nie mierzy FPS; wynik dotyczy obciążenia CPU i wolnej pamięci w spoczynku.",
+      "References": [
+        "v20/Timeline.ps1",
+        "v20/Sampler.ps1",
+        "v20/App.ps1",
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "MIG-02",
+      "Area": "MIG",
+      "Title": "Journal compatibility tests: sessions from betas 10 and 11 stay readable and undoable after the single-stack rewrite",
+      "Status": "done",
+      "Files": [
+        "v20/Test-Compat.ps1"
+      ],
+      "Tests": [
+        "compat-v18-session-list",
+        "compat-v18-journal-entries",
+        "compat-v18-catalog-trust",
+        "compat-v20-history-reader",
+        "compat-v18-registry-undo",
+        "compat-v18-journal-write",
+        "compat-game-session-v2",
+        "compat-game-session-other-account",
+        "compat-debloat-restore-v2",
+        "compat-classic-session-v1",
+        "compat-wtp20-journal-v1"
+      ],
+      "Note": "Wzorce w v20\\tests\\compat to prawdziwe pliki z bet (5 sesji v18 o schematach 18.0.0 i 19.0.0: rejestr, usługi, zadania, zasilanie, DNS, otwarte i cofnięte; stan Debloat w wersji 2; sesja gry v2; dziennik v20) z zamienionym kontem, komputerem, SID, prywatnymi adresami IP i GUID kart sieciowych. Manifest klasycznej sesji v19 (TrustedLegacy-v1) zbudowano według kodu zapisującego, bo na komputerze testowym nie było prawdziwego. Test szuka funkcji po nazwie w całym v20, więc działa przed i po przeniesieniu kodu z Components; wartości oczekiwane w expected.json nagrano kodem bety 11. Cofanie rejestru jest odtwarzane na tymczasowym kluczu HKCU, który test usuwa. Nie sprawdza pełnego cofania z uprawnieniami administratora (usługi, zadania, zasilanie, DNS, klasyczne cofanie v19) – to zostaje na próbę na maszynie wirtualnej.",
+      "References": [
+        "v20/tests/compat/expected.json",
+        "v20/engine/Rollback.ps1",
+        "v20/engine/Journal.ps1",
+        "v20/games/GameSession.ps1",
+        "v20/Guarded.ps1"
+      ]
+    },
+    {
+      "Id": "MIG-03",
+      "Area": "MIG",
+      "Title": "One v20 test entry point: PowerShell 5.1 parser, package hashes, engine, compatibility, migration and (while shipped) v19 component tests",
+      "Status": "done",
+      "Files": [
+        "v20/Run-Tests.ps1"
+      ],
+      "Tests": [
+        "parser-ps51",
+        "package-ps51",
+        "engine-ps51",
+        "engine-ps7",
+        "compat-ps51",
+        "compat-ps7",
+        "migration-ps51",
+        "ultimate-ps51",
+        "ultimate-ps7",
+        "classic-ps51",
+        "classic-ps7"
+      ],
+      "Note": "Każdy zestaw w osobnym procesie z -ExecutionPolicy Bypass tylko dla tego procesu; zasady Windows i plan zasilania bez zmian (sprawdzone przed i po). Parser Windows PowerShell 5.1 obejmuje wszystkie .ps1/.psm1/.psd1 w paczce, także te uruchamiane tylko w PowerShell 7. Testy v19 z Components\\tools uruchamiają się, dopóki ten folder jest w paczce. Narzędzia na maszynę wirtualną (Test-PowerLab.ps1, Test-RollbackState.ps1) nie są uruchamiane. Wynik: RUN-TESTS-OK i results.json z logami w folderze wyjściowym. Etap 2: folderu Components nie ma w paczce (MIG-10), więc zestawu components-v19-ps51 nie ma; Run-Tests uruchamia 11 zestawów: parser i pakiet (5.1) oraz ultimate, engine, compat i classic w 5.1 i 7, a także migrację (5.1).",
+      "References": [
+        "v20/Test-Engine.ps1",
+        "v20/Test-Compat.ps1",
+        "v20/Test-Migration.ps1",
+        "v20/Verify-Package.ps1"
+      ]
+    },
+    {
+      "Id": "MIG-04",
+      "Area": "MIG",
+      "Title": "v18 engine moved to v20\\engine in area files of up to 800 lines; old module path kept as a stub until Components leaves",
+      "Status": "done",
+      "Files": [
+        "v20/engine/Engine.Load.ps1",
+        "v20/engine/WinTunePro.Engine.V18.psm1",
+        "v20/Verify-Package.ps1",
+        "v20/Test-Engine.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "engine-split-parts",
+        "powercfg-shared-time-limit",
+        "tool-time-limits-everywhere",
+        "compat-v18-session-list",
+        "compat-v18-registry-undo"
+      ],
+      "Note": "WinTunePro.Engine.V18.psm1 (7 676 linii) podzielony mechanicznie bez zmian w kodzie funkcji: 14 plików v20\\engine (129 funkcji używanych przez v20, 176–651 linii) i 3 pliki Legacy*.ps1 obok starego modułu (34 funkcje używane tylko przez konsolę v19; odchodzą z Components). Skrypt podziału sprawdza, że każdy znak oryginału trafił w dokładnie jedno miejsce. Dwie zamierzone zmiany: katalog projektu z $script:Wtp18ModuleRoot zamiast położenia pliku, lista eksportu filtrowana do wczytanych funkcji. Moduł ma tę samą nazwę, 64 eksporty i 155 funkcji co przed podziałem (sprawdzone dla starej i nowej ścieżki). Engine.Load.ps1 sprawdza SHA-256 każdej części z SHA256.json przed wczytaniem; Verify-Package traktuje pliki w podfolderach v20 jako pliki wykonywalne. Dane (data\\v18) nadal w Components do kroku przeniesienia katalogu.",
+      "References": [
+        "v20/Run-Tests.ps1"
+      ]
+    },
+    {
+      "Id": "MIG-05",
+      "Area": "MIG",
+      "Title": "Games, Measure and Hardening modules moved to v20\\games, v20\\measure and v20\\hardening; old module paths kept as stubs until Components leaves",
+      "Status": "done",
+      "Files": [
+        "v20/games/Games.Load.ps1",
+        "v20/measure/Measure.Load.ps1",
+        "v20/hardening/Hardening.Load.ps1",
+        "v20/games/WinTunePro.Games.psm1",
+        "v20/hardening/WinTunePro.Hardening.psm1",
+        "v20/measure/WinTunePro.Measure.psm1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "module-split-parts",
+        "tool-time-limits-everywhere",
+        "tool-timeout-ends-process",
+        "compat-game-session-v2"
+      ],
+      "Note": "Ten sam mechaniczny podział co MIG-04 (work\\wtp-split-module.ps1 sprawdza pokrycie każdego znaku i liczbę znaczników AUDIT): Games 1 003 linii na GameSession.ps1 i GamePresets.ps1 (35 funkcji) plus Legacy.ps1 (5 funkcji tylko dla konsoli v19), Measure bez zmian w całości do measure\\Measure.ps1, Hardening: 9 używanych funkcji w hardening\\Hardening.ps1, 13 funkcji konsoli v19 (zaufanie paczki, instalator, raport dryfu) w Legacy.ps1. Jedyna zamierzona zmiana: katalog projektu gier z folderu Components zamiast położenia pliku. Eksporty, funkcje i stan modułów takie same jak przed podziałem (sprawdzone dla starej i nowej ścieżki). Przy okazji test tool-timeout-ends-process liczy tylko procesy ping uruchomione przez siebie, bo równoległe przebiegi testów widziały cudze procesy.",
+      "References": [
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "MIG-06",
+      "Area": "MIG",
+      "Title": "Classic operations run from v20\\classic (copied v19 code with an equality test) instead of starting the v19 script; classic session list takes parameters",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Classic.ps1",
+        "v20/classic/Sessions.ps1",
+        "v20/Platform.ps1",
+        "v20/Test-Classic.ps1",
+        "v20/Test-Engine.ps1",
+        "v20/Test-Compat.ps1",
+        "v20/Run-Tests.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "classic-parts-listed",
+        "classic-parts-800-lines",
+        "classic-line-endings",
+        "classic-commands-resolve",
+        "classic-readonly-debloat-plan-standard",
+        "classic-write-needs-admin",
+        "compat-classic-session-v1",
+        "engine-parts-line-endings"
+      ],
+      "Note": "WinTunePro 20 uruchamia operacje klasyczne (Debloat, Appx, OEM, prywatność, utwardzanie, cofanie sesji klasycznej, reset zasilania, automatyzacja, profil domyślny, przyczyny, Sysprep) z v20\\classic zamiast skryptu v19. work\\wtp-build-classic.ps1 kopiuje funkcje, do których te operacje dochodzą (160 funkcji, 17 plików do 782 linii), parametry i linie startowe skryptu v19, stan z jego skryptów i blok mostka; poza samotestem v19, który dalej testuje całą konsolę v19. Lista sesji klasycznych jest funkcją Get-Wtp20ClassicSessions z katalogiem i SID jako parametrami zamiast $script:. Kopie zachowują końce linii źródła, bo here-stringi je niosą; przy tej okazji przywrócone LF w częściach silnika v20\\engine (podział MIG-04 zamienił je na CRLF i zmienił 10 tekstów wielowierszowych; teraz 155 funkcji równych oryginałowi co do bajtu). Test-Classic: każda funkcja równa oryginałowi v19, każde wywołanie ma definicję (jedyna luka Write-WtpConsole jest odziedziczona z v19), operacje tylko do odczytu dają ten sam wynik przez oba wejścia, zapis bez administratora odmawia. Nie sprawdzone tutaj: operacje zapisu na żywym systemie (wymagają administratora i VM). Zadanie automatyzacji nadal uruchamia skrypt v19 z -Daemon; przenosi się w kroku usunięcia Components.",
+      "References": [
+        "v20/Guarded.ps1",
+        "v20/classic/State.ps1",
+        "v20/Suite.ps1"
+      ]
+    },
+    {
+      "Id": "MIG-07",
+      "Area": "MIG",
+      "Title": "Window loads v19 power, backup, library, specsheet, profile-choices and game-app functions from v20\\shared (one copy, also used by v20\\classic)",
+      "Status": "done",
+      "Files": [
+        "v20/PowerPresets.ps1",
+        "v20/Suite.ps1",
+        "v20/Test-Classic.ps1",
+        "v20/Test-Engine.ps1"
+      ],
+      "Tests": [
+        "powercfg-shared-time-limit",
+        "tool-time-limits-everywhere",
+        "no-components-folder",
+        "no-v19-script-start",
+        "classic-functions-unique"
+      ],
+      "Note": "Funkcje v19, których okno WinTunePro 20 używało, wczytując w całości skrypty Components\\scripts (power, backup, library, specsheet, profile-choices, menu_games_v181), są w v20\\shared: 33 funkcje w 7 plikach do 773 linii, bajt w bajt jak w v19 (końce linii LF jak w źródle). Te same pliki wczytuje v20\\classic, więc każda funkcja ma w v20 jedną kopię (wcześniej MIG-06 miał własne kopie funkcji zasilania i Invoke-Rollback). Okno nie wczytuje już żadnego skryptu v19 (test window-loads-no-v19-script), a każda funkcja, którą wołało z tych skryptów, jest w v20\\shared (shared-window-functions). Pominięte funkcje tych skryptów nie były wołane z v20. Testy czasu narzędzi (powercfg, DISM, SFC, winget) obejmują teraz v20\\shared i v20\\classic. Etap 2: testy window-loads-no-v19-script, shared-window-functions i classic-functions-match-v19 zniknęły razem z folderem Components (MIG-09, MIG-10). Dziś sprawdzają to no-components-folder (żaden skrypt v20 nie wskazuje Components), no-v19-script-start (nic nie uruchamia skryptu v19) i classic-functions-unique (każda funkcja classic i shared ma jedną definicję). Porównania bajt w bajt z v19 nie ma, bo źródeł v19 nie ma w paczce.",
+      "References": [
+        "v20/shared/Power.ps1",
+        "v20/shared/ClassicRollback.ps1",
+        "v20/shared/UserDataRestore.ps1",
+        "v20/Profiles.ps1",
+        "v20/Gaming.ps1",
+        "v20/classic/Classic.ps1"
+      ]
+    },
+    {
+      "Id": "MIG-08",
+      "Area": "MIG",
+      "Title": "v18 data (catalog, profiles, rules, game presets) read from v20\\data\\v18 by the window and the engine",
+      "Status": "done",
+      "Files": [
+        "v20/Platform.ps1",
+        "v20/engine/Engine.Load.ps1",
+        "v20/games/Games.Load.ps1",
+        "v20/Profiles.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "data-v18-in-v20",
+        "engine-split-parts",
+        "compat-v18-session-list",
+        "migration-ps51"
+      ],
+      "Note": "Katalog v18 (55 plików data\\v18: akcje, profile, reguły bezpieczeństwa, schematy, presety gier, version.json) skopiowany bajt w bajt do v20\\data\\v18. Okno (Platform: $script:projectRoot), silnik (Get-Wtp18DataRoot domyślnie) i moduł gier czytają go z v20. Katalog sesji nie zależy od folderu projektu (ProgramData albo LocalAppData), więc dzienniki i cofanie zostają bez zmian. Kopia w Components zostaje tylko dla konsoli v19 i v20\\classic do kroku usunięcia Components; test data-v18-in-v20 pilnuje, że obie kopie są identyczne. Moduły v18 nadal wczytywane ze starych ścieżek (zaślepki w Components) - zmieniają się razem z v20\\classic, żeby w jednym procesie nie było dwóch kopii modułu.",
+      "References": [
+        "v20/Commands.ps1",
+        "v20/Drift.ps1",
+        "v20/GamePresets.ps1",
+        "v20/Guarded.ps1",
+        "v20/Recommend.ps1",
+        "v20/Suite.ps1",
+        "v20/Gaming.ps1",
+        "v20/Test-Engine.ps1"
+      ]
+    },
+    {
+      "Id": "MIG-09",
+      "Area": "MIG",
+      "Title": "Classic operations and the automation task run from v20\\classic without the v19 copy (Classic.ps1 -Daemon, protected runtime of the listed package files)",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Automation.ps1",
+        "v20/classic/Classic.ps1",
+        "v20/classic/Optimize.ps1",
+        "v20/Run-Tests.ps1",
+        "v20/Test-Classic.ps1"
+      ],
+      "Tests": [
+        "classic-mig09-functions-marked",
+        "classic-no-components-paths",
+        "classic-daemon-entry",
+        "classic-commands-resolve",
+        "no-v19-script-start",
+        "classic-daemon-needs-admin",
+        "automation-runtime-copy",
+        "automation-runtime-v19-layout",
+        "automation-runtime-entry-point",
+        "automation-runtime-tamper",
+        "automation-runtime-runs"
+      ],
+      "Note": "v20\\classic jest teraz źródłem (generator work\\wtp-build-classic.ps1 wymagał Components). Sześć funkcji ma oznaczone zamienniki: lista plików z SHA256.json zamiast PACKAGE-SHA256.json, moduły v18 z v20\\engine, games, hardening, measure, chroniona kopia zadania automatyzacji. Zadanie uruchamia <wersja>\\v20\\classic\\Classic.ps1 -Daemon z kopii w ProgramData\\WinTunePro\\TrustedRuntime; kopia obejmuje SHA256.json i każdy wymieniony plik, sprawdzany plik po pliku. Kopie z v19 (Pro-Universal-Windows-Optimizer-v19_0.ps1) dalej przechodzą kontrolę, więc stare zadanie da się sprawdzić i usunąć; inny punkt wejścia jest odrzucany. Classic.ps1 bez -Wtp20Operation ani -Daemon kończy się błędem. Testy chronionej kopii działają w piaskownicy z atrapami ACL; rzeczywiste zadanie SYSTEM wymaga administratora i próby na VM.",
+      "References": [
+        "v20/Verify-Package.ps1"
+      ]
+    },
+    {
+      "Id": "MIG-10",
+      "Area": "MIG",
+      "Title": "Window, modules and self-test without v20\\Components; the v19 copy and the v19 console (Engineering Center) removed",
+      "Status": "done",
+      "Files": [
+        "v20/App.ps1",
+        "v20/Engine.psm1",
+        "v20/engine/Engine.Load.ps1",
+        "v20/games/Games.Load.ps1",
+        "v20/hardening/Hardening.Load.ps1",
+        "v20/measure/Measure.Load.ps1",
+        "v20/Platform.ps1",
+        "v20/Run-Tests.ps1",
+        "v20/SelfTest.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Test-Classic.ps1",
+        "v20/Test-Engine.ps1",
+        "v20/Verify-Package.ps1",
+        "v20/Suite.Tools.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "no-components-folder",
+        "classic-no-components-paths",
+        "package-paths",
+        "voice-host-present",
+        "engine-split-parts",
+        "package-check-once",
+        "parse-whole-release",
+        "QA:SelfTest-modes",
+        "QA:Classic-5.1",
+        "QA:Classic-7",
+        "QA:Restricted-control",
+        "QA:BAT-PL",
+        "QA:BAT-EN"
+      ],
+      "Note": "Moduły v18 wczytywane tylko z v20 (bez części Legacy z Components); eksporty: silnik 43, gry 20, pomiary 10, Hardening 9. Host głosowy w v20\\voice-host.ps1 (kopia bajt w bajt). Wejście Inżynier otwiera tryb Inżynier okna; przycisk konsoli v19 usunięty. Autotest Quick, Full i ParserOnly (SelfTest.ps1) sprawdza paczkę v20: parser, sumy SHA-256, pliki JSON, klucze PL/EN, moduły; Full dodaje odczyt środowiska (Windows, zapis na Pulpicie, winget, DISM, SFC, powercfg, Checkpoint-Computer). Raport WinTunePro-SELFTEST-<tryb>-<czas>.txt na Pulpicie. Każdy plik pod v20 musi być na liście SHA256.json. Usunięte: v20\\Components i v20\\Console.ps1. Funkcje, które były tylko w konsoli v19, wypisuje docs\\MIGRATION.txt; odpowiednie pozycje mają stan removed albo notatkę. Kopia stanu sprzed usunięcia jest poza paczką.",
+      "References": [
+        "docs/MIGRATION.txt",
+        "README.txt",
+        "TESTING.txt",
+        "v20/Suite.ps1"
+      ]
+    },
+    {
+      "Id": "MIG-11",
+      "Area": "MIG",
+      "Title": "Window, suite and engine test scripts split into files of up to 800 lines; one window state object ($script:windowState)",
+      "Status": "done",
+      "Files": [
+        "v20/App.Actions.ps1",
+        "v20/App.Events.ps1",
+        "v20/App.Pages.ps1",
+        "v20/App.ps1",
+        "v20/App.SelfTest.ps1",
+        "v20/Suite.ps1",
+        "v20/Suite.Tools.ps1",
+        "v20/Test-Engine.Integration.ps1",
+        "v20/Test-Engine.ps1",
+        "v20/App.Power.ps1"
+      ],
+      "Tests": [
+        "app-split-parts",
+        "window-state-object",
+        "profile-plan-hash-wired",
+        "drift-startup-wired",
+        "measure-window-wired",
+        "tool-time-limits",
+        "QA:BAT-PL",
+        "QA:BAT-EN",
+        "QA:Intro-ESC",
+        "QA:Intro-ENTER"
+      ],
+      "Note": "App.ps1 (2478 linii) podzielony bajt w bajt na App.ps1 i części App.Pages, App.Actions, App.Events, App.SelfTest; App.ps1 wczytuje je kropką w swoim zakresie, w tej samej kolejności, więc kod działa jak wcześniej w jednym pliku. Suite.ps1 podzielony na Suite.ps1 i Suite.Tools.ps1 (ten sam zakres modułu), Test-Engine.ps1 na Test-Engine.ps1 i Test-Engine.Part2.ps1. Żaden plik v20 nie przekracza 800 linii. Stan okna: 2299 odwołań do 162 zmiennych $script: w plikach okna zamienione parserem na klucze jednej tablicy $script:windowState, tworzonej w App.ps1 przed wczytaniem plików okna. Przy StrictMode 2 odczyt nieustawionego klucza rzuca wyjątek tak jak odczyt nieustawionej zmiennej. Skrypty uruchamiane w osobnych runspace nie miały odwołań $script: i nie zmieniły się. Zmienne lokalne najwyższego poziomu (np. kontrolki budowane w App.ps1) zostały zmiennymi skryptu; do stanu weszły wartości, których okno używa między zdarzeniami. Nie sprawdzone tutaj: ścieżki okna, których nie przechodzi autotest GUI (sprawdza je tester). Etap 2: funkcje planów zasilania przeniesiono do App.Power.ps1, bo App.Actions.ps1 przekroczył 800 linii; test jednego obiektu stanu sprawdza też ControlsUi.ps1 i RecoveryUi.ps1, a test podziału podaje nazwę zbyt długiego pliku.",
+      "References": [
+        "v20/LiveUi.ps1",
+        "v20/ManagementUi.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Workflows.ps1",
+        "v20/Startup.ps1",
+        "v20/Appearance.ps1",
+        "v20/ConfirmationUi.ps1"
+      ]
+    },
+    {
+      "Id": "MIG-12",
+      "Area": "MIG",
+      "Title": "Engine text catalogs and Polish character regression check",
+      "Status": "done",
+      "Files": [
+        "v20/engine/Core.ps1",
+        "v20/engine/Signals.ps1",
+        "v20/Test-Engine.Restored.ps1"
+      ],
+      "References": [
+        "v20/pl-PL.json",
+        "v20/en-US.json"
+      ],
+      "Tests": [
+        "engine-texts-in-catalogs",
+        "engine-texts-from-catalogs"
+      ],
+      "Note": "Teksty silnika są w katalogach PL/EN pod kluczami engine.*. Test sprawdza polskie znaki w plikach PowerShell pod v20/engine i odczyt wybranych tekstów w obu językach."
+    },
+    {
+      "Id": "MIG-13",
+      "Area": "MIG",
+      "Title": "Explicit state in classic rollback and engine text helpers",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatRollback.ps1",
+        "v20/engine/Engine.Load.ps1"
+      ],
+      "References": [
+        "v20/classic/Registry.ps1",
+        "v20/engine/Core.ps1",
+        "v20/engine/Signals.ps1"
+      ],
+      "Tests": [
+        "RUN-TESTS:engine-ps51",
+        "RUN-TESTS:engine-ps7",
+        "RUN-TESTS:classic-ps51",
+        "RUN-TESTS:classic-ps7"
+      ],
+      "Note": "Liczniki cofania Debloat są przekazywane w jednym obiekcie. Eksport rejestru otrzymuje folder i identyfikator sesji. Tłumaczenie powodów przekazuje katalog do wywołania rekurencyjnego. Zmienne tymczasowe inicjalizacji nie są stanem modułu."
+    },
+    {
+      "Id": "W1",
+      "Area": "B14",
+      "Title": "Debloat tolerates service state changes between the preview and UAC",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Classic.ps1",
+        "v20/TimedDebloat.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [
+        "v20/SuiteUi.ps1"
+      ],
+      "Tests": [
+        "b14-timed-hash-ignores-running-state",
+        "RUN-TESTS:classic-ps51",
+        "RUN-TESTS:classic-ps7"
+      ],
+      "Note": "Usługa, która sama się uruchomiła lub zatrzymała między podglądem a UAC, nie blokuje już Debloatu: wykonawca czyta usługi ponownie i zmienia tylko zatwierdzone klucze; pozycja, która wypadła z planu, jest pomijana. Skrót Debloatu czasowego obejmuje typ startu, nie bieżący stan. Rejestr nadal porównywany ściśle. Próba ręczna: TESTING pkt 17."
+    },
+    {
+      "Id": "W2",
+      "Area": "B14",
+      "Title": "Debloat journal conflicts are decided in the window, not in a console menu",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatJournal.ps1",
+        "v20/classic/Classic.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Suite.Tools.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [
+        "v20/pl-PL.json",
+        "v20/en-US.json"
+      ],
+      "Tests": [
+        "b14-journal-and-restore-point",
+        "b14-window-texts",
+        "RUN-TESTS:classic-ps51",
+        "RUN-TESTS:classic-ps7"
+      ],
+      "Note": "Dziennik innego konta (np. administratora z v19), uszkodzony albo sama kopia .bak zatrzymuje operację przed zmianą z kodem debloat_journal_decision; okno pyta: przejmij, zarchiwizuj albo wczytaj kopię, i powtarza operację z JournalDecision. Próba ręczna z obcym SID: TESTING pkt 17."
+    },
+    {
+      "Id": "W3",
+      "Area": "B14",
+      "Title": "A restore point counts only when a new one was created",
+      "Status": "done",
+      "Files": [
+        "v20/classic/RestorePoint.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-journal-and-restore-point"
+      ],
+      "Note": "Opis punktu ma identyfikator sesji, a za utworzony uznawany jest tylko punkt z wyższym SequenceNumber niż przed wywołaniem; ostrzeżenie limitu 24 h trafia do dziennika. Dwa Debloaty w ciągu doby: próba ręczna na VM."
+    },
+    {
+      "Id": "W4",
+      "Area": "B14",
+      "Title": "Ultra changes only the per-user service templates",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatServices.ps1",
+        "v20/classic/DebloatRollback.ps1",
+        "v20/classic/DebloatPlan.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-classic-debloat-parts",
+        "RUN-TESTS:classic-ps51",
+        "RUN-TESTS:classic-ps7"
+      ],
+      "Note": "Usługi użytkownika (np. OneSyncSvc) są zmieniane i zapisywane w dzienniku jako szablony; instancje z sufiksem LUID, które po restarcie znikają, nie są już błędem cofania. Próba ręczna: Ultra, restart, Przywróć Debloat."
+    },
+    {
+      "Id": "W5",
+      "Area": "B14",
+      "Title": "Mouse, lighting and fan software is not switched off in advance",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/classic/DebloatPlan.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-app-groups",
+        "RUN-TESTS:engine-ps51",
+        "RUN-TESTS:engine-ps7"
+      ],
+      "Note": "Autostart i zadania producentów sprzętu (G HUB, iCUE, Armoury, Synapse i inne) są opcją niezaznaczoną z opisem skutku. Próba ręczna na komputerze z G HUB lub iCUE."
+    },
+    {
+      "Id": "W6",
+      "Area": "B14",
+      "Title": "A second Debloat after a restore records its changes again",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatJournal.ps1",
+        "v20/classic/DebloatRollback.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-journal-and-restore-point",
+        "RUN-TESTS:classic-ps51",
+        "RUN-TESTS:classic-ps7"
+      ],
+      "Note": "Sprawdzenie duplikatów w dzienniku patrzy tylko na otwarte wpisy (nie RolledBack). Pakiety Appx do ręcznej reinstalacji trafiają na osobną listę i nie blokują archiwizacji dziennika."
+    },
+    {
+      "Id": "W7",
+      "Area": "B14",
+      "Title": "Updaters are not disabled without a choice",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/classic/DebloatPlan.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-app-groups",
+        "RUN-TESTS:engine-ps51",
+        "RUN-TESTS:engine-ps7"
+      ],
+      "Note": "Zadania aktualizacji (Chrome, Acrobat, OneDrive, Office, Lenovo, SupportAssist) są opcją niezaznaczoną z uwagą o poprawkach bezpieczeństwa."
+    },
+    {
+      "Id": "S1",
+      "Area": "B14",
+      "Title": "Stopping a service no longer leaves a partial change",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatServices.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-classic-debloat-parts",
+        "RUN-TESTS:classic-ps51",
+        "RUN-TESTS:classic-ps7"
+      ],
+      "Note": "Typ startu i zatrzymanie usługi są jedną zmianą z odczytem; nieudane zatrzymanie przywraca typ startu z dziennika."
+    },
+    {
+      "Id": "S2",
+      "Area": "B14",
+      "Title": "Re-applying an external catalog uses the hash the window approved",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatPlan.ps1",
+        "v20/classic/Classic.ps1"
+      ],
+      "References": [
+        "v20/SuiteUi.ps1"
+      ],
+      "Tests": [
+        "b14-classic-debloat-parts",
+        "b14-error-codes-translated"
+      ],
+      "Note": "Most nie pyta już w konsoli: skrót katalogu zatwierdzony w oknie jest porównywany z plikiem; inny plik daje debloat_catalog_changed."
+    },
+    {
+      "Id": "S3",
+      "Area": "B14",
+      "Title": "Error codes are shown as text in both languages",
+      "Status": "done",
+      "Files": [
+        "v20/SuiteUi.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [
+        "v20/pl-PL.json",
+        "v20/en-US.json"
+      ],
+      "Tests": [
+        "b14-error-codes-translated"
+      ],
+      "Note": "125 nowych tekstów w pl-PL.json i en-US.json; test sprawdza, że każdy kod rzucany przez program (poza kodami autotestu) ma tekst w obu katalogach."
+    },
+    {
+      "Id": "S4",
+      "Area": "B14",
+      "Title": "Documents do not block the start; Git keeps the bytes; one build path",
+      "Status": "done",
+      "Files": [
+        "v20/Verify-Package.ps1",
+        "v20/classic/Automation.ps1",
+        ".gitattributes",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [
+        "SHA256.json"
+      ],
+      "Tests": [
+        "b14-runtime-entries",
+        "RUN-TESTS:package-ps51",
+        "QA:package-build"
+      ],
+      "Note": "README, TESTING, docs i .github mają sumy w SHA256.json, ale ich zmiana nie zatrzymuje startu ani instalacji zadania automatyzacji. .gitattributes z * -text. Paczka budowana skryptem PowerShell: SHA256.json na końcu, ZIP z tych samych bajtów, kontrola po rozpakowaniu, SHA256SUMS.txt."
+    },
+    {
+      "Id": "S5",
+      "Area": "B14",
+      "Title": "The consent window says what Manual and Disabled mean and which programs close",
+      "Status": "done",
+      "Files": [
+        "v20/SuiteUi.ps1",
+        "v20/DebloatCatalog.ps1",
+        "v20/classic/DebloatPlan.ps1"
+      ],
+      "References": [
+        "README.md",
+        "README.txt"
+      ],
+      "Tests": [
+        "b14-window-texts",
+        "b14-app-groups"
+      ],
+      "Note": "Zdanie o typach startu i zamykaniu programów w oknie zgody i w README; programy w tle zaznaczone z góry (B14-P2)."
+    },
+    {
+      "Id": "S6",
+      "Area": "B14",
+      "Title": "One Debloat summary for every category, hardware skips counted apart",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatServices.ps1",
+        "v20/classic/Classic.ps1",
+        "v20/classic/DebloatPlan.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-classic-debloat-parts",
+        "RUN-TESTS:classic-ps51",
+        "RUN-TESTS:classic-ps7"
+      ],
+      "Note": "Podsumowanie na końcu obejmuje usługi, procesy, zadania, rejestr, autostart i usługi użytkownika; pominięte z powodu sprzętu i niezaznaczone opcje mają osobne liczniki."
+    },
+    {
+      "Id": "S7",
+      "Area": "B14",
+      "Title": "OEM Debloat ticks only vendor add-ons, never hardware-control services",
+      "Status": "done",
+      "Files": [
+        "v20/Suite.ps1",
+        "v20/RemovalSets.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [
+        "v20/pl-PL.json",
+        "v20/en-US.json"
+      ],
+      "Tests": [
+        "b14-oem-hardware-services",
+        "b14-oem-hardware-unticked"
+      ],
+      "Note": "Każdy zestaw producenta ma listę Hardware (klawisze Fn, wentylatory i tryby wydajności, limit baterii); te usługi są niezaznaczone z ostrzeżeniem, z góry zaznaczane są tylko dodatki. Skutek na sprzęcie: próba ręczna na laptopie ASUS, MSI, HP, Dell lub Lenovo."
+    },
+    {
+      "Id": "S8",
+      "Area": "B14",
+      "Title": "Turning off all notifications is a choice",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatPlan.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-classic-debloat-parts"
+      ],
+      "Note": "PushNotifications\\ToastEnabled=0 jest opcją z tym samym opisem co WpnService."
+    },
+    {
+      "Id": "S9",
+      "Area": "B14",
+      "Title": "SharedAccess stays with Hyper-V, WSL or containers",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-service-rules-virtualization-family"
+      ],
+      "Note": "Fakt Virtualization (vmms, vmcompute, WSLService, LxssManager) daje SharedAccess tryb skip z powodem."
+    },
+    {
+      "Id": "S10",
+      "Area": "B14",
+      "Title": "Removing the Xbox sign-in packages warns with the games or is not offered",
+      "Status": "done",
+      "Files": [
+        "v20/RemovalSets.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [
+        "v20/pl-PL.json",
+        "v20/en-US.json"
+      ],
+      "Tests": [
+        "b14-appx-xbox-sign-in"
+      ],
+      "Note": "Z aplikacją Xbox albo Gaming Services pakiety XboxIdentityProvider, Xbox.TCUI i GamingApp nie są pokazywane; bez nich mają ostrzeżenie z nazwami gier (Minecraft Bedrock, Forza, Game Pass, wersje ze Steam)."
+    },
+    {
+      "Id": "S11",
+      "Area": "B14",
+      "Title": "OneDrive placeholders are not taken for links",
+      "Status": "done",
+      "Files": [
+        "v20/Verify-Package.ps1",
+        "v20/shared/Backup.ps1",
+        "v20/Platform.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-link-point",
+        "RUN-TESTS:migration-ps51"
+      ],
+      "Note": "Za dowiązanie uznawany jest punkt ponownej analizy z bitem name-surrogate (junction, symlink, punkt montowania); pliki chmury OneDrive nie. Na tym komputerze nie było plików zastępczych OneDrive: próba ręczna z paczką na Pulpicie w OneDrive."
+    },
+    {
+      "Id": "N1",
+      "Area": "B14",
+      "Title": "Version texts: tester guide, issue template and HTML report",
+      "Status": "done",
+      "Files": [
+        "v20/engine/Report.ps1",
+        ".github/ISSUE_TEMPLATE/bug_report.md",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [
+        "TESTING.txt"
+      ],
+      "Tests": [
+        "b14-small-fixes"
+      ],
+      "Note": "Tytuł raportu HTML bierze wersję z v20/version.json; instrukcja i szablon mówią beta 14."
+    },
+    {
+      "Id": "N2",
+      "Area": "B14",
+      "Title": "One name per Windows build helper",
+      "Status": "done",
+      "Files": [
+        "v20/Drift.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [
+        "v20/Appearance.ps1",
+        "v20/Engine.psm1"
+      ],
+      "Tests": [
+        "b14-small-fixes"
+      ],
+      "Note": "Drift.ps1 ma Get-Wtp20WindowsBuildRevision (tekst CurrentBuild.UBR); Get-Wtp20WindowsBuild w Appearance.ps1 zwraca liczbę."
+    },
+    {
+      "Id": "N3",
+      "Area": "B14",
+      "Title": "Read-WtpInput fallback uses Write-Host",
+      "Status": "done",
+      "Files": [
+        "v20/classic/UiText.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-small-fixes"
+      ],
+      "Note": "Niezdefiniowana Write-WtpConsole zastąpiona Write-Host -NoNewline."
+    },
+    {
+      "Id": "N4",
+      "Area": "B14",
+      "Title": "Steam library files are read as UTF-8",
+      "Status": "done",
+      "Files": [
+        "v20/shared/GameApps.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-small-fixes"
+      ],
+      "Note": "libraryfolders.vdf i appmanifest_*.acf z -Encoding UTF8; biblioteka w folderze z polskimi znakami jest znajdowana w PS 5.1."
+    },
+    {
+      "Id": "N5",
+      "Area": "B14",
+      "Title": "Serial numbers in JSON are scrubbed; template text matches the report",
+      "Status": "done",
+      "Files": [
+        "v20/HealthReport.ps1",
+        ".github/ISSUE_TEMPLATE/bug_report.md",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-small-fixes"
+      ],
+      "Note": "Reguła obejmuje \"SerialNumber\": \"...\" (klucz i wartość w cudzysłowie). Szablon zgłoszenia mówi, co raport usuwa."
+    },
+    {
+      "Id": "N6",
+      "Area": "B14",
+      "Title": "The elevated reply is written through one checked handle",
+      "Status": "done",
+      "Files": [
+        "v20/Elevated.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [
+        "v20/Guarded.ps1"
+      ],
+      "Tests": [
+        "b14-elevated-reply-and-defender-undo"
+      ],
+      "Note": "Odpowiedź powstaje jako nowy plik; prawdziwa ścieżka uchwytu (GetFinalPathNameByHandle) musi być równa oczekiwanej, inaczej plik jest usuwany i proces kończy się kodem 74. Sprawdzone ręcznie ze złączem w folderze tymczasowym."
+    },
+    {
+      "Id": "N7",
+      "Area": "B14",
+      "Title": "Undoing Renovation never turns Defender protection off",
+      "Status": "done",
+      "Files": [
+        "v20/shared/ClassicRollback.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-elevated-reply-and-defender-undo"
+      ],
+      "Note": "Wpis DefenderPreference Disable*=True jest przy cofaniu pomijany ze statusem Skipped i komunikatem; ochrona zostaje włączona."
+    },
+    {
+      "Id": "N8",
+      "Area": "B14",
+      "Title": "Script encodings and line endings are uniform",
+      "Status": "done",
+      "Files": [
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [
+        "v20/Test-Engine.Integration.ps1",
+        "v20/Test-Engine.Restored.ps1"
+      ],
+      "Tests": [
+        "b14-script-encoding"
+      ],
+      "Note": "11 plików .ps1 dostało BOM, dwa pliki testów mają jednolite CRLF; test pilnuje BOM albo ASCII i braku mieszanych końców linii."
+    },
+    {
+      "Id": "N9",
+      "Area": "B14",
+      "Title": "ConsumerFeatures policy only where Windows honours it",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/classic/DebloatPlan.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-classic-debloat-parts"
+      ],
+      "Note": "DisableWindowsConsumerFeatures jest pomijane z opisem w Windows Home i Pro (działa tylko w Enterprise i Education)."
+    },
+    {
+      "Id": "N10",
+      "Area": "B14",
+      "Title": "Microsoft Family keeps working unless the user chooses otherwise",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/classic/DebloatPlan.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-service-rules-virtualization-family",
+        "b14-classic-debloat-parts"
+      ],
+      "Note": "Zadania FamilySafety i usługa WpcMonSvc są opcją niezaznaczoną z opisem skutku dla konta dziecka."
+    },
+    {
+      "Id": "N11",
+      "Area": "B14",
+      "Title": "Protected registry values are skipped with a note",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatServices.ps1",
+        "v20/classic/DebloatJournal.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-classic-debloat-parts"
+      ],
+      "Note": "Odmowa zapisu wartości chronionej przez Windows (TaskbarDa i UCPD) jest pominięciem z informacją, a nie błędem pozycji. Zachowanie na Windows 11 24H2: próba ręczna na VM."
+    },
+    {
+      "Id": "B14-P2",
+      "Area": "B14",
+      "Title": "The consent window ticks background programs in advance",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/classic/DebloatPlan.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Suite.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [],
+      "Tests": [
+        "b14-app-groups",
+        "b14-maximum-plan-disables"
+      ],
+      "Note": "Komunikatory, chmura, launchery (gdy nie działa gra) i programy w tle są zaznaczone z góry; przeglądarki i programy peryferiów nie. Odczyt planu pokazuje [x] i [ ] przy opcjach."
+    },
+    {
+      "Id": "B14-P3",
+      "Area": "B14",
+      "Title": "Maximum and Ultra set the trigger-started services to Disabled",
+      "Status": "done",
+      "Files": [
+        "v20/DebloatCatalog.ps1",
+        "v20/classic/DebloatPlan.ps1",
+        "v20/classic/DebloatServices.ps1",
+        "v20/classic/DebloatJournal.ps1",
+        "v20/classic/DebloatRollback.ps1",
+        "v20/classic/Classic.ps1",
+        "v20/Test-Engine.Beta14.ps1"
+      ],
+      "References": [
+        "README.md"
+      ],
+      "Tests": [
+        "b14-disabled-service-lists",
+        "b14-maximum-plan-disables",
+        "RUN-TESTS:classic-ps51",
+        "RUN-TESTS:classic-ps7"
+      ],
+      "Note": "DiagTrack, dmwappushservice, MapsBroker, RetailDemo, WMPNetworkSvc, wisvc, PcaSvc, diagnosticshub, Fax, PhoneSvc, WalletService, SEMgrSvc, perceptionsimulation i TrkWks dostają Disabled; lfsvc i WerSvc jako zaznaczona opcja. Dziennik zapisuje też DelayedAutoStart, a cofanie przywraca typ startu przez sc.exe z odczytem."
+    },
+    {
+      "Id": "B15-04",
+      "Area": "B15",
+      "Title": "Missing services from the V1-V11 specification as conditional choices",
+      "Status": "planned",
+      "Files": [],
+      "References": [
+        "v20/DebloatCatalog.ps1"
+      ],
+      "Tests": [],
+      "Note": "Beta 15: CDPSvc i CDPUserSvc, SSDPSRV i upnphost, FrameServer bez kamery, DusmSvc, WinRM, InventorySvc, każda z opisem skutku."
+    },
+    {
+      "Id": "B15-05",
+      "Area": "B15",
+      "Title": "CrossDevice policies as one Phone and devices choice",
+      "Status": "planned",
+      "Files": [],
+      "References": [],
+      "Tests": [],
+      "Note": "Beta 15: EnableMmx=0 i EnableCdp=0; działanie po restarcie do sprawdzenia na VM."
+    },
+    {
+      "Id": "B15-06",
+      "Area": "B15",
+      "Title": "Browser policies for Brave, Chrome and Edge",
+      "Status": "planned",
+      "Files": [],
+      "References": [],
+      "Tests": [],
+      "Note": "Beta 15: BackgroundModeEnabled, NetworkPredictionOptions, oszczędzanie pamięci, StartupBoostEnabled; odczyt w brave://policy, chrome://policy, edge://policy i ostrzeżenie o „zarządzane przez organizację”."
+    },
+    {
+      "Id": "B15-07",
+      "Area": "B15",
+      "Title": "Autostart manager with per-entry choice",
+      "Status": "planned",
+      "Files": [],
+      "References": [
+        "v20/classic/DebloatPlan.ps1"
+      ],
+      "Tests": [],
+      "Note": "Beta 15: lista z Get-Wtp20StartupEntries z zaznaczeniem i opisem zamiast stałych tokenów, RunOnce i zadanie OneDrive; wyłączanie przez StartupApproved."
+    },
+    {
+      "Id": "B15-08",
+      "Area": "B15",
+      "Title": "svchost grouping as an experimental item",
+      "Status": "planned",
+      "Files": [],
+      "References": [],
+      "Tests": [],
+      "Note": "Beta 15: SvcHostSplitThresholdInKB domyślnie wyłączone, z kopią wartości, wykrywaniem RAM, ostrzeżeniem o izolacji usług i odczytem po restarcie."
+    },
+    {
+      "Id": "B15-09",
+      "Area": "B15",
+      "Title": "Before and after measurement of the Debloat effect",
+      "Status": "planned",
+      "Files": [],
+      "References": [],
+      "Tests": [],
+      "Note": "Beta 15: migawka przed Debloat i po restarcie (procesy, svchost, uruchomione usługi, RAM) pokazana jako „procesy: 202 → 130”."
+    },
+    {
+      "Id": "B15-10",
+      "Area": "B15",
+      "Title": "Unused Hyper-V offered as a Windows feature to turn off",
+      "Status": "planned",
+      "Files": [],
+      "References": [],
+      "Tests": [],
+      "Note": "Beta 15: przy włączonej, nieużywanej funkcji Hyper-V propozycja wyłączenia funkcji Windows zamiast usług vmms i vmcompute."
+    },
+    {
+      "Id": "B15-11",
+      "Area": "B15",
+      "Title": "WebView2 parent process in the analysis",
+      "Status": "planned",
+      "Files": [],
+      "References": [
+        "v20/DebloatCatalog.ps1"
+      ],
+      "Tests": [],
+      "Note": "Beta 15 (specyfikacja VIII): WebView2 nadal nie jest zamykany (DB-10); analiza ma wskazać program, który go uruchomił."
+    },
+    {
+      "Id": "B15-12",
+      "Area": "B15",
+      "Title": "SMB1 as a Windows feature with restart handling",
+      "Status": "planned",
+      "Files": [],
+      "References": [
+        "v20/classic/System.ps1"
+      ],
+      "Tests": [],
+      "Note": "Beta 15 (specyfikacja XI): funkcja SMB1Protocol i jej podfunkcje z obsługą restartu; dziś Hardening wyłącza SMB1 tylko po stronie serwera."
+    },
+    {
+      "Id": "B15-13",
+      "Area": "B15",
+      "Title": "Smart Analysis counts svchost, services, triggers and optional features",
+      "Status": "planned",
+      "Files": [],
+      "References": [
+        "v20/Engine.psm1"
+      ],
+      "Tests": [],
+      "Note": "Beta 15 (specyfikacja §4): liczba svchost i usług, drzewo procesów, wyzwalacze usług i funkcje opcjonalne obok procesów, autostartu, CPU i RAM."
+    },
+    {
+      "Id": "B15-14",
+      "Area": "B15",
+      "Title": "Experimental and Custom Debloat profiles",
+      "Status": "planned",
+      "Files": [],
+      "References": [
+        "v20/DebloatCatalog.ps1"
+      ],
+      "Tests": [],
+      "Note": "Beta 15 (specyfikacja §5): profile Experimental i Custom obok Standard, czasowego, Maksymalnego i Ultra."
+    },
+    {
+      "Id": "B15-15",
+      "Area": "B15",
+      "Title": "Drift check covers Debloat changes",
+      "Status": "planned",
+      "Files": [],
+      "References": [
+        "v20/Drift.ps1",
+        "v20/classic/Classic.ps1"
+      ],
+      "Tests": [],
+      "Note": "Beta 15 (specyfikacja §7): wykrywanie cofnięć obejmuje zmiany Debloat, nie tylko profile v18, a ponowne zastosowanie nie pomija usług."
+    },
+    {
+      "Id": "U15-RP",
+      "Area": "Ultimate",
+      "Title": "Punkt przywracania respektuje ochronę i limit Windows.",
+      "Status": "manual",
+      "Files": [
+        "v20/classic/RestorePoint.ps1"
+      ],
+      "Tests": [
+        "Test-Ultimate.ps1",
+        "Run-Tests.ps1"
+      ],
+      "Note": "Testy cofania obejmują syntetyczne eksporty. Stare dzienniki bez stanu końcowego nie pozwalają wykryć każdej późniejszej zmiany. Debloat po błędzie wymaga użycia Przywróć Debloat. Zamkniętych aplikacji i usuniętych pakietów nie zawsze można automatycznie odtworzyć. Sprawdź UAC, konflikt zmian, dwie sesje Windows i restart w VM. Eksport rejestru zawiera prywatne dane, trzymaj go lokalnie."
+    },
+    {
+      "Id": "U15-UAC",
+      "Area": "Ultimate",
+      "Title": "Weryfikacja właściciela pulpitu po UAC i odmowa operacji w cudzym profilu.",
+      "Status": "manual",
+      "Files": [
+        "v20/Guarded.ps1"
+      ],
+      "Tests": [
+        "Test-Ultimate.ps1",
+        "Run-Tests.ps1"
+      ],
+      "Note": "Testy cofania obejmują syntetyczne eksporty. Stare dzienniki bez stanu końcowego nie pozwalają wykryć każdej późniejszej zmiany. Debloat po błędzie wymaga użycia Przywróć Debloat. Zamkniętych aplikacji i usuniętych pakietów nie zawsze można automatycznie odtworzyć. Sprawdź UAC, konflikt zmian, dwie sesje Windows i restart w VM. Eksport rejestru zawiera prywatne dane, trzymaj go lokalnie."
+    },
+    {
+      "Id": "U15-DRIFT",
+      "Area": "Ultimate",
+      "Title": "Porównanie zapisanego stanu z bieżącym przed cofnięciem.",
+      "Status": "manual",
+      "Files": [
+        "v20/shared/RegistryGuard.ps1"
+      ],
+      "Tests": [
+        "Test-Ultimate.ps1",
+        "Run-Tests.ps1"
+      ],
+      "Note": "Testy cofania obejmują syntetyczne eksporty. Stare dzienniki bez stanu końcowego nie pozwalają wykryć każdej późniejszej zmiany. Debloat po błędzie wymaga użycia Przywróć Debloat. Zamkniętych aplikacji i usuniętych pakietów nie zawsze można automatycznie odtworzyć. Sprawdź UAC, konflikt zmian, dwie sesje Windows i restart w VM. Eksport rejestru zawiera prywatne dane, trzymaj go lokalnie."
+    },
+    {
+      "Id": "U15-GAME",
+      "Area": "Ultimate",
+      "Title": "Identyfikator sesji w zadaniu i ponowna kontrola pod blokadą.",
+      "Status": "manual",
+      "Files": [
+        "v20/games/GameSession.ps1"
+      ],
+      "Tests": [
+        "Test-Ultimate.ps1",
+        "Run-Tests.ps1"
+      ],
+      "Note": "Testy cofania obejmują syntetyczne eksporty. Stare dzienniki bez stanu końcowego nie pozwalają wykryć każdej późniejszej zmiany. Debloat po błędzie wymaga użycia Przywróć Debloat. Zamkniętych aplikacji i usuniętych pakietów nie zawsze można automatycznie odtworzyć. Sprawdź UAC, konflikt zmian, dwie sesje Windows i restart w VM. Eksport rejestru zawiera prywatne dane, trzymaj go lokalnie."
+    },
+    {
+      "Id": "U15-ULTRA",
+      "Area": "Ultimate",
+      "Title": "Ultra zmienia tylko szablon i zostawia aktywne instancje usług.",
+      "Status": "manual",
+      "Files": [
+        "v20/classic/DebloatServices.ps1"
+      ],
+      "Tests": [
+        "Test-Ultimate.ps1",
+        "Run-Tests.ps1"
+      ],
+      "Note": "Testy cofania obejmują syntetyczne eksporty. Stare dzienniki bez stanu końcowego nie pozwalają wykryć każdej późniejszej zmiany. Debloat po błędzie wymaga użycia Przywróć Debloat. Zamkniętych aplikacji i usuniętych pakietów nie zawsze można automatycznie odtworzyć. Sprawdź UAC, konflikt zmian, dwie sesje Windows i restart w VM. Eksport rejestru zawiera prywatne dane, trzymaj go lokalnie."
+    },
+    {
+      "Id": "U15-PART",
+      "Area": "Ultimate",
+      "Title": "Przerwanie Debloat po błędzie, odrzucenie pominiętych zatwierdzonych akcji profilu, propozycja natychmiastowego cofnięcia.",
+      "Status": "manual",
+      "Files": [
+        "v20/classic/Classic.ps1",
+        "v20/SuiteUi.ps1"
+      ],
+      "Tests": [
+        "Test-Ultimate.ps1",
+        "Test-Classic.ps1",
+        "Run-Tests.ps1",
+        "QA:GUI-SELFTEST"
+      ],
+      "Note": "Debloat zatrzymuje się na pierwszym błędzie (debloat_interrupted) i nie zgłasza sukcesu niepełnego przebiegu. Okno od razu proponuje cofnięcie wykonanych kroków (Przywróć Debloat po wpisaniu YES); odmowa zostawia przycisk Przywróć Debloat. Dziennik po przerwaniu ma zapis dowodów każdej pozycji (U16-TX). Zamkniętych programów i usuniętych pakietów nie zawsze można automatycznie odtworzyć; program to mówi. Na Windows do sprawdzenia: wymuszony błąd w trakcie Debloat na VM, propozycja cofnięcia, Przywróć Debloat i restart (TESTING, punkt 18)."
+    },
+    {
+      "Id": "U15-CHECK",
+      "Area": "Ultimate",
+      "Title": "Porównanie usług, planu i eksportu rejestru. Kody 0 bez różnic, 1 zmiany, 2 brak danych.",
+      "Status": "done",
+      "Files": [
+        "v20/Test-RollbackState.ps1"
+      ],
+      "Tests": [
+        "Test-Ultimate.ps1",
+        "Run-Tests.ps1"
+      ],
+      "Note": "Testy cofania obejmują syntetyczne eksporty. Stare dzienniki bez stanu końcowego nie pozwalają wykryć każdej późniejszej zmiany. Debloat po błędzie wymaga użycia Przywróć Debloat. Zamkniętych aplikacji i usuniętych pakietów nie zawsze można automatycznie odtworzyć. Sprawdź UAC, konflikt zmian, dwie sesje Windows i restart w VM. Eksport rejestru zawiera prywatne dane, trzymaj go lokalnie."
+    },
+    {
+      "Id": "U16-TX",
+      "Area": "Ultimate",
+      "Title": "Wspólny zapis stanu przed, celu, odczytu, weryfikacji i błędu dla profili, zasilania, rejestru classic, sesji gry, dziennika Debloat i pozostałych operacji classic. Parametry pamięci tłumaczeń i liczników. Usunięto 12 lokalnych kopii funkcji językowej.",
+      "Status": "manual",
+      "Files": [
+        "v20/shared/Evidence.ps1",
+        "v20/classic/DebloatEvidence.ps1",
+        "v20/classic/Steps.ps1",
+        "v20/classic/Classic.ps1"
+      ],
+      "Tests": [
+        "Test-Ultimate.ps1",
+        "Test-Classic.ps1",
+        "Run-Tests.ps1"
+      ],
+      "Note": "Jeden kształt Evidence {Before, Expected, Actual, Verification, Error, Utc}. Dziennik Debloat (usługi, zatrzymane usługi, zadania, rejestr, Run, pliki autostartu, Appx) dostaje zapis po każdym przebiegu, także przerwanym, z odczytem stanu po zmianie; operacje classic przez Complete-WtpAdvancedOperation (Renowacja, Hardening, reset planów zasilania) zapisują ten sam kształt. Różnica jest zgłaszana (np. Windows sam uruchomił usługę ręczną), nie poprawiana. Starsze wpisy bez stanu docelowego są pomijane, nie zgadywane. Na Windows do sprawdzenia: Debloat na VM i odczyt Evidence w %ProgramData%\\WinTunePro\\state\\debloat-restore.json."
+    },
+    {
+      "Id": "U16-PROFILES",
+      "Area": "Ultimate",
+      "Title": "Węższe zestawy w ośmiu profilach. Comprehensive pomija pakiety Xbox, Gaming zachowuje usługi Xbox, Office Laptop ogranicza zmiany związane z reklamami.",
+      "Status": "manual",
+      "Files": [
+        "v20/engine/Catalog.ps1"
+      ],
+      "Tests": [
+        "Test-Ultimate.ps1",
+        "Run-Tests.ps1"
+      ],
+      "Note": "Test porównuje akcje katalogowe, faktyczne plany zależą od sprzętu i bieżącego stanu. Część starszych operacji classic ma własny format i obsługę błędów. Sprawdź czytnik ekranu, powiększenie, wysoki kontrast i pełne cofanie w VM."
+    },
+    {
+      "Id": "U16-UI",
+      "Area": "Ultimate",
+      "Title": "Wyraźniejszy fokus i tekst, nazwy kontrolki dla czytników, F6 i Ctrl + / − / 0.",
+      "Status": "manual",
+      "Files": [
+        "v20/App.ps1"
+      ],
+      "Tests": [
+        "Test-Ultimate.ps1",
+        "Run-Tests.ps1"
+      ],
+      "Note": "Test porównuje akcje katalogowe, faktyczne plany zależą od sprzętu i bieżącego stanu. Część starszych operacji classic ma własny format i obsługę błędów. Sprawdź czytnik ekranu, powiększenie, wysoki kontrast i pełne cofanie w VM."
+    },
+    {
+      "Id": "U17-LAB",
+      "Area": "Ultimate",
+      "Title": "Smart Optimize 2.0. Pomiary obciążenia, porównanie klatek z CSV PresentMon, historia akcji i identyfikatory eksperymentów.",
+      "Status": "manual",
+      "Files": [
+        "v20/SmartLab.ps1"
+      ],
+      "Tests": [
+        "Test-Ultimate.ps1",
+        "Run-Tests.ps1"
+      ],
+      "Note": "Smart Optimize → Zmierz i doradź. Trzy próbki, mediana dostępnych odczytów, brak danych oznaczony kreską. Po wykonaniu profilu porównywane jest po pięć próbek CPU i RAM. Dane FPS pochodzą z dwóch wybranych CSV. Dołącz je do ID wykonanej sesji przyciskiem Porównaj CSV. Próg 5%, kierunek dla czasów klatek jest odwrócony. Niezgodne dane dają wynik nierozstrzygający. To obserwacja, bez dowodu przyczynowości. Sprawdź grę, sterowniki i sprzęt w powtarzalnej próbie."
+    },
+    {
+      "Id": "U18-RULES",
+      "Area": "Ultimate",
+      "Title": "Automation 2.0. Reguły planu zasilania dla programów i gier, zasilania sieciowego lub baterii, obciążenia CPU, GPU i RAM oraz dni i godzin, z priorytetem, wykrywaniem konfliktów, histerezą, odczekaniem, przywracaniem, historią i kreatorem w oknie.",
+      "Status": "manual",
+      "Files": [
+        "v20/RuleEngine.ps1",
+        "v20/RuleUi.ps1",
+        "v20/App.Pages.ps1",
+        "v20/App.SelfTest.ps1",
+        "v20/Test-Ultimate.ps1"
+      ],
+      "Tests": [
+        "Test-Ultimate.ps1",
+        "Run-Tests.ps1",
+        "QA:GUI-SELFTEST"
+      ],
+      "Note": "Harmonogram → Automation 2.0. Reguła zmienia tylko aktywny plan zasilania przez transakcje zasilania (stan przed, cel, odczyt, weryfikacja, cofnięcie). Zgoda obowiązuje do zamknięcia okna: wybór reguł i wpisanie YES. Konflikt tego samego priorytetu blokuje zapis; w czasie działania konflikt przywraca plan. Odczekanie 60 s i histereza 5 punktów. Późniejsza ręczna zmiana planu zatrzymuje automatyzację bez nadpisania. Zamknięcie okna przywraca plan; zmiana po awarii jest widoczna w oknie i w Odzyskiwaniu. Testy logiki używają magazynu w pamięci. Na Windows do sprawdzenia: prawdziwe przełączanie planu, bateria, odczyt GPU, gra z regułą, zamknięcie okna i awaria procesu w trakcie reguły."
+    },
+    {
+      "Id": "U19-EXT",
+      "Area": "Ultimate",
+      "Title": "Extension Manager. Deklaratywne rozszerzenia JSON z własnymi profilami optymalizacji i recepturami diagnostycznymi: import i eksport, paczka z SHA-256, walidacja schematu, zgodność wersji, deklarowane uprawnienia, włączanie, wyłączanie, odinstalowanie, historia, okno menedżera i dokumentacja dla twórców. Bez wykonywania kodu z rozszerzeń.",
+      "Status": "manual",
+      "Files": [
+        "v20/Extensions.ps1",
+        "v20/ExtensionUi.ps1",
+        "v20/Engine.psm1",
+        "v20/App.Pages.ps1",
+        "v20/App.Events.ps1",
+        "v20/Test-Ultimate.ps1"
+      ],
+      "Tests": [
+        "Test-Ultimate.ps1",
+        "Run-Tests.ps1",
+        "QA:GUI-SELFTEST"
+      ],
+      "Note": "Historia → Extension Manager. Rozszerzenie to dane: paczka wtp20.extension-package/1 z manifestem wtp20.extension/1 i jego SHA-256; nieznane pola, kontrole i uprawnienia odrzucają plik. Profil = wbudowany profil bazowy + akcje z katalogu (include/exclude) przez zwykły plan z polityką bezpieczeństwa, wybór, YES, dziennik i Odzyskiwanie; tuż przed zmianą silnik sprawdza ponownie, że rozszerzenie jest włączone, niezmienione i ma profile:apply. Receptura: zamknięta lista 9 kontroli tylko do odczytu. Instalacja dokładnie zatwierdzonego pliku, nowe i zaktualizowane rozszerzenia są wyłączone do zatwierdzenia uprawnień (YES). Wersje: ta sama = bez zmian, inna treść tej samej wersji i obniżenie są odrzucane. Każdy odczyt listy porównuje plik z zatwierdzonym skrótem. Dokumentacja: docs/EXTENSIONS.md, przykład docs/extensions. Na Windows do sprawdzenia: import, włączenie i zastosowanie profilu przykładowego na prawdziwym systemie, receptura na koncie standardowym, eksport i ponowny import."
+    },
+    {
+      "Id": "RC-BUTTONS",
+      "Area": "Ultimate",
+      "Title": "Każdy przycisk okna ma akcję: test okna przechodzi całe drzewo kontrolek wszystkich stron i przerywa się na przycisku bez obsługi kliknięcia lub polecenia.",
+      "Status": "done",
+      "Files": [
+        "v20/App.SelfTest.ps1"
+      ],
+      "Tests": [
+        "QA:GUI-SELFTEST"
+      ],
+      "Note": "Test okna (Start-WinTunePro.bat verify i verify-en) najpierw sprawdza samą sondę na przycisku bez akcji i z akcją, potem wymaga, by znalazła przyciski menu, Smart Optimize, zasilania i motywu, i kończy się błędem buttons_without_action z nazwami przycisków bez akcji. Pola wyboru i przełączniki nie są liczone. Wynik etapu 1: 258 przycisków, wszystkie z akcją (PL i EN). Test nie sprawdza, czy każda akcja robi właściwą rzecz: główne przepływy klika test okna, pozostałe są w TESTING. Okna dialogowe są poza drzewem okna głównego; okno potwierdzenia z wpisaniem YES sprawdza osobno -VerifyWordGate."
+    },
+    {
+      "Id": "RC2-01",
+      "Area": "RC2",
+      "Title": "Ocena konfiguracji nie skacze między analizami: chwilowe CPU i wolna pamięć nie odejmują punktów.",
+      "Status": "done",
+      "Files": [
+        "v20/Engine.psm1",
+        "v20/Test-Engine.Integration.ps1",
+        "v20/LiveUi.ps1"
+      ],
+      "Tests": [
+        "transient-score-0",
+        "transient-score-12",
+        "transient-score-22",
+        "transient-score-90",
+        "transient-score-100",
+        "score-clear",
+        "rc2-live-gpu-card"
+      ],
+      "Note": "Zgłoszenie z etapu 1: wynik zmieniał się przy każdej analizie (100, 95, 75), bo liczył chwilowe obciążenie CPU i wolną pamięć. Od etapu 2 wynik bierze tylko stan ustawień (m.in. autostart, miejsce na dysku, antywirus, sterownik GPU, oczekujący restart). CPU i RAM zostają w pomiarach analizy i na kafelkach. Test: ten sam stan przy obciążeniu CPU od 0 do 100% daje 100 punktów i jedną sprawdzoną pozycję. SC-04 i SC-05 opisują teraz tylko pomiar. Zdanie po analizie na Pulpicie mówi teraz, że pierścień pokazuje stan ustawień, nie chwilowe obciążenie (wcześniej: „spada za realne obciążenie”); po liczbie kontroli jest kropka. Karta sterownika GPU na Pulpicie pokazuje tę samą kartę, której wiek sterownika liczy wynik: dane na żywo nie nadpisują jej już pierwszą kartą z listy (na laptopie z Intelem i NVIDIA karta skakała między nimi). Przed analizą wybierana jest NVIDIA/AMD przed zintegrowaną (test rc2-live-gpu-card)."
+    },
+    {
+      "Id": "RC2-02",
+      "Area": "RC2",
+      "Title": "Każdy tekst w oknie da się skopiować: menu pod prawym przyciskiem i wyniki w polach tylko do odczytu z zaznaczaniem.",
+      "Status": "done",
+      "Files": [
+        "v20/ControlsUi.ps1",
+        "v20/App.SelfTest.ps1"
+      ],
+      "Tests": [
+        "QA:GUI-SELFTEST",
+        "QA:Manual-RC2"
+      ],
+      "Note": "Prawy przycisk na tekście: Kopiuj zaznaczenie, Kopiuj tekst, w polu edycji także Wklej; dla każdej istniejącej ścieżki lokalnej w tekście pozycja Otwórz lokalizację (RC2-03). Wyniki stron są polami tylko do odczytu, więc zaznaczenie myszą działa, a wynik nie da się przypadkiem zmienić. Menu powstaje przy każdym kliknięciu w bieżącym motywie. Błąd schowka pokazuje komunikat zamiast wyjątku. Test okna sprawdza, że wynik nie jest edytowalny (result_editable). Samo kopiowanie do schowka: próba ręczna QA:Manual-RC2 w TESTING."
+    },
+    {
+      "Id": "RC2-03",
+      "Area": "RC2",
+      "Title": "Pokaż ścieżkę otwiera folder w Eksploratorze; plik otwiera folder z zaznaczonym plikiem.",
+      "Status": "done",
+      "Files": [
+        "v20/ControlsUi.ps1",
+        "v20/SuiteUi.ps1"
+      ],
+      "Tests": [
+        "QA:Manual-RC2"
+      ],
+      "Note": "Wynik, który podaje istniejący plik lub folder na dysku lokalnym albo wymiennym, dostaje przycisk otwierający tę lokalizację. Dyski sieciowe są pomijane, żeby prawy klik nigdy nie czekał na serwer. Eksplorator dostaje ścieżkę jako jeden argument (/select dla pliku), bez powłoki. Stała ścieżka stanu Maksimum jest składana z folderu ProgramData, nie z tekstu. Do sprawdzenia ręcznie: Debloat → wynik ze ścieżką → przycisk i prawy klik."
+    },
+    {
+      "Id": "RC2-04",
+      "Area": "RC2",
+      "Title": "Mniej pracy w tle: próbkowanie co 2 s na Pulpicie, co 4 s na innych stronach i w trakcie operacji, co 1 s tylko przy nagrywaniu gry; kafelki rysowane tylko po nowym odczycie.",
+      "Status": "done",
+      "Files": [
+        "v20/Sampler.ps1",
+        "v20/LiveUi.ps1",
+        "v20/classic/DebloatEvidence.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "sampler-runs",
+        "sampler-stops",
+        "sampler-cpu-average",
+        "sampler-cpu-average-quiet",
+        "QA:GUI-SELFTEST",
+        "QA:Overhead"
+      ],
+      "Note": "Zgłoszenie z etapu 1: wysokie użycie CPU przy pracy i operacjach. Próbnik czyta co 2 s na Pulpicie, co 4 s poza nim i podczas operacji, co 1 s przy nagrywaniu gry; zminimalizowane okno wstrzymuje odczyty. Kafelki rysują się po nowym odczycie lub co 3 s (wtedy pokazują, że dane są stare), wykresy liczą jedną pętlą zamiast dwóch potoków. Średnia CPU z 10 s działa przy 2 i 4 s (2 do 5 odczytów, świeżość do 6 s). Dowody Debloat czytają zadania harmonogramu raz na przebieg zamiast raz na wpis. Pomiar QA:Overhead (tools/Measure-Wtp20Overhead.ps1 poza paczką, okno PL bez pracy przez 60 s): wynik w docs/TEST-RESULTS.txt. Klucze tileBeat i tileAt są ustawione przy starcie okna (App.ps1): tryb ścisły nie pozwala czytać klucza, którego nie ustawiono, a bez tego kafelki na żywo nie rysowały się (wykrył to test okna QA:GUI-SELFTEST)."
+    },
+    {
+      "Id": "RC2-05",
+      "Area": "RC2",
+      "Title": "Debloat mówi, co zrobił: podsumowanie dziennika po sekcjach, wpisy do sprawdzenia i przycisk Sprawdź dziennik Debloat.",
+      "Status": "done",
+      "Files": [
+        "v20/RecoveryIndex.ps1",
+        "v20/RecoveryUi.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "rc2-journal-status",
+        "rc2-timeline-texts",
+        "b14-error-codes-translated",
+        "QA:Manual-RC2"
+      ],
+      "Note": "Zgłoszenie z etapu 1: Debloat pokazywał błąd i nie było wiadomo, czy coś zrobił. Po każdym przebiegu i na żądanie (Sprawdź dziennik Debloat) okno pokazuje stan dziennika: otwarte lub zamknięte, liczbę potwierdzonych zmian w każdej sekcji w języku okna (usługi, zatrzymane usługi, zadania, rejestr, Run, pliki autostartu, Appx) oraz wpisy do sprawdzenia: ! inny stan niż oczekiwany, ? bez odczytu, ↶ cofnięcie nieudane, z nazwą i błędem. Kody odczytu dziennika (debloat_owner, receipt_mismatch) mają tekst w obu językach. Odczyt nigdy nie uruchamia polecenia z dziennika. Na tym komputerze dziennik z 13.12 pokazał 66 potwierdzonych wpisów w 5 sekcjach i jedno nieudane cofnięcie (lfsvc)."
+    },
+    {
+      "Id": "RC2-06",
+      "Area": "RC2",
+      "Title": "Ciemny motyw bez białych elementów: style wszystkich kontrolek, własne okno komunikatu, ciemny pasek tytułu i fokus na bezpiecznej odpowiedzi.",
+      "Status": "done",
+      "Files": [
+        "v20/ControlsUi.ps1",
+        "v20/ConfirmationUi.ps1",
+        "v20/Native.ps1",
+        "v20/RecoveryUi.ps1",
+        "v20/App.SelfTest.ps1"
+      ],
+      "Tests": [
+        "QA:GUI-SELFTEST",
+        "QA:Manual-RC2"
+      ],
+      "Note": "Zgłoszenie z etapu 1: białe przyciski w ciemnym motywie. Domyślne style obejmują pola tekstowe, listy rozwijane, paski przewijania, pola wyboru i opcji, podpowiedzi, pasek postępu i menu kontekstowe; przyciski tworzone w kodzie (np. Przywróć w Odzyskiwaniu) dostają rolę z palety. Kolory pochodzą z zasobów Rc*, które Refresh-Theme podmienia przy zmianie motywu. Systemowy MessageBox (biały) zastąpiono oknem w palecie programu z tymi samymi odpowiedziami. Pasek tytułu jest ciemny na Windows 10 2004+ i 11 (DWM, atrybut 20, starsze 19); błąd zostawia pasek systemowy. Okno potwierdzenia ustawia fokus na polu słowa, jedynym przycisku albo na Anuluj, więc Enter nie zatwierdza zmiany przypadkiem. W trybie wysokiego kontrastu style i pasek tytułu zostają systemowe. Test okna sprawdza kolor listy rozwijanej w ciemnym motywie (combo_dark_palette) i zapisuje zrzuty. Listy poziomu i trwałości Debloat mają ten sam margines co przyciski w wierszu, więc się nie stykają."
+    },
+    {
+      "Id": "RC2-07",
+      "Area": "RC2",
+      "Title": "Minimum CPU: lista zmian do wyboru z katalogu Debloat, każda ze skutkiem, żadna nie jest zaznaczona z góry, cofanie przez Przywróć Debloat.",
+      "Status": "done",
+      "Files": [
+        "v20/RecoveryIndex.ps1",
+        "v20/classic/DebloatPlan.ps1",
+        "v20/Suite.Tools.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "rc2-cpu-opt-in",
+        "QA:Manual-RC2"
+      ],
+      "Note": "Prośba z etapu 1: profil najmniejszego obciążenia CPU dla laptopa i innych komputerów. Minimum CPU bierze plan Debloat Maksymalny z trwałą zmianą i zostawia tylko pozycje przejrzane pojedynczo: wybrane usługi (np. MapsBroker, WSearch, Xbox, PhoneSvc), autostart znanych programów (Discord, Steam, OneDrive…) i zadanie FRAPS. Każda pozycja ma opis skutku i trzeba ją zaznaczyć samemu; usługi zabezpieczeń (np. WinDefend) i pozycje bez opisu skutku nie przechodzą. Podgląd liczy usługi i przy usługach producenta (MSI, Intel, NVIDIA, Hyper-V/WSL, Xbox) radzi, co zostawić włączone. Zmiany idą zwykłą ścieżką Debloat: zgoda, punkt przywracania, dziennik, Przywróć Debloat. Spadek CPU zależy od programów na danym komputerze; zmierzysz go w Benchmarku przed i po."
+    },
+    {
+      "Id": "RC2-08",
+      "Area": "RC2",
+      "Title": "Plan zasilania jak w v19: kliknięcie planu od razu go włącza, nowa zmiana zamyka poprzednią, Przywróć wraca do planu sprzed ostatniej zmiany.",
+      "Status": "done",
+      "Files": [
+        "v20/App.Power.ps1",
+        "v20/App.Events.ps1",
+        "v20/PowerTransaction.ps1",
+        "v20/RecoveryUi.ps1",
+        "v20/Test-PowerTransaction.ps1"
+      ],
+      "Tests": [
+        "manual-failure-keeps-undo",
+        "manual-supersedes",
+        "manual-undo-last",
+        "transaction-target-readback",
+        "QA:Manual-RC2"
+      ],
+      "Note": "Decyzja użytkownika: kliknięcie planu zmienia plan od razu, bez podglądu i bez wpisywania YES. Przełączenie jest zapisaną transakcją (zamiar, zapis, odczyt zwrotny); udana zmiana oznacza poprzedni zatwierdzony wpis jako superseded, a historia zostaje. Nieudana zmiana nie rusza poprzedniego wpisu, więc cofanie dalej działa. Przywróć (przycisk lub Odzyskiwanie) pyta Tak/Nie i wraca do planu sprzed ostatniej zmiany; otwarty wpis w Odzyskiwaniu pokazuje, który plan jest teraz aktywny. Po przełączeniu analiza na Pulpicie zostaje, zmieniają się tylko jej odczyty planu. W trybie testu i laboratorium zostaje podgląd; na komputerze w domenie (tylko odczyt) przełączania nie ma. Test okna nie przełącza prawdziwego planu: przepływ z kliknięciem sprawdza się ręcznie (QA:Manual-RC2)."
+    },
+    {
+      "Id": "RC2-09",
+      "Area": "RC2",
+      "Title": "Przyczyny i Renowacja nie obwiniają własnego Debloat: zmiany z otwartego, potwierdzonego dziennika są nazwane po imieniu i prowadzą do Przywróć Debloat.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/System.ps1",
+        "v20/classic/Renovation.ps1",
+        "v20/Test-Classic.ps1"
+      ],
+      "Tests": [
+        "rc2-own-debloat-services",
+        "rc2-own-debloat-not-foreign",
+        "causes-repair-key",
+        "suite-read-causes",
+        "RUN-TESTS:classic-ps51"
+      ],
+      "Note": "Zgłoszenie z etapu 1: strona Przyczyny pokazywała własny Debloat WinTunePro jako obcy debloater. Get-WtpOwnDebloatServices czyta dziennik Debloat tego konta: wpis otwarty, z dowodem verified i usługą nadal w stanie z dziennika. Takie usługi nie liczą się jako ślady obcego narzędzia (DEBLO01) ani jako odchylenie od domyślnych (SVC01); Przyczyny pokazują je jako zmianę WinTunePro z niską wagą i przyciskiem Przejdź do przywracania Debloat. Naprawa usług w Renowacji pomija je i podaje ich listę: wracają przez Przywróć Debloat do stanu zapisanego przed zmianą, nie do domyślnych Windows. Dziennik innego konta lub uszkodzony: brak wyjątków. Teksty Przyczyn, Renowacji i Prywatności mają polskie znaki. Na tym komputerze dziennik z 13.12 wskazał 11 takich usług."
+    },
+    {
+      "Id": "RC2-10",
+      "Area": "RC2",
+      "Title": "Strona Pulpit pakietu nazywa się Pasek zadań i Start (Taskbar and Start).",
+      "Status": "done",
+      "Files": [
+        "v20/SuiteUi.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "rc2-shell-page-name",
+        "catalog-parity"
+      ],
+      "Note": "Stara nazwa sugerowała, że strona zmienia tylko pulpit. Nazwa i pomoc strony mówią teraz, co robi: historia Eksploratora, układ paska zadań i menu Start z kopią do przywrócenia. Główny ekran nadal nazywa się Pulpit (Dashboard)."
+    },
+    {
+      "Id": "RC2-11",
+      "Area": "RC2",
+      "Title": "Jedna historia zmian w Odzyskiwaniu: zasilanie, Debloat, profile, gry, operacje klasyczne i rozszerzenia z czytelną datą, otwarte wpisy na górze, przy każdym Przywróć.",
+      "Status": "done",
+      "Files": [
+        "v20/RecoveryIndex.ps1",
+        "v20/RecoveryUi.ps1",
+        "v20/GamePresets.ps1",
+        "v20/classic/Sessions.ps1",
+        "v20/Test-Engine.Integration.ps1",
+        "v20/Test-Classic.ps1"
+      ],
+      "Tests": [
+        "rc2-history-event",
+        "rc2-timeline-texts",
+        "rc2-classic-sessions-strict",
+        "QA:Manual-RC2"
+      ],
+      "Note": "Zgłoszenie z etapu 1: zrobiłem i zapominam; lista Paragony zmian była pusta. Odzyskiwanie składa w jedną listę tylko do odczytu wpisy z magazynów, które program już prowadzi: transakcje zasilania, dziennik Debloat i Debloat czasowy, sesje profili z paragonami zmian, sesje klasyczne, sesje i profile gier, rozszerzenia oraz historia dostrajania i napraw. Data jest lokalna i czytelna, stan opisany w języku okna (np. otwarta, cofnięta, zastąpiona), otwarte wpisy są na górze. Przywróć używa tych samych sprawdzonych poleceń co strony źródłowe: plan zasilania pyta Tak/Nie, Debloat przechodzi do Przywróć Debloat, pozostałe wymagają wpisania słowa. Uszkodzony plik jednej sesji gry jest osobnym wpisem i nie ukrywa pozostałych. W pełni cofnięta sesja zostaje jako zapis bez przycisku. Odczyt na tym komputerze: 44 wpisy w 6,5 s (PS 5.1). Lista sesji klasycznych działa w trybie ścisłym (Set-StrictMode Latest), w którym część klasyczna pracuje: wpis, którego cofanie jeszcze nie dotknęło (bez RollbackStatus), i starszy manifest bez nowszych sekcji nie ukrywają sesji (test rc2-classic-sessions-strict). Dziennik sesji gry bez pola stanu nie ukrywa całego źródła gier."
+    },
+    {
+      "Id": "RC2-12",
+      "Area": "RC2",
+      "Title": "Programy: szybka lista z rejestru bez czekania na źródła pakietów.",
+      "Status": "done",
+      "Files": [
+        "v20/Suite.Tools.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "rc2-local-apps"
+      ],
+      "Note": "Zgłoszenie z etapu 1: odczyt strony Programy trwał za długo. Szybka lista programów czyta klucze Uninstall (HKLM, WOW6432Node, HKCU), pomija składniki systemu, łączy duplikaty i sortuje; nie pyta winget ani sieci. Pełny odczyt pakietów zostaje osobnym przyciskiem i pokazuje upływ czasu w sekundach."
+    },
+    {
+      "Id": "RC2-13",
+      "Area": "RC2",
+      "Title": "Listy rozwijane w ciemnym motywie i podpowiedź w pustym Benchmarku.",
+      "Status": "done",
+      "Files": [
+        "v20/ControlsUi.ps1",
+        "v20/App.SelfTest.ps1"
+      ],
+      "Tests": [
+        "QA:GUI-SELFTEST"
+      ],
+      "Note": "Listy rozwijane mają tło i tekst z palety motywu (także rozwinięta lista). Gdy nie ma zapisanych pomiarów, listy Benchmarku pokazują wyłączoną pozycję z podpowiedzią, jak zrobić pierwszy pomiar, zamiast pustego pola. Porównanie pomija tę pozycję. Test okna sprawdza podpowiedź (empty_capture_hint) i kolor listy w ciemnym motywie (combo_dark_palette)."
+    },
+    {
+      "Id": "RC3-01",
+      "Area": "RC3",
+      "Title": "Cofanie sesji klasycznej: AdvancedOperations zawsze jako tablica (0, 1, wiele).",
+      "Status": "done",
+      "Files": [
+        "v20/shared/ClassicRollback.ps1"
+      ],
+      "Tests": [
+        "rc3-rollback-old-missing-sections",
+        "rc3-rollback-empty-singleton",
+        "rc3-rollback-one-file",
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, P0-01. Poprawka z 13.12 (wieczór), znacznik dodany w nocy. Testy 0/1/2/wiele operacji i starszego manifestu nie były uruchamiane."
+    },
+    {
+      "Id": "RC3-02",
+      "Area": "RC3",
+      "Title": "Cofanie przyjmuje nazwy modułów zapisywane przez Renowację.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Classic.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, P0-02. WindowsUpdate, Network, Spooler i Time w ValidateSet. Poprawka z 13.12, znacznik z nocy. Nie odzyskuje usuniętych wydruków (zob. RC3-03)."
+    },
+    {
+      "Id": "RC3-03",
+      "Area": "RC3",
+      "Title": "Renowacja: kolejka wydruku tylko przy dowodzie z bufora, osobna zgoda, bez domyślnego zaznaczenia.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/System.ps1",
+        "v20/classic/Renovation.ps1",
+        "v20/ToolsUi.ps1",
+        "v20/SelectionPlan.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE",
+        "rc3-long-active-print",
+        "rc3-faulted-print-pair",
+        "rc3-print-replaced-same-count",
+        "rc3-mixed-print-queue",
+        "rc3-unreadable-print-queue"
+      ],
+      "Note": "P0-03. Wymaga jednoznacznego błędu każdego zadania, zgodnego zestawu plików i ponownej zgody. Wiek zadania nie wystarcza. Przed usunięciem kontrola kopii i stanu bufora. Do próby na osobnej maszynie."
+    },
+    {
+      "Id": "RC3-04",
+      "Area": "RC3",
+      "Title": "Ponowne cofanie pomija wpisy RolledBack i Skipped; konflikt z późniejszą zmianą zostaje dla użytkownika.",
+      "Status": "done",
+      "Files": [
+        "v20/shared/ClassicRollback.ps1",
+        "v20/classic/Sessions.ps1"
+      ],
+      "Tests": [
+        "rc3-rollback-mixed-resume",
+        "rc3-rollback-repeat-no-write",
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, P0-04, oraz sekcja 6 pkt 08 (stara sesja zasilania zapisuje wynik). Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-05",
+      "Area": "RC3",
+      "Title": "Właściciel operacji przy innym administratorze: Debloat i Renowacja Appx.",
+      "Status": "done",
+      "Files": [
+        "v20/Guarded.ps1",
+        "v20/classic/System.ps1",
+        "v20/classic/Renovation.ps1",
+        "v20/shared/ClassicRollback.ps1",
+        "v20/classic/DebloatRollback.ps1"
+      ],
+      "Tests": [
+        "rc3-foreign-appx-journal",
+        "rc3-foreign-appx-renovation",
+        "QA:RC3-PARSE"
+      ],
+      "Note": "P0-05. Ochrona profilu obejmuje Renowację i odczyt faktycznie wybranego dziennika cofania, także po odzyskaniu z kopii. Wymaga próby na dwóch kontach Windows."
+    },
+    {
+      "Id": "RC3-06",
+      "Area": "RC3",
+      "Title": "Przyczyny: brak pl-PL.json daje jeden czytelny komunikat, wyniki zostają.",
+      "Status": "done",
+      "Files": [
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "rc3-cause-catalog-missing",
+        "rc3-cause-catalog-invalid",
+        "QA:RC3-PARSE"
+      ],
+      "Note": "P1-06. Weryfikacja podpowiedzi przy braku i uszkodzeniu katalogu oraz odczytu z pamięci. Osobno sprawdzić pełne okno."
+    },
+    {
+      "Id": "RC3-07",
+      "Area": "RC3",
+      "Title": "Przyczyny: szybka diagnoza bez SFC.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/System.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, P1-07. Poprawka z 13.12, znacznik z nocy."
+    },
+    {
+      "Id": "RC3-08",
+      "Area": "RC3",
+      "Title": "Renowacja: trzy klasy odwracalności; tryb podstawowy zaznacza tylko pełne.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/System.ps1",
+        "v20/ToolsUi.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, P1-08. Get-RenovationFixClass: Full, Partial, None oraz Config. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-09",
+      "Area": "RC3",
+      "Title": "Wyłączona usługa Windows Update ma własną naprawę (WUSVC) bez resetu folderów.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/System.ps1",
+        "v20/classic/Renovation.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, P1-09. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-10",
+      "Area": "RC3",
+      "Title": "Jedne warunki napraw serwisowania (DISM, SFC) dla strony Naprawa i Renowacji.",
+      "Status": "done",
+      "Files": [
+        "v20/Guarded.ps1",
+        "v20/Platform.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, P1-10. Assert-Wtp20ServicingPreconditions; CBS z Renowacji wymaga trybu laboratoryjnego. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-11",
+      "Area": "RC3",
+      "Title": "Etap ratunkowy: usługi WU, bufor wydruku i Eksplorator wracają także po błędzie.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Renovation.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, P1-11. try/finally w WU, SPOOL i CACHE. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-12",
+      "Area": "RC3",
+      "Title": "Renowacja zmienia tylko wskazane ustawienia; konfiguracja celowa oznaczona jako Config.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/System.ps1",
+        "v20/classic/Renovation.ps1"
+      ],
+      "Tests": [
+        "rc2-own-debloat-not-foreign",
+        "rc3-service-targets-only",
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, P1-12. SVC tylko dla usług z listy znaleziska (Targets). Asercję rc2-own-debloat-not-foreign sprawdzono na źródle. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-13",
+      "Area": "RC3",
+      "Title": "Proxy WinHTTP: kopia klucza Connections przed resetem i opis ograniczenia.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Renovation.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, sekcja 6 pkt 11. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-14",
+      "Area": "RC3",
+      "Title": "Błędy po polsku i angielsku w oknie zamiast surowych wyjątków (Debloat, Historia, Renowacja, zestawy).",
+      "Status": "done",
+      "Files": [
+        "v20/RecoveryIndex.ps1",
+        "v20/RecoveryUi.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/classic/DebloatRollback.ps1",
+        "v20/classic/Renovation.ps1",
+        "v20/classic/DebloatJournal.ps1",
+        "v20/classic/DebloatServices.ps1",
+        "v20/classic/Optimize.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "P1-03 i 2a. Komunikaty wyjątków w wymienionych ścieżkach PL/EN są oddzielone od dziennika. Pełny przegląd języka interfejsu pozostaje osobnym zadaniem."
+    },
+    {
+      "Id": "RC3-15",
+      "Area": "RC3",
+      "Title": "Renowacja z błędami pokazuje wynik częściowy i liczbę błędów.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Renovation.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, sekcja 6 pkt 10. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-16",
+      "Area": "RC3",
+      "Title": "WMI: brak uprawnień lub przerwane narzędzie to luka diagnozy, nie uszkodzenie.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/System.ps1"
+      ],
+      "Tests": [
+        "rc3-wmi-confirmed-only",
+        "QA:RC3-PARSE"
+      ],
+      "Note": "P2-02. Tylko kod 1358 oznacza potwierdzoną niespójność. Po naprawie ponownie sprawdzana jest spójność."
+    },
+    {
+      "Id": "RC3-17",
+      "Area": "RC3",
+      "Title": "Liczniki wydajności: odczyt z rejestru niezależny od języka Windows.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/System.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, sekcja 6 pkt 14. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-18",
+      "Area": "RC3",
+      "Title": "Debloat: identyfikator przebiegu i osobne liczniki (teraz, wcześniej, bez zmiany, pominięte, ręczne).",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatJournal.ps1",
+        "v20/classic/DebloatRollback.ps1",
+        "v20/RecoveryIndex.ps1",
+        "v20/RecoveryUi.ps1"
+      ],
+      "Tests": [
+        "rc2-journal-status",
+        "rc3-appx-count",
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, P1-01 i sekcja 10 pkt 7. Nowe statusy Unchanged i Skipped. Przypadek rc2-journal-status sprawdzono w izolacji (PS 5.1 i 7). Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-19",
+      "Area": "RC3",
+      "Title": "Przywracanie usług Debloat: odczyt typu uruchomienia, ponowienie startu, pominięcie wyłączonych poza dziennikiem.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatRollback.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, P1-02 i zgłoszenie 2b (lfsvc, WdiSystemHost). Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-20",
+      "Area": "RC3",
+      "Title": "Uszkodzona lista ręcznego odzyskiwania Appx zostaje zachowana jako kopia.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatRollback.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, sekcja 6 pkt 02. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-21",
+      "Area": "RC3",
+      "Title": "Historia pokazuje stan do odzyskania, gdy został tylko plik .bak dziennika Debloat.",
+      "Status": "done",
+      "Files": [
+        "v20/RecoveryIndex.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, sekcja 6 pkt 06. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-22",
+      "Area": "RC3",
+      "Title": "Debloat czasowy nie nadpisuje późniejszej decyzji użytkownika.",
+      "Status": "done",
+      "Files": [
+        "v20/TimedDebloat.ps1"
+      ],
+      "Tests": [
+        "timed-debloat-manual-restore",
+        "QA:RC3-NIGHT-TIMED"
+      ],
+      "Note": "Audyt etapu 2, P1-04. Rekord zapisuje AppliedStart=3; stan Wyłączona przyjmowany tylko dla starych rekordów. Symulacja (PS 5.1 i 7): stary rekord przywrócony, nowy przywrócony, późniejsze Wyłączona zachowane jako timed_debloat_service_changed. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-23",
+      "Area": "RC3",
+      "Title": "Każda operacja z dziennikiem Debloat kończy się tym samym sprawdzeniem; błąd sprawdzenia widoczny.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Classic.ps1",
+        "v20/classic/DebloatEvidence.ps1",
+        "v20/Test-Classic.ps1"
+      ],
+      "Tests": [
+        "debloat-evidence-after-interrupt",
+        "debloat-evidence-every-journal-path",
+        "debloat-evidence-failure-visible"
+      ],
+      "Note": "Audyt etapu 2, P1-05 i sekcja 6 pkt 05: Appx, OEM, Fast Startup, ponowne zastosowanie katalogu. Asercje źródłowe sprawdzone. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-24",
+      "Area": "RC3",
+      "Title": "Każde rzeczywiste przeniesienie pliku autostartu ma własny wpis dziennika.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatJournal.ps1",
+        "v20/classic/DebloatRollback.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, sekcja 6 pkt 03. Duplikat to tylko ten sam BackupPath. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-25",
+      "Area": "RC3",
+      "Title": "Instalacja winget: zgoda mówi o akceptacji warunków i podaje źródło każdego programu.",
+      "Status": "done",
+      "Files": [
+        "v20/SuiteUi.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, sekcja 6 pkt 04. Nowy klucz appsInstallLine. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-26",
+      "Area": "RC3",
+      "Title": "Uszkodzona sesja klasyczna zostaje w historii jako wpis bez cofania.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Sessions.ps1",
+        "v20/RecoveryIndex.ps1",
+        "v20/RecoveryUi.ps1",
+        "v20/ManagementUi.ps1",
+        "v20/Test-Classic.ps1"
+      ],
+      "Tests": [
+        "rc2-classic-sessions-strict"
+      ],
+      "Note": "Audyt etapu 2, sekcja 6 pkt 07. Przypadek testu (sH) sprawdzony w PS 5.1 i 7. Wpis nie ma właściciela (manifest nieczytelny), więc pokazuje tylko folder i kod. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-27",
+      "Area": "RC3",
+      "Title": "Walidacja po cofnięciu porównuje stan sprzed sesji, nie stałe ustawienia optymalizacji.",
+      "Status": "done",
+      "Files": [
+        "v20/shared/RollbackHelpers.ps1",
+        "v20/shared/ClassicRollback.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, sekcja 6 pkt 09. Rejestr i typy uruchomienia usług cofnięte w bieżącym przebiegu. Niezgodność lub błąd odczytu wyklucza potwierdzenie sukcesu. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-28",
+      "Area": "RC3",
+      "Title": "Przywrócenie paska lub Start zapisuje najpierw bieżący układ jako osobną kopię.",
+      "Status": "done",
+      "Files": [
+        "v20/Suite.Tools.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, sekcja 6 pkt 12. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-29",
+      "Area": "RC3",
+      "Title": "Wygasła kopia usługi użytkownika nie liczy się jako przywrócona (Skipped, instance_expired).",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatRollback.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, sekcja 6 pkt 13. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-30",
+      "Area": "RC3",
+      "Title": "Debloat zapisuje nazwę pozycji i wyjątek przed przerwaniem przebiegu.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/DebloatServices.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, sekcja 6 pkt 15. Dziewięć bloków catch. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-31",
+      "Area": "RC3",
+      "Title": "Przyczyny: własny Debloat, ślady innych narzędzi i wolny start usługi mają osobne trasy.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/System.ps1",
+        "v20/Suite.Tools.ps1",
+        "v20/SuiteUi.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, P2-01. Klucze DEBLOAT, FOREIGN, BOOT; SVC zostaje dla zgodności. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-32",
+      "Area": "RC3",
+      "Title": "Przebudowa list usuwa stare wiersze z list motywu.",
+      "Status": "done",
+      "Files": [
+        "v20/App.ps1",
+        "v20/RecoveryUi.ps1",
+        "v20/App.Actions.ps1",
+        "v20/App.Pages.ps1",
+        "v20/App.Power.ps1"
+      ],
+      "Tests": [
+        "QA:RC3-PARSE"
+      ],
+      "Note": "Audyt etapu 2, P1-13. Nie obejmuje zamkniętych okien dialogowych. Brak pomiaru pamięci. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC3-33",
+      "Area": "RC3",
+      "Title": "Pomocnicze funkcje cofania w osobnym pliku shared\\RollbackHelpers.ps1 (limit 800 wierszy).",
+      "Status": "done",
+      "Files": [
+        "v20/shared/RollbackHelpers.ps1",
+        "v20/Suite.ps1"
+      ],
+      "Tests": [
+        "classic-parts-800-lines"
+      ],
+      "Note": "Przeniesione bez zmian z Invoke-Rollback (ClassicRollback.ps1 miał 918 wierszy po RC3-04 i RC3-27). Plik uwzględniono w SHA256.json. Bez uruchomienia zestawów testów i bez budowania paczki (noc 13/14.12); sprawdzono składnię w PowerShell 5.1 i 7."
+    },
+    {
+      "Id": "RC4-01",
+      "Area": "RC4",
+      "Title": "Postęp długich operacji i bezpieczne zatrzymanie po bieżącym kroku (Debloat, Renowacja); cofanie pokazuje krok bez zatrzymania.",
+      "Status": "done",
+      "Files": [
+        "v20/shared/Progress.ps1",
+        "v20/classic/Classic.ps1",
+        "v20/classic/DebloatServices.ps1",
+        "v20/classic/Renovation.ps1",
+        "v20/classic/DebloatRollback.ps1",
+        "v20/shared/ClassicRollback.ps1",
+        "v20/Guarded.ps1",
+        "v20/App.ps1",
+        "v20/LiveUi.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Test-Classic.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "rc4-progress-off-without-folder",
+        "rc4-progress-one-current-file",
+        "rc4-progress-stop-between-steps",
+        "rc4-progress-cleared",
+        "rc4-progress-hooks",
+        "rc4-window-task-keys"
+      ],
+      "Note": "Audyt etapu 2, plan na etap 4 (postęp i anulowanie). Plik postępu w folderze elevation (CreateNew, sprawdzenie ścieżki końcowej), żądanie stop.request; zatrzymanie tylko między krokami, przerwany Debloat od razu proponuje przywrócenie. Wprowadzone 14.12 (dzień) przy przygotowaniu etapu 3. QA paczki wykryło, że pasek stanu czytał klucz okna przed jego ustawieniem i okno nie startowało; App.ps1 ustawia teraz taskSince, taskProgress i taskStop od startu (test rc4-window-task-keys, autotest okna PL i EN). Zatrzymanie na prawdziwym Debloat: TESTING pkt 23."
+    },
+    {
+      "Id": "RC4-02",
+      "Area": "RC4",
+      "Title": "Centrum odzyskiwania aplikacji Appx na stronie Odzyskiwanie: przywrócenie automatyczne, link do Sklepu, ponowne sprawdzenie.",
+      "Status": "done",
+      "Files": [
+        "v20/RecoveryIndex.ps1",
+        "v20/RecoveryUi.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "rc4-appx-recovery",
+        "rc4-appx-store-link-safe",
+        "rc2-timeline-texts"
+      ],
+      "Note": "Czyta dziennik Debloat, ostatnie 20 dzienników przywrócenia i debloat-appx-manual.json tylko dla konta właściciela; link ms-windows-store tylko dla poprawnej nazwy rodziny pakietów. Wprowadzone 14.12 (dzień) przy przygotowaniu etapu 3."
+    },
+    {
+      "Id": "RC4-03",
+      "Area": "RC4",
+      "Title": "Naprawa pozostałości autostartu WinTunePro 19 (zadania, Run, folder Autostart) z kopią i cofaniem.",
+      "Status": "done",
+      "Files": [
+        "v20/LegacyAutostart.ps1",
+        "v20/SelectionPlan.ps1",
+        "v20/Guarded.ps1",
+        "v20/Suite.Tools.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/RecoveryIndex.ps1",
+        "v20/RecoveryUi.ps1",
+        "v20/Engine.psm1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "rc4-legacy-autostart-rules"
+      ],
+      "Note": "Wpis kwalifikuje się, gdy wskazuje brakujący plik WinTunePro albo inną kopię niż ta paczka. Wybór przez plan zaznaczenia (D-09), kopia XML, wartości albo pliku przed usunięciem, odczyt kontrolny, cofanie z Historii. Na koncie innego administratora wpisy użytkownika są odrzucane. Wprowadzone 14.12 (dzień) przy przygotowaniu etapu 3. Usunięcie i cofnięcie na prawdziwym wpisie: TESTING pkt 23."
+    },
+    {
+      "Id": "RC4-04",
+      "Area": "RC4",
+      "Title": "Awaryjny plan odzyskiwania: plik planu na Pulpicie i konsola Recovery-WinTunePro.bat poza oknem.",
+      "Status": "done",
+      "Files": [
+        "v20/Recovery.ps1",
+        "Recovery-WinTunePro.bat",
+        "v20/RecoveryIndex.ps1",
+        "v20/RecoveryUi.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "rc4-recovery-plan",
+        "QA:RC4-RECOVERY-CONSOLE"
+      ],
+      "Note": "Konsola sprawdza paczkę (SHA-256), pokazuje otwarte zmiany, cofa wybraną po wpisaniu TAK albo YES tymi samymi funkcjami co okno, zapisuje plan i otwiera Przywracanie systemu. QA:RC4-RECOVERY-CONSOLE: uruchomienie .bat z wyborem Q (lista otwartych zmian tylko do odczytu, kod 0). Wprowadzone 14.12 (dzień) przy przygotowaniu etapu 3."
+    },
+    {
+      "Id": "RC4-05",
+      "Area": "RC4",
+      "Title": "Historia: przy wpisie przyciski Otwórz folder, Otwórz raport i Kopiuj identyfikator.",
+      "Status": "done",
+      "Files": [
+        "v20/RecoveryUi.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "rc4-history-links"
+      ],
+      "Note": "Zastępuje [17] Otwórz folder sesji z centrum inżynierskiego v19. Wprowadzone 14.12 (dzień) przy przygotowaniu etapu 3."
+    },
+    {
+      "Id": "RC4-06",
+      "Area": "RC4",
+      "Title": "Stare kopie paska i menu Start z v19: kontrola, import do formatu v20 i przywrócenie z zapisem obecnego układu.",
+      "Status": "done",
+      "Files": [
+        "v20/LegacyShell.ps1",
+        "v20/Suite.Tools.ps1",
+        "v20/SuiteUi.ps1",
+        "v20/Engine.psm1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "rc4-legacy-shell-import",
+        "suite-consent-shell-restore"
+      ],
+      "Note": "Audyt etapu 2, sekcja 10 pkt 8; zamyka A2-09. Kopia jest oferowana, gdy manifest sesji v19 wskazuje plik i to samo konto (UserSid), plik należy do administratora, SYSTEM albo tego konta, a treść przechodzi kontrolę (Taskband: tylko Favorites, FavoritesResolve, FavoritesVersion; start2.bin do 32 MB). startlayout_before.xml nie jest oferowany. Wprowadzone 14.12 (dzień) przy przygotowaniu etapu 3. Przywrócenie na prawdziwej kopii v19: TESTING pkt 23."
+    },
+    {
+      "Id": "RC4-07",
+      "Area": "RC4",
+      "Title": "Renowacja: zadanie wydruku w stanie „Usuwanie – błąd” kwalifikuje się do naprawy kolejki.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/System.ps1",
+        "v20/Test-Classic.ps1"
+      ],
+      "Tests": [
+        "rc4-print-deleting-error",
+        "rc3-faulted-print-pair",
+        "rc3-mixed-print-queue"
+      ],
+      "Note": "Audyt etapu 2, pkt 4.3 (decyzja: obsłużyć). Bit Deleting (4) jest dozwolony tylko razem z jawnym błędem; samo usuwanie i wstrzymanie z błędem nadal nie kwalifikują się. Nietypowe pliki kolejki (np. FP*.SPL) nadal powodują odmowę. Wprowadzone 14.12 (dzień) przy przygotowaniu etapu 3. Naprawa na prawdziwej drukarce: TESTING pkt 23."
+    },
+    {
+      "Id": "RC4-08",
+      "Area": "RC4",
+      "Title": "Teksty: bez surowych wyjątków w oknie, polskie znaki w starych komunikatach konsoli, przegląd Windows Update po polsku, bez v18 w tekstach.",
+      "Status": "done",
+      "Files": [
+        "v20/ControlsUi.ps1",
+        "v20/ManagementUi.ps1",
+        "v20/RecoveryUi.ps1",
+        "v20/Workflows.ps1",
+        "v20/shared/Backup.ps1",
+        "v20/classic/PolishText.ps1",
+        "v20/classic/UiText.ps1",
+        "v20/Test-Classic.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "rc4-polish-letters",
+        "rc2-timeline-texts"
+      ],
+      "Note": "Audyt etapu 2, sekcja 7 i lista surowych wyjątków. Polskie znaki wraca słownik 348 słów zbudowany z poprawnych tekstów paczki, tylko całe słowa i nie w ścieżkach. Tytuł potwierdzenia zmian i komunikaty konsoli bez nazwy v18. Pomoc Naprawy wskazuje stronę Odzyskiwanie zamiast „Historii klasycznej”. Teksty okna nie zawierają przełączników konsolowych (sprawdzono wyszukiwaniem). Wprowadzone 14.12 (dzień) przy przygotowaniu etapu 3."
+    },
+    {
+      "Id": "RC4-09",
+      "Area": "RC4",
+      "Title": "Przyczyny: bez znalezionej przyczyny okno pokazuje „Brak przyczyn potwierdzonych…”, a nie komunikat „Zbieram sygnały…”, który wyglądał jak trwający odczyt.",
+      "Status": "done",
+      "Files": [
+        "v20/classic/Classic.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "rc4-causes-no-collect-note"
+      ],
+      "Note": "Zgłoszenie z próby etapu 3 (14.12): po odczycie strona Przyczyny pokazywała tylko „Zbieram sygnały o uruchamianiu, sterownikach, błędach i dysku…”, więc użytkownik czekał ponad 10 minut. Odczyt kończył się po kilku sekundach (6,6 s poza oknem); komunikat konsoli (Write-Host) trafiał do wyniku jako jedyny wiersz i blokował wiersz „Brak przyczyn”. Błąd był już na etapie 2. Operacja causes (jedyne miejsce, które woła analizę przyczyn) nie przekazuje teraz tego komunikatu, więc przy braku przyczyn działa istniejący wiersz „Brak przyczyn”."
+    },
+    {
+      "Id": "A01",
+      "Area": "RC3-AUDYT",
+      "Title": "Cofanie zmiany przerwanej przed zapisem dziennika (awaria, brak obrazu po zmianie) nie nadpisuje późniejszej zmiany użytkownika.",
+      "Status": "done",
+      "Files": [
+        "v20/engine/Rollback.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "a01-crash-undo-keeps-later-change"
+      ],
+      "Note": "Cofanie uwzględnia zakres zmiany stanu usługi i pomija błędy przed zapisem. Zakres prób w TEST-RESULTS.txt."
+    },
+    {
+      "Id": "A02",
+      "Area": "RC3-AUDYT",
+      "Title": "Konsola awaryjna pisze „Gotowe” tylko po pełnym cofnięciu; nieudane albo częściowe cofanie podaje przyczynę, a zmiana zostaje na liście.",
+      "Status": "done",
+      "Files": [
+        "v20/Recovery.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "a02-console-done-only-when-closed"
+      ],
+      "Note": "Jawny wynik cofania i lista działań ręcznych. Zakres prób w TEST-RESULTS.txt."
+    },
+    {
+      "Id": "A03",
+      "Area": "RC3-AUDYT",
+      "Title": "Niepełna kopia zapasowa nie jest uznana za przywróconą: odmowa przed kopiowaniem i odczyt kontrolny po kopiowaniu.",
+      "Status": "done",
+      "Files": [
+        "v20/shared/UserDataRestore.ps1",
+        "v20/Suite.ps1",
+        "v20/Test-Migration.ps1"
+      ],
+      "References": [
+        "v20/pl-PL.json",
+        "v20/en-US.json"
+      ],
+      "Tests": [
+        "RUN-TESTS:migration-ps51"
+      ],
+      "Note": "Wykaz plików i SHA-256 nowych kopii. Starsze kopie bez wykazu są niezweryfikowane. Zakres prób w TEST-RESULTS.txt."
+    },
+    {
+      "Id": "A04",
+      "Area": "RC3-AUDYT",
+      "Title": "Przerwana naprawa autostartu WinTunePro 19 zostaje otwarta w Historii i da się ją cofnąć.",
+      "Status": "done",
+      "Files": [
+        "v20/LegacyAutostart.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "a04-cut-repair-stays-open"
+      ],
+      "Note": "Pominięcie nierozpoczętych kroków naprawy autostartu. Zakres prób w TEST-RESULTS.txt."
+    },
+    {
+      "Id": "A11",
+      "Area": "RC3-AUDYT",
+      "Title": "Opis wydania: README mówi, które pliki są sprawdzane przy starcie; suma ZIP-a w opisie wydania i podpis jako osobne potwierdzenia; szablon zgłoszenia dla wersji 20.",
+      "Status": "done",
+      "Files": [
+        ".github/ISSUE_TEMPLATE/bug_report.md",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "References": [
+        "README.md",
+        "docs/ULTIMATE.md",
+        "docs/RELEASE.txt",
+        "docs/MIGRATION.txt",
+        "v20/Verify-Package.ps1",
+        "README.txt",
+        "v20/App.SelfTest.ps1"
+      ],
+      "Tests": [
+        "a11-release-labels"
+      ],
+      "Note": "Zewnętrzny audyt etapu 3, A11 (niski priorytet). Przy starcie sprawdzane są pliki, które program uruchamia (212 z 225 wpisów SHA256.json na etapie 3); dokumenty sprawdza kontrola wydania. Suma ZIP-a potwierdza tylko zgodność pliku i trzeba ją wpisać w opis wydania na GitHubie; wydawcę potwierdza podpis. Szablon zgłoszenia podaje wersję 20.0.0. ULTIMATE.md i RELEASE.txt: próby ręczne 17–23. To samo zdanie poprawione w MIGRATION.txt. Wprowadzone 14.12 (wieczór) po zewnętrznym audycie etapu 3. 15.12: z README.txt i ULTIMATE.md usunięte ostatnie zdania o wersji kandydującej; zrzuty autotestu okna mają nazwy dark-benchmark.png i dark-debloat.png."
+    },
+    {
+      "Id": "RC4-10",
+      "Area": "RC4",
+      "Title": "Nazwy planów zasilania zachowują polskie litery także po uruchomieniu funkcji classic w tym samym procesie (lista planów, historia, konsola awaryjna).",
+      "Status": "done",
+      "Files": [
+        "v20/PowerNative.ps1",
+        "v20/Test-Engine.Integration.ps1"
+      ],
+      "Tests": [
+        "rc4-power-names-oem"
+      ],
+      "Note": "Znalezione przy QA poprawek zewnętrznego audytu etapu 3 (14.12, wieczór). classic\\Classic.ps1 ustawia kodowanie konsoli na UTF-8 dla całego procesu, a powercfg pisze w stronie kodowej OEM (852), więc nazwy planów miały znak U+FFFD w miejscu polskich liter: na liście otwartych zmian w konsoli awaryjnej, w tytułach historii i w zapisie zmiany planu. Invoke-Wtp20NativeTool dekoduje teraz wynik narzędzia stroną OEM systemu (rejestr Nls\\CodePage\\OEMCP). Zapisy zrobione wcześniej z błędnymi nazwami zostają z U+FFFD; cofanie używa GUID, nie nazw. Inne moduły (silnik v18, classic, gry, pomiar) mają własne odczyty powercfg, głównie GUID, i nie były zmieniane. Wprowadzone 14.12 (wieczór)."
+    },
+    {
+      "Id": "A05",
+      "Area": "20-AUDYT",
+      "Title": "Reguła po odmowie zmiany planu",
+      "Status": "done",
+      "Files": [
+        "v20/RuleEngine.ps1"
+      ],
+      "Tests": [
+        "QA:A05"
+      ],
+      "Note": "Zakres weryfikacji w TEST-RESULTS.txt. Próby na rzeczywistym systemie nadal wymagane."
+    },
+    {
+      "Id": "A06",
+      "Area": "20-AUDYT",
+      "Title": "Kontrole przed zamykaniem aplikacji",
+      "Status": "done",
+      "Files": [
+        "v20/SuiteUi.ps1"
+      ],
+      "Tests": [
+        "QA:A06"
+      ],
+      "Note": "Zakres weryfikacji w TEST-RESULTS.txt. Próby na rzeczywistym systemie nadal wymagane."
+    },
+    {
+      "Id": "A07",
+      "Area": "20-AUDYT",
+      "Title": "Odzyskiwanie dziennika z kopii własnego konta",
+      "Status": "done",
+      "Files": [
+        "v20/Recovery.ps1"
+      ],
+      "Tests": [
+        "QA:A07"
+      ],
+      "Note": "Zakres weryfikacji w TEST-RESULTS.txt. Próby na rzeczywistym systemie nadal wymagane."
+    },
+    {
+      "Id": "A08",
+      "Area": "20-AUDYT",
+      "Title": "Oddzielne zakresy Appx",
+      "Status": "done",
+      "Files": [
+        "v20/RecoveryIndex.ps1"
+      ],
+      "Tests": [
+        "QA:A08"
+      ],
+      "Note": "Zakres weryfikacji w TEST-RESULTS.txt. Próby na rzeczywistym systemie nadal wymagane."
+    },
+    {
+      "Id": "A09",
+      "Area": "20-AUDYT",
+      "Title": "Opcjonalne błędy w raporcie i kontrola właściciela",
+      "Status": "done",
+      "Files": [
+        "v20/HealthReport.ps1"
+      ],
+      "Tests": [
+        "QA:A09"
+      ],
+      "Note": "Zakres weryfikacji w TEST-RESULTS.txt. Próby na rzeczywistym systemie nadal wymagane."
+    },
+    {
+      "Id": "A10",
+      "Area": "20-AUDYT",
+      "Title": "Porównanie wpisów z plan.json oraz szybkiego uruchamiania",
+      "Status": "done",
+      "Files": [
+        "v20/Test-RollbackState.ps1"
+      ],
+      "Tests": [
+        "QA:A10"
+      ],
+      "Note": "Zakres weryfikacji w TEST-RESULTS.txt. Próby na rzeczywistym systemie nadal wymagane."
+    }
+  ],
+  "TestsRule": "Test IDs match PASS output from Test-Engine.ps1 or Test-Classic.ps1, or named release checks prefixed QA: or RUN-TESTS:. A test can cover only part of an item.",
+  "Counts": {
+    "done": 240,
+    "manual": 20,
+    "partial": 0,
+    "planned": 12,
+    "removed": 3
+  }
+}

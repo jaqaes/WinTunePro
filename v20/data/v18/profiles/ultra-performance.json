@@ -1,0 +1,36 @@
+{
+  "name": "ultra-performance",
+  "description": "Maximum reversible performance mode. Reduces background activity, telemetry tasks, selected services and power-related settings without Appx removal.",
+  "modeClass": "performance",
+  "maxRisk": "medium",
+  "includeTags": [
+    "safe",
+    "gaming",
+    "performance",
+    "background",
+    "lowend",
+    "power",
+    "telemetry",
+    "consumer-features"
+  ],
+  "excludeTags": [
+    "appx-removal",
+    "security-lowering",
+    "experimental",
+    "repair",
+    "manual"
+  ],
+  "allowedRollback": [
+    "full"
+  ],
+  "requiresExplicitConsent": false,
+  "notes": [
+    "Designed as the strongest mostly reversible performance profile.",
+    "Does not include Appx removal or manual repair recipes."
+  ],
+  "excludeActions": [
+    "privacy.disable_tailored_experiences",
+    "privacy.disable_advertising_id",
+    "privacy.telemetry_security_level"
+  ]
+}

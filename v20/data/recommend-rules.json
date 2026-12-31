@@ -1,0 +1,103 @@
+{
+  "SchemaVersion": "wtp20.recommend-rules/1",
+  "Facts": "Laptop, DiscreteGpu, MemoryGB, SystemDisk (NVMe, SSD, HDD, unknown), Managed (domain or MDM). A rule whose fact is unknown does not apply.",
+  "Rules": [
+    {
+      "Id": "laptop",
+      "When": [ { "Fact": "Laptop", "Equals": true } ],
+      "Recommend": [ { "Kind": "profile", "Id": "laptop" } ],
+      "Avoid": [
+        { "Kind": "action", "Id": "power.use_high_performance" },
+        { "Kind": "profile", "Id": "maximum" },
+        { "Kind": "profile", "Id": "ultra-performance" }
+      ],
+      "Reason": {
+        "pl": "Laptop: zestaw laptopowy dba o baterię i temperaturę, a plan Wysoka wydajność i najmocniejsze zestawy skracają pracę na baterii i podnoszą temperaturę.",
+        "en": "Laptop: the laptop set looks after the battery and temperature, while the High performance plan and the strongest sets shorten battery life and raise the temperature."
+      }
+    },
+    {
+      "Id": "laptop-discrete-gpu",
+      "When": [ { "Fact": "Laptop", "Equals": true }, { "Fact": "DiscreteGpu", "Equals": true } ],
+      "Recommend": [
+        { "Kind": "profile", "Id": "laptop-gaming-safe" },
+        { "Kind": "action", "Id": "gaming.disable_game_dvr_enabled" }
+      ],
+      "Avoid": [],
+      "Reason": {
+        "pl": "Laptop z osobną kartą graficzną: zestaw do gier bez usuwania aplikacji i bez nagrywania w tle.",
+        "en": "Laptop with a separate graphics card: the gaming set without app removal and without background recording."
+      }
+    },
+    {
+      "Id": "desktop-discrete-gpu",
+      "When": [ { "Fact": "Laptop", "Equals": false }, { "Fact": "DiscreteGpu", "Equals": true } ],
+      "Recommend": [
+        { "Kind": "profile", "Id": "gaming" },
+        { "Kind": "action", "Id": "power.use_high_performance" },
+        { "Kind": "action", "Id": "gaming.disable_game_dvr_enabled" }
+      ],
+      "Avoid": [],
+      "Reason": {
+        "pl": "Komputer stacjonarny z osobną kartą graficzną: zasilanie z sieci, więc plan Wysoka wydajność i brak nagrywania w tle nie kosztują baterii.",
+        "en": "Desktop with a separate graphics card: it runs on mains power, so the High performance plan and no background recording cost no battery."
+      }
+    },
+    {
+      "Id": "integrated-gpu",
+      "When": [ { "Fact": "DiscreteGpu", "Equals": false } ],
+      "Recommend": [ { "Kind": "profile", "Id": "balanced" } ],
+      "Avoid": [ { "Kind": "profile", "Id": "gaming" } ],
+      "Reason": {
+        "pl": "Tylko zintegrowana grafika: profil Gaming da niewielki zysk, zestaw zrównoważony wystarczy.",
+        "en": "Integrated graphics only: the Gaming profile gains little; the balanced set is enough."
+      }
+    },
+    {
+      "Id": "low-memory",
+      "When": [ { "Fact": "MemoryGB", "Below": 8 } ],
+      "Recommend": [ { "Kind": "profile", "Id": "low-ram" } ],
+      "Avoid": [],
+      "Reason": {
+        "pl": "Pamięć poniżej 8 GB: lżejszy zestaw zostawia więcej miejsca dla programów.",
+        "en": "Memory below 8 GB: a lighter set leaves more room for programs."
+      }
+    },
+    {
+      "Id": "hdd-system",
+      "When": [ { "Fact": "SystemDisk", "In": [ "HDD" ] } ],
+      "Recommend": [ { "Kind": "action", "Id": "service.wsearch.manual" } ],
+      "Avoid": [],
+      "Reason": {
+        "pl": "System na dysku talerzowym (HDD): indeksowanie wyszukiwania mocno obciąża taki dysk.",
+        "en": "Windows is on a hard disk (HDD): search indexing loads such a disk heavily."
+      }
+    },
+    {
+      "Id": "ssd-system",
+      "When": [ { "Fact": "SystemDisk", "In": [ "SSD", "NVMe" ] } ],
+      "Recommend": [],
+      "Avoid": [ { "Kind": "action", "Id": "service.wsearch.manual" } ],
+      "Reason": {
+        "pl": "System na dysku SSD: indeksowanie jest tu tanie, a jego wyłączenie spowalnia wyszukiwanie.",
+        "en": "Windows is on an SSD: indexing is cheap here, and turning it off makes search slower."
+      }
+    },
+    {
+      "Id": "managed",
+      "When": [ { "Fact": "Managed", "Equals": true } ],
+      "Recommend": [],
+      "AvoidRisk": [ "high" ],
+      "Avoid": [
+        { "Kind": "action", "Id": "dns.google" },
+        { "Kind": "action", "Id": "dns.cloudflare" },
+        { "Kind": "action", "Id": "dns.quad9" },
+        { "Kind": "action", "Id": "privacy.telemetry_security_level" }
+      ],
+      "Reason": {
+        "pl": "Komputer w domenie lub zarządzany przez MDM: ustawienia należą do działu IT, więc nie polecamy działań wysokiego ryzyka ani zmian DNS i telemetrii.",
+        "en": "Computer in a domain or managed by MDM: the IT department owns the settings, so high-risk actions and DNS or telemetry changes are not recommended."
+      }
+    }
+  ]
+}

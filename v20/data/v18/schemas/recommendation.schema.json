@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WinTunePro v18 Recommended Fix",
+  "type": "object",
+  "required": [
+    "SchemaVersion",
+    "GeneratedAt",
+    "Profile",
+    "Summary",
+    "Items"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "type": "string"
+    },
+    "GeneratedAt": {
+      "type": "string"
+    },
+    "Profile": {
+      "type": "string"
+    },
+    "ScanPath": {
+      "type": "string"
+    },
+    "PlanPath": {
+      "type": "string"
+    },
+    "AutoProfile": {
+      "type": "object"
+    },
+    "Summary": {
+      "type": "object"
+    },
+    "Warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "Items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ActionId",
+          "Decision",
+          "Reason"
+        ],
+        "properties": {
+          "ActionId": {
+            "type": "string"
+          },
+          "Decision": {
+            "type": "string",
+            "enum": [
+              "Recommended",
+              "NeedsConsent",
+              "NotRecommended",
+              "Deferred",
+              "Blocked"
+            ]
+          },
+          "Reason": {
+            "type": "string"
+          },
+          "Confidence": {
+            "type": "string"
+          },
+          "Risk": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "Rollback": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "Type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "Category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "RequiresConsent": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

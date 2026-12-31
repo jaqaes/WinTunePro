@@ -1,0 +1,200 @@
+{
+  "actions": [
+    {
+      "id": "task.disable_compat_appraiser",
+      "type": "scheduledTask",
+      "category": "scheduled_tasks",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "tags": [
+        "safe",
+        "telemetry",
+        "background",
+        "performance"
+      ],
+      "description": "Disable Microsoft Compatibility Appraiser scheduled task.",
+      "targets": [
+        {
+          "taskPath": "\\Microsoft\\Windows\\Application Experience\\",
+          "taskName": "Microsoft Compatibility Appraiser",
+          "desiredState": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "taskPath": "\\Microsoft\\Windows\\Application Experience\\",
+          "taskName": "Microsoft Compatibility Appraiser",
+          "state": "Disabled"
+        }
+      ],
+      "title": {
+        "pl": "Zadanie Compatibility Appraiser",
+        "en": "Compatibility Appraiser task"
+      },
+      "userText": {
+        "pl": "Wyłącza zaplanowane zadanie Microsoft Compatibility Appraiser. Rollback włącza je ponownie.",
+        "en": "Disables the Microsoft Compatibility Appraiser scheduled task. Rollback enables it again."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "task.disable_programdataupdater",
+      "type": "scheduledTask",
+      "category": "scheduled_tasks",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "tags": [
+        "safe",
+        "telemetry",
+        "background",
+        "performance"
+      ],
+      "description": "Disable ProgramDataUpdater scheduled task.",
+      "targets": [
+        {
+          "taskPath": "\\Microsoft\\Windows\\Application Experience\\",
+          "taskName": "ProgramDataUpdater",
+          "desiredState": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "taskPath": "\\Microsoft\\Windows\\Application Experience\\",
+          "taskName": "ProgramDataUpdater",
+          "state": "Disabled"
+        }
+      ],
+      "title": {
+        "pl": "Zadanie ProgramDataUpdater",
+        "en": "ProgramDataUpdater task"
+      },
+      "userText": {
+        "pl": "Wyłącza zaplanowane zadanie ProgramDataUpdater. Rollback włącza je ponownie.",
+        "en": "Disables the ProgramDataUpdater scheduled task. Rollback enables it again."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "task.disable_customer_experience_consolidator",
+      "type": "scheduledTask",
+      "category": "scheduled_tasks",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "tags": [
+        "safe",
+        "telemetry",
+        "background",
+        "performance"
+      ],
+      "description": "Disable Customer Experience Improvement Program Consolidator scheduled task.",
+      "targets": [
+        {
+          "taskPath": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+          "taskName": "Consolidator",
+          "desiredState": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "taskPath": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+          "taskName": "Consolidator",
+          "state": "Disabled"
+        }
+      ],
+      "title": {
+        "pl": "Zadanie CEIP Consolidator",
+        "en": "CEIP Consolidator task"
+      },
+      "userText": {
+        "pl": "Wyłącza zadanie Customer Experience Improvement Program Consolidator. Rollback włącza je ponownie.",
+        "en": "Disables the Customer Experience Improvement Program Consolidator task. Rollback enables it again."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    },
+    {
+      "id": "task.disable_disk_diagnostic_collector",
+      "type": "scheduledTask",
+      "category": "scheduled_tasks",
+      "risk": "low",
+      "rollback": "full",
+      "requiresRestart": false,
+      "requiresConsent": false,
+      "tags": [
+        "safe",
+        "telemetry",
+        "background",
+        "performance"
+      ],
+      "description": "Disable Microsoft-Windows-DiskDiagnosticDataCollector scheduled task to reduce telemetry/background collection.",
+      "targets": [
+        {
+          "taskPath": "\\Microsoft\\Windows\\DiskDiagnostic\\",
+          "taskName": "Microsoft-Windows-DiskDiagnosticDataCollector",
+          "desiredState": "Disabled"
+        }
+      ],
+      "verify": [
+        {
+          "taskPath": "\\Microsoft\\Windows\\DiskDiagnostic\\",
+          "taskName": "Microsoft-Windows-DiskDiagnosticDataCollector",
+          "state": "Disabled"
+        }
+      ],
+      "title": {
+        "pl": "Zadanie Disk Diagnostic Collector",
+        "en": "Disk Diagnostic Collector task"
+      },
+      "userText": {
+        "pl": "Wyłącza zadanie Microsoft-Windows-DiskDiagnosticDataCollector, ograniczając zbieranie danych diagnostycznych w tle.",
+        "en": "Disables the Microsoft-Windows-DiskDiagnosticDataCollector task, reducing background diagnostic data collection."
+      },
+      "impactClass": "background",
+      "rebootRequired": false,
+      "expectedFpsImpact": {
+        "status": "not-measured",
+        "evidence": null,
+        "avgFpsDelta": null,
+        "note": {
+          "pl": "Brak pomiaru PresentMon dla tej akcji; nie obiecujemy wzrostu FPS.",
+          "en": "No PresentMon measurement for this action; no FPS gain is claimed."
+        }
+      }
+    }
+  ]
+}

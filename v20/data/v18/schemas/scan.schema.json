@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WinTunePro v18 scan",
+  "type": "object",
+  "required": [
+    "SchemaVersion",
+    "GeneratedAt",
+    "ReadOnly",
+    "System",
+    "Performance"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "type": "string"
+    },
+    "GeneratedAt": {
+      "type": "string"
+    },
+    "Mode": {
+      "type": "string"
+    },
+    "ReadOnly": {
+      "type": "boolean"
+    },
+    "Host": {
+      "type": "object"
+    },
+    "System": {
+      "type": "object"
+    },
+    "Power": {
+      "type": "object"
+    },
+    "Services": {
+      "type": "array"
+    },
+    "ScheduledTasks": {
+      "type": "array"
+    },
+    "Registry": {
+      "type": "array"
+    },
+    "Startup": {
+      "type": "object",
+      "properties": {
+        "Count": {
+          "type": "integer"
+        },
+        "Entries": {
+          "type": "array"
+        }
+      }
+    },
+    "Gaming": {
+      "type": "object"
+    },
+    "WindowsUpdate": {
+      "type": "object"
+    },
+    "Security": {
+      "type": "object"
+    },
+    "Performance": {
+      "type": "object",
+      "properties": {
+        "ProcessCount": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "TotalWorkingSetMb": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "CommitMb": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "CpuPercent": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "StartupEntryCount": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "CpuPercentSource": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "CpuPercentReliable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "AutoProfile": {
+      "type": "object",
+      "properties": {
+        "Profile": {
+          "type": "string"
+        },
+        "Confidence": {
+          "type": "string"
+        },
+        "Reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Enterprise": {
+      "type": "object",
+      "properties": {
+        "DomainJoined": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "DomainRole": {},
+        "MdmEnrollmentDetected": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "Indicators": {
+          "type": "array"
+        },
+        "PossibleMdmEnrollmentKeys": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

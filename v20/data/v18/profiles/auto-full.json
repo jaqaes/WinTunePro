@@ -1,0 +1,32 @@
+{
+  "name": "auto-full",
+  "description": "Automatic full guarded profile: broad reversible performance, privacy, background and power actions while excluding destructive, manual and security-lowering operations.",
+  "maxRisk": "medium",
+  "includeTags": [
+    "safe",
+    "gaming",
+    "performance",
+    "privacy",
+    "background",
+    "lowend",
+    "power",
+    "telemetry",
+    "consumer-features",
+    "ultra-performance"
+  ],
+  "excludeTags": [
+    "appx-removal",
+    "security-lowering",
+    "experimental",
+    "repair",
+    "manual"
+  ],
+  "allowedRollback": [
+    "full"
+  ],
+  "excludeActions": [
+    "service.wsearch.manual",
+    "service.xboxgipsvc.manual",
+    "service.xblauthmanager.manual"
+  ]
+}

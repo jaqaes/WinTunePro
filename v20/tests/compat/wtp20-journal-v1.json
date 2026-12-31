@@ -1,0 +1,17 @@
+{
+    "SchemaVersion":  "wtp20.journal/1",
+    "Id":  "2fac8d51-492e-4bf5-b9b8-638d96a9e7fd",
+    "AnalysisId":  "17704be5-4f59-4ad5-839a-568d2449522e",
+    "Tier":  "Safe",
+    "State":  "journaled",
+    "Consent":  "granted",
+    "Executable":  false,
+    "Actions":  [
+
+                ],
+    "CandidateCount":  0,
+    "Reason":  "no-recommended-changes",
+    "Result":  "not-executed",
+    "Rollback":  "not-required",
+    "Timestamp":  "2026-11-20T18:44:31.4301203+00:00"
+}

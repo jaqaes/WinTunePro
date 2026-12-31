@@ -1,0 +1,44 @@
+{
+  "capture": {
+    "id": "gaming.disable_app_capture",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+    "name": "AppCaptureEnabled",
+    "title": {
+      "pl": "Przechwytywanie aplikacji",
+      "en": "App capture"
+    },
+    "description": {
+      "pl": "Wyłącza przechwytywanie aplikacji dla bieżącego użytkownika, jeśli nie używasz nagrywania Game Bar. Rollback przywraca poprzednią wartość.",
+      "en": "Disables app capture for the current user when Game Bar recording is not needed. Rollback restores the previous value."
+    },
+    "risk": "low"
+  },
+  "advertising": {
+    "id": "privacy.disable_advertising_id",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+    "name": "Enabled",
+    "title": {
+      "pl": "Identyfikator reklamowy",
+      "en": "Advertising ID"
+    },
+    "description": {
+      "pl": "Wyłącza identyfikator reklamowy Windows. Rollback przywraca poprzednią wartość.",
+      "en": "Disables the Windows advertising ID. Rollback restores the previous value."
+    },
+    "risk": "low"
+  },
+  "suggestions": {
+    "id": "privacy.disable_system_pane_suggestions",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SystemPaneSuggestionsEnabled",
+    "title": {
+      "pl": "Sugestie w panelu systemowym",
+      "en": "System pane suggestions"
+    },
+    "description": {
+      "pl": "Wyłącza sugestie w panelu systemowym dla bieżącego użytkownika. Rollback przywraca poprzednią wartość.",
+      "en": "Disables system pane suggestions for the current user. Rollback restores the previous value."
+    },
+    "risk": "low"
+  }
+}

@@ -1,0 +1,525 @@
+{
+    "SchemaVersion":  "18.0.0",
+    "SessionId":  "20260908-221503-selective-apply-gaming-laptop-e4646c7d",
+    "Profile":  "gaming-laptop",
+    "UserSid":  "S-1-5-21-1000000000-2000000000-3000000000-1001",
+    "UserName":  "TESTPC\\tester",
+    "CreatedAt":  "2026-09-08T22:15:07.9593795+02:00",
+    "UpdatedAt":  "2026-09-08T22:15:10.3369062+02:00",
+    "Entries":  [
+                    {
+                        "EntryId":  "d51a11f13b9444519c3176e2b2015b1f",
+                        "SessionId":  "20260908-221503-selective-apply-gaming-laptop-e4646c7d",
+                        "ActionId":  "dns.google",
+                        "Type":  "dns",
+                        "Category":  "network",
+                        "Risk":  "medium",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-09-08T22:15:09.3506511+02:00",
+                        "CompletedAt":  "2026-09-08T22:15:09.3538302+02:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Scope":  "PhysicalUp",
+                                            "Exists":  true,
+                                            "Adapters":  [
+                                                             {
+                                                                 "InterfaceGuid":  "{00000000-0000-4000-8000-000000000001}",
+                                                                 "InterfaceIndex":  18,
+                                                                 "Name":  "Wi-Fi",
+                                                                 "InterfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                                 "AssignmentMode":  "Static",
+                                                                 "IPv4AssignmentMode":  "Static",
+                                                                 "IPv6AssignmentMode":  "Static",
+                                                                 "IPv4":  [
+                                                                              "8.8.8.8",
+                                                                              "8.8.4.4"
+                                                                          ],
+                                                                 "IPv6":  [
+                                                                              "2001:4860:4860::8888",
+                                                                              "2001:4860:4860::8844"
+                                                                          ],
+                                                                 "Servers":  [
+                                                                                 "8.8.8.8",
+                                                                                 "8.8.4.4",
+                                                                                 "2001:4860:4860::8888",
+                                                                                 "2001:4860:4860::8844"
+                                                                             ],
+                                                                 "Error":  null
+                                                             }
+                                                         ],
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Scope":  "PhysicalUp",
+                                             "Provider":  "Google",
+                                             "ServerAddresses":  [
+                                                                     "8.8.8.8",
+                                                                     "8.8.4.4",
+                                                                     "2001:4860:4860::8888",
+                                                                     "2001:4860:4860::8844"
+                                                                 ]
+                                         },
+                        "AfterState":  {
+                                           "Scope":  "PhysicalUp",
+                                           "Exists":  true,
+                                           "Adapters":  [
+                                                            {
+                                                                "InterfaceGuid":  "{00000000-0000-4000-8000-000000000001}",
+                                                                "InterfaceIndex":  18,
+                                                                "Name":  "Wi-Fi",
+                                                                "InterfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                                "AssignmentMode":  "Static",
+                                                                "IPv4AssignmentMode":  "Static",
+                                                                "IPv6AssignmentMode":  "Static",
+                                                                "IPv4":  [
+                                                                             "8.8.8.8",
+                                                                             "8.8.4.4"
+                                                                         ],
+                                                                "IPv6":  [
+                                                                             "2001:4860:4860::8888",
+                                                                             "2001:4860:4860::8844"
+                                                                         ],
+                                                                "Servers":  [
+                                                                                "8.8.8.8",
+                                                                                "8.8.4.4",
+                                                                                "2001:4860:4860::8888",
+                                                                                "2001:4860:4860::8844"
+                                                                            ],
+                                                                "Error":  null
+                                                            }
+                                                        ],
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "6187d66e3ef54c21a3438e4e687df6e3",
+                        "SessionId":  "20260908-221503-selective-apply-gaming-laptop-e4646c7d",
+                        "ActionId":  "power.use_high_performance",
+                        "Type":  "power",
+                        "Category":  "power",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-09-08T22:15:09.4162105+02:00",
+                        "CompletedAt":  "2026-09-08T22:15:10.0074647+02:00",
+                        "ApplyStatus":  "Verified",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Exists":  true,
+                                            "ActiveGuid":  "a815a5f2-b95f-4c4a-84c4-ef147482ac08",
+                                            "Name":  "UWO Max Performance",
+                                            "CreatedBySession":  false,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Scheme":  "High performance",
+                                             "Strategy":  "SessionClone"
+                                         },
+                        "AfterState":  {
+                                           "Exists":  true,
+                                           "ActiveGuid":  "6653e46b-1f5a-4e5b-84b9-b83e5e1d7e10",
+                                           "Name":  "WinTunePro v18 High Performance 6653e46b",
+                                           "CreatedBySession":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "",
+                        "CreatedPowerGuids":  [
+                                                  "6653e46b-1f5a-4e5b-84b9-b83e5e1d7e10"
+                                              ]
+                    },
+                    {
+                        "EntryId":  "035f14c0f57745ca9a8a2f75ad8578c0",
+                        "SessionId":  "20260908-221503-selective-apply-gaming-laptop-e4646c7d",
+                        "ActionId":  "gaming.disable_game_dvr_enabled",
+                        "Type":  "registry",
+                        "Category":  "gaming",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-09-08T22:15:10.0471414+02:00",
+                        "CompletedAt":  "2026-09-08T22:15:10.0471414+02:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\System\\GameConfigStore",
+                                            "Name":  "GameDVR_Enabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\System\\GameConfigStore",
+                                             "Name":  "GameDVR_Enabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\System\\GameConfigStore",
+                                           "Name":  "GameDVR_Enabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "88690dea2a6e4551bb21a4ce36cd8858",
+                        "SessionId":  "20260908-221503-selective-apply-gaming-laptop-e4646c7d",
+                        "ActionId":  "gaming.disable_app_capture",
+                        "Type":  "registry",
+                        "Category":  "gaming",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-09-08T22:15:10.0685825+02:00",
+                        "CompletedAt":  "2026-09-08T22:15:10.0685825+02:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+                                            "Name":  "AppCaptureEnabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+                                             "Name":  "AppCaptureEnabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+                                           "Name":  "AppCaptureEnabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "41b6d32b65d24e279e9a2df0f03d0bac",
+                        "SessionId":  "20260908-221503-selective-apply-gaming-laptop-e4646c7d",
+                        "ActionId":  "privacy.disable_advertising_id",
+                        "Type":  "registry",
+                        "Category":  "privacy",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-09-08T22:15:10.1024322+02:00",
+                        "CompletedAt":  "2026-09-08T22:15:10.1024322+02:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+                                            "Name":  "Enabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+                                             "Name":  "Enabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+                                           "Name":  "Enabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "0962e5e83dd440faa3d89e60d3362c7b",
+                        "SessionId":  "20260908-221503-selective-apply-gaming-laptop-e4646c7d",
+                        "ActionId":  "privacy.disable_subscribed_content_338388",
+                        "Type":  "registry",
+                        "Category":  "privacy",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-09-08T22:15:10.1323533+02:00",
+                        "CompletedAt":  "2026-09-08T22:15:10.1323533+02:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                            "Name":  "SubscribedContent-338388Enabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                             "Name":  "SubscribedContent-338388Enabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                           "Name":  "SubscribedContent-338388Enabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "8a644333ed19462d8a536a31768bbc53",
+                        "SessionId":  "20260908-221503-selective-apply-gaming-laptop-e4646c7d",
+                        "ActionId":  "privacy.disable_content_delivery_silent_apps",
+                        "Type":  "registry",
+                        "Category":  "privacy",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-09-08T22:15:10.1621364+02:00",
+                        "CompletedAt":  "2026-09-08T22:15:10.1621364+02:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                            "Name":  "SilentInstalledAppsEnabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                             "Name":  "SilentInstalledAppsEnabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                           "Name":  "SilentInstalledAppsEnabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "eda896d64ed14700b1e300c5fef619de",
+                        "SessionId":  "20260908-221503-selective-apply-gaming-laptop-e4646c7d",
+                        "ActionId":  "privacy.disable_content_delivery_soft_landing",
+                        "Type":  "registry",
+                        "Category":  "privacy",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-09-08T22:15:10.1936021+02:00",
+                        "CompletedAt":  "2026-09-08T22:15:10.1936021+02:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                            "Name":  "SoftLandingEnabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                             "Name":  "SoftLandingEnabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                           "Name":  "SoftLandingEnabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "9244256027e34b2ca1d2274e8b863949",
+                        "SessionId":  "20260908-221503-selective-apply-gaming-laptop-e4646c7d",
+                        "ActionId":  "privacy.disable_system_pane_suggestions",
+                        "Type":  "registry",
+                        "Category":  "privacy",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-09-08T22:15:10.2444212+02:00",
+                        "CompletedAt":  "2026-09-08T22:15:10.2444212+02:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                            "Name":  "SystemPaneSuggestionsEnabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                             "Name":  "SystemPaneSuggestionsEnabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                           "Name":  "SystemPaneSuggestionsEnabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "d59d329bc6bf4e67b06921d3651be858",
+                        "SessionId":  "20260908-221503-selective-apply-gaming-laptop-e4646c7d",
+                        "ActionId":  "privacy.disable_lock_screen_overlay_suggestions",
+                        "Type":  "registry",
+                        "Category":  "privacy",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-09-08T22:15:10.3309794+02:00",
+                        "CompletedAt":  "2026-09-08T22:15:10.3309794+02:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                            "Name":  "RotatingLockScreenOverlayEnabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                             "Name":  "RotatingLockScreenOverlayEnabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                           "Name":  "RotatingLockScreenOverlayEnabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    }
+                ],
+    "Summary":  {
+                    "Total":  10,
+                    "BackedUp":  0,
+                    "PartiallyApplied":  0,
+                    "Applied":  0,
+                    "Verified":  1,
+                    "AlreadyCompliant":  9,
+                    "Failed":  0,
+                    "Skipped":  9,
+                    "UserExcluded":  0,
+                    "ConsentSkipped":  0,
+                    "OtherSkipped":  0,
+                    "Blocked":  0,
+                    "RolledBack":  0,
+                    "RollbackFailed":  0,
+                    "InterruptedBackups":  0
+                }
+}

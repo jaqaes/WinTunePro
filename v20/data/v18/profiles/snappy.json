@@ -1,0 +1,24 @@
+{
+  "name": "snappy",
+  "description": "Responsiveness profile: reversible background and consumer-experience cleanup without gaming, telemetry, forced power-plan or destructive actions.",
+  "maxRisk": "medium",
+  "includeTags": [
+    "safe",
+    "performance",
+    "background",
+    "consumer-features"
+  ],
+  "excludeTags": [
+    "gaming",
+    "power",
+    "telemetry",
+    "xbox",
+    "gamebar",
+    "appx-removal",
+    "security-lowering",
+    "experimental"
+  ],
+  "allowedRollback": [
+    "full"
+  ]
+}

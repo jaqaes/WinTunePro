@@ -1,0 +1,42 @@
+{
+  "version": "19.0.0",
+  "description": "Conservative v18 Recommended Fix gates. These rules are documented data; enforcement currently lives in the v18 engine.",
+  "rules": [
+    {
+      "id": "defer-on-pending-reboot",
+      "decision": "Deferred",
+      "condition": "WindowsUpdate.PendingSources contains CBS RebootPending or Windows Update RebootRequired",
+      "reason": "Avoid restart-sensitive servicing actions only while Windows reports a hard CBS/Windows Update pending reboot."
+    },
+    {
+      "id": "appx-needs-consent",
+      "decision": "NeedsConsent",
+      "condition": "type == appx",
+      "reason": "Appx removal has partial rollback and must be opt-in."
+    },
+    {
+      "id": "non-full-rollback-needs-consent",
+      "decision": "NeedsConsent",
+      "condition": "rollback != full",
+      "reason": "Only full rollback actions may be auto-recommended."
+    },
+    {
+      "id": "high-risk-needs-consent",
+      "decision": "NeedsConsent",
+      "condition": "risk in high, experimental",
+      "reason": "High/experimental risk must be explicit."
+    },
+    {
+      "id": "laptop-power-needs-consent",
+      "decision": "NeedsConsent",
+      "condition": "System.IsLaptop == true and type == power",
+      "reason": "Power changes on laptops can affect battery/OEM behavior."
+    },
+    {
+      "id": "safe-reversible-recommended",
+      "decision": "Recommended",
+      "condition": "planned && rollback == full && risk <= medium && type != appx",
+      "reason": "Reversible low/medium-risk action passed the v18 safety gates."
+    }
+  ]
+}

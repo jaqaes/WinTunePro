@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WinTunePro v18 Rollback Health Check",
+  "type": "object",
+  "required": [
+    "SchemaVersion",
+    "GeneratedAt",
+    "Mode",
+    "Status",
+    "Summary",
+    "Checks"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "type": "string"
+    },
+    "GeneratedAt": {
+      "type": "string"
+    },
+    "Mode": {
+      "const": "RollbackHealthCheck"
+    },
+    "Source": {
+      "type": "string"
+    },
+    "PlanPath": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "JournalPath": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "SessionPath": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "Status": {
+      "type": "string"
+    },
+    "Summary": {
+      "type": "object"
+    },
+    "Checks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "Guidance": {
+      "type": "string"
+    }
+  }
+}

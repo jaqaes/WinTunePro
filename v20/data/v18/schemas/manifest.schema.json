@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WinTunePro v18 manifest",
+  "type": "object",
+  "required": [
+    "SchemaVersion",
+    "SessionId",
+    "CreatedAt",
+    "Engine",
+    "PreviewOnly",
+    "ScanPath",
+    "PlanPath",
+    "Journal",
+    "RollbackCoverage"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "type": "string"
+    },
+    "SessionId": {
+      "type": "string"
+    },
+    "CreatedAt": {
+      "type": "string"
+    },
+    "Profile": {
+      "type": "string"
+    },
+    "Engine": {
+      "type": "string"
+    },
+    "PreviewOnly": {
+      "type": "boolean"
+    },
+    "ScanPath": {
+      "type": "string"
+    },
+    "PlanPath": {
+      "type": "string"
+    },
+    "JournalPath": {
+      "type": "string"
+    },
+    "AfterScanPath": {
+      "type": "string"
+    },
+    "DiffPath": {
+      "type": "string"
+    },
+    "Journal": {
+      "type": "array"
+    },
+    "RollbackCoverage": {
+      "type": "object",
+      "properties": {
+        "Full": {
+          "type": "integer"
+        },
+        "Partial": {
+          "type": "integer"
+        },
+        "Manual": {
+          "type": "integer"
+        },
+        "None": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "19.0.0",
+  "note": {
+    "pl": "Presety są danymi. Edytowane są wyłącznie klucze, które już istnieją w pliku konfiguracyjnym gry; brakujący klucz jest pomijany i raportowany. Limity FPS są wartościami startowymi do zmiany w tym pliku. Narzędzie nie zmienia rozdzielczości ani nie instaluje sterowników.",
+    "en": "Presets are data. Only keys already present in the game config file are edited; a missing key is skipped and reported. Frame caps are starting values you can edit in this file. The tool never changes resolution and never installs drivers."
+  },
+  "presets": {
+    "quality": {
+      "label": { "pl": "Jakość", "en": "Quality" },
+      "gpuPreference": 2,
+      "intent": { "vsync": true, "frameCap": "display-refresh", "note": { "pl": "Maksymalna jakość obrazu.", "en": "Maximum image quality." } }
+    },
+    "balanced": {
+      "label": { "pl": "Balans", "en": "Balanced" },
+      "gpuPreference": 2,
+      "intent": { "vsync": false, "frameCap": "display-refresh", "note": { "pl": "Brak vsync, limit równy odświeżaniu.", "en": "VSync off, cap at refresh rate." } }
+    },
+    "fps": {
+      "label": { "pl": "FPS", "en": "FPS" },
+      "gpuPreference": 2,
+      "intent": { "vsync": false, "frameCap": "unlimited", "note": { "pl": "Brak vsync i limitu, wyłączone opcje obciążające GPU.", "en": "No VSync or cap, GPU-heavy options off." } }
+    }
+  },
+  "games": [
+    {
+      "id": "counter-strike-2",
+      "titles": { "pl": "Counter-Strike 2", "en": "Counter-Strike 2" },
+      "processNames": [ "cs2" ],
+      "executables": [
+        "%ProgramFiles(x86)%\\Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+        "%ProgramFiles%\\Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe"
+      ],
+      "executableHints": true,
+      "configTargets": [
+        {
+          "id": "video",
+          "format": "keyvalues",
+          "fileName": "cs2_video.txt",
+          "onlyExistingKeys": true,
+          "searchRoots": [
+            "%ProgramFiles(x86)%\\Steam\\userdata\\*\\730\\local\\cfg",
+            "%ProgramFiles%\\Steam\\userdata\\*\\730\\local\\cfg",
+            "%SystemDrive%\\Steam\\userdata\\*\\730\\local\\cfg"
+          ],
+          "presets": {
+            "quality": { "setting.mat_vsync": "1", "setting.mat_triplebuffered": "1" },
+            "balanced": { "setting.mat_vsync": "0", "setting.mat_triplebuffered": "0" },
+            "fps": { "setting.mat_vsync": "0", "setting.mat_triplebuffered": "0", "setting.mat_antialias": "0", "setting.mat_motion_blur": "0" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dota-2",
+      "titles": { "pl": "Dota 2", "en": "Dota 2" },
+      "processNames": [ "dota2" ],
+      "executables": [
+        "%ProgramFiles(x86)%\\Steam\\steamapps\\common\\dota 2 beta\\game\\bin\\win64\\dota2.exe",
+        "%ProgramFiles%\\Steam\\steamapps\\common\\dota 2 beta\\game\\bin\\win64\\dota2.exe"
+      ],
+      "executableHints": true,
+      "configTargets": [
+        {
+          "id": "video",
+          "format": "keyvalues",
+          "fileName": "video.txt",
+          "onlyExistingKeys": true,
+          "searchRoots": [
+            "%ProgramFiles(x86)%\\Steam\\steamapps\\common\\dota 2 beta\\game\\dota\\cfg",
+            "%ProgramFiles%\\Steam\\steamapps\\common\\dota 2 beta\\game\\dota\\cfg",
+            "%SystemDrive%\\Steam\\steamapps\\common\\dota 2 beta\\game\\dota\\cfg"
+          ],
+          "presets": {
+            "quality": { "setting.mat_vsync": "1", "setting.mat_triplebuffered": "1" },
+            "balanced": { "setting.mat_vsync": "0", "setting.mat_triplebuffered": "0" },
+            "fps": { "setting.mat_vsync": "0", "setting.mat_triplebuffered": "0", "setting.mat_antialias": "0", "setting.mat_motion_blur": "0" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "apex-legends",
+      "titles": { "pl": "Apex Legends", "en": "Apex Legends" },
+      "processNames": [ "r5apex" ],
+      "executables": [
+        "%ProgramFiles(x86)%\\Steam\\steamapps\\common\\Apex Legends\\r5apex.exe",
+        "%ProgramFiles%\\Steam\\steamapps\\common\\Apex Legends\\r5apex.exe"
+      ],
+      "executableHints": true,
+      "configTargets": [
+        {
+          "id": "videoconfig",
+          "format": "keyvalues",
+          "fileName": "videoconfig.txt",
+          "onlyExistingKeys": true,
+          "searchRoots": [
+            "%USERPROFILE%\\Saved Games\\Respawn\\Apex\\local"
+          ],
+          "presets": {
+            "quality": { "setting.mat_vsync": "1", "setting.mat_triplebuffered": "1" },
+            "balanced": { "setting.mat_vsync": "0", "setting.mat_triplebuffered": "0" },
+            "fps": { "setting.mat_vsync": "0", "setting.mat_triplebuffered": "0", "setting.mat_motion_blur": "0" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fortnite",
+      "titles": { "pl": "Fortnite", "en": "Fortnite" },
+      "processNames": [ "FortniteClient-Win64-Shipping" ],
+      "executables": [
+        "%ProgramFiles%\\Epic Games\\Fortnite\\FortniteGame\\Binaries\\Win64\\FortniteClient-Win64-Shipping.exe"
+      ],
+      "executableHints": true,
+      "configTargets": [
+        {
+          "id": "gameusersettings",
+          "format": "ini",
+          "fileName": "GameUserSettings.ini",
+          "onlyExistingKeys": true,
+          "searchRoots": [
+            "%LOCALAPPDATA%\\FortniteGame\\Saved\\Config\\WindowsClient"
+          ],
+          "presets": {
+            "quality": { "bUseVSync": "True", "FrameRateLimit": "60.000000" },
+            "balanced": { "bUseVSync": "False", "FrameRateLimit": "120.000000" },
+            "fps": { "bUseVSync": "False", "FrameRateLimit": "0.000000" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "minecraft-java",
+      "titles": { "pl": "Minecraft (Java)", "en": "Minecraft (Java)" },
+      "processNames": [ "javaw" ],
+      "executables": [],
+      "executableHints": false,
+      "configNote": {
+        "pl": "Preferencja GPU wymaga jawnego wskazania pliku javaw.exe używanego przez wybraną wersję gry; ścieżka runtime launchera nie jest stała. Sesja gry rozpoznaje tylko zweryfikowane procesy klienta Minecraft.",
+        "en": "GPU preference requires the actual javaw.exe used by this game version; launcher runtime paths vary. Game sessions accept only recognized Minecraft client processes."
+      },
+      "configTargets": [
+        {
+          "id": "options",
+          "format": "colon",
+          "fileName": "options.txt",
+          "onlyExistingKeys": true,
+          "searchRoots": [
+            "%APPDATA%\\.minecraft"
+          ],
+          "presets": {
+            "quality": { "maxFps": "60", "enableVsync": "true" },
+            "balanced": { "maxFps": "120", "enableVsync": "false" },
+            "fps": { "maxFps": "260", "enableVsync": "false" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cyberpunk-2077",
+      "titles": { "pl": "Cyberpunk 2077", "en": "Cyberpunk 2077" },
+      "processNames": [ "Cyberpunk2077" ],
+      "executables": [
+        "%ProgramFiles(x86)%\\Steam\\steamapps\\common\\Cyberpunk 2077\\bin\\x64\\Cyberpunk2077.exe",
+        "%ProgramFiles%\\Steam\\steamapps\\common\\Cyberpunk 2077\\bin\\x64\\Cyberpunk2077.exe"
+      ],
+      "executableHints": true,
+      "configTargets": [],
+      "configNote": {
+        "pl": "Ten tytuł ma tylko profil UserGpuPreferences. Edycja plików konfiguracyjnych wymaga wskazania pliku przez użytkownika i dodania celu w presets.json.",
+        "en": "This title only gets a UserGpuPreferences profile. Config editing requires a user-supplied path and a target added to presets.json."
+      }
+    },
+    {
+      "id": "grand-theft-auto-v",
+      "titles": { "pl": "Grand Theft Auto V", "en": "Grand Theft Auto V" },
+      "processNames": [ "GTA5" ],
+      "executables": [
+        "%ProgramFiles(x86)%\\Steam\\steamapps\\common\\Grand Theft Auto V\\GTA5.exe",
+        "%ProgramFiles%\\Steam\\steamapps\\common\\Grand Theft Auto V\\GTA5.exe"
+      ],
+      "executableHints": true,
+      "configTargets": [],
+      "configNote": {
+        "pl": "Ustawienia GTA V są w XML; ten preset nie edytuje XML. Dostępny jest tylko profil UserGpuPreferences.",
+        "en": "GTA V settings are XML; this preset does not edit XML. Only the UserGpuPreferences profile is available."
+      }
+    },
+    {
+      "id": "valorant",
+      "titles": { "pl": "VALORANT", "en": "VALORANT" },
+      "processNames": [ "VALORANT-Win64-Shipping" ],
+      "executables": [
+        "%ProgramFiles%\\Riot Games\\VALORANT\\live\\ShooterGame\\Binaries\\Win64\\VALORANT-Win64-Shipping.exe"
+      ],
+      "executableHints": true,
+      "configTargets": [],
+      "configNote": {
+        "pl": "Ten tytuł ma tylko profil UserGpuPreferences; pliki konfiguracyjne nie są edytowane bez potwierdzonego celu.",
+        "en": "This title only gets a UserGpuPreferences profile; config files are not edited without a verified target."
+      }
+    }
+  ]
+}

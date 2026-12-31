@@ -1,0 +1,27 @@
+{
+  "name": "gaming",
+  "description": "Gaming profile: reversible gaming/background changes, no Appx removal.",
+  "maxRisk": "medium",
+  "includeTags": [
+    "gaming",
+    "performance",
+    "background"
+  ],
+  "excludeTags": [
+    "appx-removal",
+    "security-lowering",
+    "experimental"
+  ],
+  "allowedRollback": [
+    "full"
+  ],
+  "excludeActions": [
+    "privacy.disable_tailored_experiences",
+    "privacy.disable_advertising_id",
+    "privacy.telemetry_security_level",
+    "service.wsearch.manual",
+    "service.xboxgipsvc.manual",
+    "service.xblauthmanager.manual",
+    "service.wersvc.manual"
+  ]
+}

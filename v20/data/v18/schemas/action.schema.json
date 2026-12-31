@@ -1,0 +1,514 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WinTunePro v18 action catalog",
+  "type": "object",
+  "required": [
+    "actions"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "localizedText": {
+      "type": "object",
+      "required": [
+        "pl",
+        "en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pl": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "expectedFpsImpact": {
+      "type": "object",
+      "required": [
+        "status",
+        "evidence",
+        "avgFpsDelta",
+        "note"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "not-measured",
+            "measured"
+          ]
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "avgFpsDelta": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "note": {
+          "$ref": "#/definitions/localizedText"
+        }
+      }
+    }
+  },
+  "properties": {
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "category",
+          "risk",
+          "rollback",
+          "requiresRestart",
+          "tags",
+          "description",
+          "targets",
+          "title",
+          "userText",
+          "impactClass",
+          "rebootRequired",
+          "expectedFpsImpact"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "registry",
+              "service",
+              "scheduledTask",
+              "dns",
+              "appx",
+              "power",
+              "startup",
+              "repairRecipe",
+              "commandReadonly"
+            ]
+          },
+          "category": {
+            "enum": [
+              "debloat",
+              "gaming",
+              "network",
+              "performance",
+              "power",
+              "privacy",
+              "repair",
+              "scheduled_tasks",
+              "services"
+            ]
+          },
+          "risk": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "experimental"
+            ]
+          },
+          "rollback": {
+            "enum": [
+              "full",
+              "partial",
+              "manual",
+              "none"
+            ]
+          },
+          "requiresRestart": {
+            "type": "boolean"
+          },
+          "requiresConsent": {
+            "type": "boolean"
+          },
+          "supportedEditionIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "title": {
+            "$ref": "#/definitions/localizedText"
+          },
+          "userText": {
+            "$ref": "#/definitions/localizedText"
+          },
+          "impactClass": {
+            "enum": [
+              "privacy",
+              "background",
+              "latency",
+              "none-measured"
+            ]
+          },
+          "rebootRequired": {
+            "type": "boolean"
+          },
+          "expectedFpsImpact": {
+            "$ref": "#/definitions/expectedFpsImpact"
+          },
+          "targets": {
+            "type": "array",
+            "minItems": 1
+          },
+          "verify": {
+            "type": "array"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "registry"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "targets": {
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "path",
+                      "name",
+                      "desired",
+                      "valueType"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "path": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "desired": {},
+                      "valueType": {
+                        "enum": [
+                          "String",
+                          "ExpandString",
+                          "DWord",
+                          "QWord",
+                          "Binary",
+                          "MultiString"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "verify": {
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "path",
+                      "name",
+                      "equals"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "path": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "equals": {}
+                    }
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "verify"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "service"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "targets": {
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "desiredStartType"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "desiredStartType": {
+                        "enum": [
+                          "Automatic",
+                          "Manual",
+                          "Disabled"
+                        ]
+                      },
+                      "desiredStatus": {
+                        "enum": [
+                          "Running",
+                          "Stopped"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "verify": {
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "name"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "startType": {
+                        "enum": [
+                          "Automatic",
+                          "Manual",
+                          "Disabled"
+                        ]
+                      },
+                      "status": {
+                        "enum": [
+                          "Running",
+                          "Stopped"
+                        ]
+                      }
+                    }
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "verify"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "scheduledTask"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "targets": {
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "taskPath",
+                      "taskName",
+                      "desiredState"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "taskPath": {
+                        "type": "string"
+                      },
+                      "taskName": {
+                        "type": "string"
+                      },
+                      "desiredState": {
+                        "enum": [
+                          "Enabled",
+                          "Disabled"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "verify": {
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "taskPath",
+                      "taskName",
+                      "state"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "taskPath": {
+                        "type": "string"
+                      },
+                      "taskName": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "enum": [
+                          "Enabled",
+                          "Disabled"
+                        ]
+                      }
+                    }
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "verify"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "dns"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "targets": {
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "scope",
+                      "serverAddresses"
+                    ],
+                    "additionalProperties": true,
+                    "properties": {
+                      "scope": {
+                        "const": "PhysicalUp"
+                      },
+                      "provider": {
+                        "type": "string"
+                      },
+                      "serverAddresses": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "string",
+                          "minLength": 2
+                        }
+                      }
+                    }
+                  }
+                },
+                "verify": {
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "scope",
+                      "serverAddresses"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "scope": {
+                        "const": "PhysicalUp"
+                      },
+                      "serverAddresses": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "string",
+                          "minLength": 2
+                        }
+                      }
+                    }
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "verify"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "power"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "verify"
+              ],
+              "properties": {
+                "targets": {
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "scheme"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "scheme": {
+                        "enum": [
+                          "High performance",
+                          "Power saver",
+                          "Balanced"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "verify": {
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "scheme"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "scheme": {
+                        "enum": [
+                          "High performance",
+                          "Power saver",
+                          "Balanced"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

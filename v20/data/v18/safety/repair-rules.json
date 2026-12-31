@@ -1,0 +1,30 @@
+{
+  "version": "19.0.0",
+  "description": "Repair Center 2.0 rules. Enforcement lives in the v18 engine.",
+  "rules": [
+    {
+      "id": "repair-preview-first",
+      "decision": "RequirePreview",
+      "condition": "repair apply requested without reviewing repair-plan.json",
+      "reason": "Repair recipes must be reviewed before execution."
+    },
+    {
+      "id": "pending-reboot-defer-update-repair",
+      "decision": "Deferred",
+      "condition": "WindowsUpdate.PendingReboot == true and recipe startsWith windowsUpdate",
+      "reason": "Defer Windows Update repair while servicing is pending."
+    },
+    {
+      "id": "manual-recipes-not-auto-applied",
+      "decision": "ManualOnly",
+      "condition": "manualOnly == true",
+      "reason": "The repair engine records manual recipes but does not execute long-running or broad repair commands automatically."
+    },
+    {
+      "id": "wu-services-restart-consent",
+      "decision": "NeedsConsent",
+      "condition": "recipe == windowsUpdateServiceRestart",
+      "reason": "Restarting update services requires explicit consent."
+    }
+  ]
+}

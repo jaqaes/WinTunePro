@@ -1,0 +1,3 @@
+# AUDIT: S4 - Git must not change line endings: SHA256.json covers the exact bytes, and a clone
+# through Git for Windows (core.autocrlf=true) would otherwise turn LF into CRLF and stop the start.
+* -text

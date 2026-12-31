@@ -1,0 +1,24 @@
+{
+  "name": "low-end",
+  "description": "Low-end PC profile: reversible reduction of background load and indexing pressure, without gaming or destructive actions.",
+  "maxRisk": "medium",
+  "includeTags": [
+    "safe",
+    "lowend",
+    "background",
+    "performance",
+    "consumer-features"
+  ],
+  "excludeTags": [
+    "gaming",
+    "power",
+    "xbox",
+    "gamebar",
+    "appx-removal",
+    "security-lowering",
+    "experimental"
+  ],
+  "allowedRollback": [
+    "full"
+  ]
+}

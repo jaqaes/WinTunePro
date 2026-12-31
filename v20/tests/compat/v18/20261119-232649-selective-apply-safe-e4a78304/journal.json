@@ -1,0 +1,791 @@
+{
+    "SchemaVersion":  "19.0.0",
+    "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+    "Profile":  "safe",
+    "UserSid":  "S-1-5-21-1000000000-2000000000-3000000000-1001",
+    "UserName":  "TESTPC\\tester",
+    "CreatedAt":  "2026-11-19T23:26:54.6124268+01:00",
+    "UpdatedAt":  "2026-11-19T23:27:09.2631185+01:00",
+    "Entries":  [
+                    {
+                        "EntryId":  "39be49c47e3a4b31a9220984b91ff92b",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "dns.google",
+                        "Type":  "dns",
+                        "Category":  "network",
+                        "Risk":  "medium",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:26:57.3793581+01:00",
+                        "CompletedAt":  "2026-11-19T23:26:57.3793581+01:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Scope":  "PhysicalUp",
+                                            "Exists":  true,
+                                            "Adapters":  [
+                                                             {
+                                                                 "InterfaceGuid":  "{00000000-0000-4000-8000-000000000001}",
+                                                                 "InterfaceIndex":  19,
+                                                                 "Name":  "Wi-Fi",
+                                                                 "InterfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                                 "AssignmentMode":  "Static",
+                                                                 "IPv4AssignmentMode":  "Static",
+                                                                 "IPv6AssignmentMode":  "Static",
+                                                                 "IPv4":  [
+                                                                              "8.8.8.8",
+                                                                              "8.8.4.4"
+                                                                          ],
+                                                                 "IPv6":  [
+                                                                              "2001:4860:4860::8888",
+                                                                              "2001:4860:4860::8844"
+                                                                          ],
+                                                                 "Servers":  [
+                                                                                 "8.8.8.8",
+                                                                                 "8.8.4.4",
+                                                                                 "2001:4860:4860::8888",
+                                                                                 "2001:4860:4860::8844"
+                                                                             ],
+                                                                 "Error":  null
+                                                             }
+                                                         ],
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Scope":  "PhysicalUp",
+                                             "Provider":  "Google",
+                                             "ServerAddresses":  [
+                                                                     "8.8.8.8",
+                                                                     "8.8.4.4",
+                                                                     "2001:4860:4860::8888",
+                                                                     "2001:4860:4860::8844"
+                                                                 ]
+                                         },
+                        "AfterState":  {
+                                           "Scope":  "PhysicalUp",
+                                           "Exists":  true,
+                                           "Adapters":  [
+                                                            {
+                                                                "InterfaceGuid":  "{00000000-0000-4000-8000-000000000001}",
+                                                                "InterfaceIndex":  19,
+                                                                "Name":  "Wi-Fi",
+                                                                "InterfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                                "AssignmentMode":  "Static",
+                                                                "IPv4AssignmentMode":  "Static",
+                                                                "IPv6AssignmentMode":  "Static",
+                                                                "IPv4":  [
+                                                                             "8.8.8.8",
+                                                                             "8.8.4.4"
+                                                                         ],
+                                                                "IPv6":  [
+                                                                             "2001:4860:4860::8888",
+                                                                             "2001:4860:4860::8844"
+                                                                         ],
+                                                                "Servers":  [
+                                                                                "8.8.8.8",
+                                                                                "8.8.4.4",
+                                                                                "2001:4860:4860::8888",
+                                                                                "2001:4860:4860::8844"
+                                                                            ],
+                                                                "Error":  null
+                                                            }
+                                                        ],
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "a6f17de2e7ee46d7967ac7514a90da2e",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "gaming.disable_game_dvr_enabled",
+                        "Type":  "registry",
+                        "Category":  "gaming",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:26:57.4640380+01:00",
+                        "CompletedAt":  "2026-11-19T23:26:57.4640380+01:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\System\\GameConfigStore",
+                                            "Name":  "GameDVR_Enabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\System\\GameConfigStore",
+                                             "Name":  "GameDVR_Enabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\System\\GameConfigStore",
+                                           "Name":  "GameDVR_Enabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "bf0c64464988409f90b42413d4770195",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "gaming.disable_app_capture",
+                        "Type":  "registry",
+                        "Category":  "gaming",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:26:57.5063753+01:00",
+                        "CompletedAt":  "2026-11-19T23:26:57.5063753+01:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+                                            "Name":  "AppCaptureEnabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+                                             "Name":  "AppCaptureEnabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+                                           "Name":  "AppCaptureEnabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "806ac0e6e7c745d6af977a4e7a690c2e",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "privacy.disable_tailored_experiences",
+                        "Type":  "registry",
+                        "Category":  "privacy",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:26:57.5381508+01:00",
+                        "CompletedAt":  "2026-11-19T23:26:57.5381508+01:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+                                            "Name":  "TailoredExperiencesWithDiagnosticDataEnabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+                                             "Name":  "TailoredExperiencesWithDiagnosticDataEnabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+                                           "Name":  "TailoredExperiencesWithDiagnosticDataEnabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "bbfaebd2d50f47b899e84f28eee6bbc3",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "privacy.disable_advertising_id",
+                        "Type":  "registry",
+                        "Category":  "privacy",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:26:57.6010877+01:00",
+                        "CompletedAt":  "2026-11-19T23:26:57.6010877+01:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+                                            "Name":  "Enabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+                                             "Name":  "Enabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+                                           "Name":  "Enabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "c03355b7ad5f49f6a12496b4ae8af919",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "privacy.disable_subscribed_content_338388",
+                        "Type":  "registry",
+                        "Category":  "privacy",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:26:57.6332875+01:00",
+                        "CompletedAt":  "2026-11-19T23:26:57.6332875+01:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                            "Name":  "SubscribedContent-338388Enabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                             "Name":  "SubscribedContent-338388Enabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                           "Name":  "SubscribedContent-338388Enabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "b3a76983ce114497bf7415ffc2226d3e",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "privacy.disable_content_delivery_silent_apps",
+                        "Type":  "registry",
+                        "Category":  "privacy",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:26:57.6970264+01:00",
+                        "CompletedAt":  "2026-11-19T23:26:57.6970264+01:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                            "Name":  "SilentInstalledAppsEnabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                             "Name":  "SilentInstalledAppsEnabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                           "Name":  "SilentInstalledAppsEnabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "7f04182208164004807c3bcc238e2d56",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "privacy.disable_content_delivery_soft_landing",
+                        "Type":  "registry",
+                        "Category":  "privacy",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:26:57.7449024+01:00",
+                        "CompletedAt":  "2026-11-19T23:26:57.7449024+01:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                            "Name":  "SoftLandingEnabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                             "Name":  "SoftLandingEnabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                           "Name":  "SoftLandingEnabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "7f8162e291694f4d92ac761081b63837",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "privacy.disable_system_pane_suggestions",
+                        "Type":  "registry",
+                        "Category":  "privacy",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:26:57.7921195+01:00",
+                        "CompletedAt":  "2026-11-19T23:26:57.7921195+01:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                            "Name":  "SystemPaneSuggestionsEnabled",
+                                            "PathExists":  true,
+                                            "Exists":  true,
+                                            "Value":  0,
+                                            "ValueType":  "DWord",
+                                            "ValueTypeUnknown":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                             "Name":  "SystemPaneSuggestionsEnabled",
+                                             "Desired":  0,
+                                             "ValueType":  "DWord"
+                                         },
+                        "AfterState":  {
+                                           "Path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                                           "Name":  "SystemPaneSuggestionsEnabled",
+                                           "PathExists":  true,
+                                           "Exists":  true,
+                                           "Value":  0,
+                                           "ValueType":  "DWord",
+                                           "ValueTypeUnknown":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "0cd381a6d0ee46e2b310a89d9785ff28",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "service.diagtrack.manual",
+                        "Type":  "service",
+                        "Category":  "services",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:26:58.7387281+01:00",
+                        "CompletedAt":  "2026-11-19T23:26:58.7387281+01:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Name":  "DiagTrack",
+                                            "Exists":  true,
+                                            "StartMode":  "Manual",
+                                            "StartupType":  "Manual",
+                                            "DelayedAutoStartExists":  false,
+                                            "DelayedAutoStartValue":  null,
+                                            "State":  "Stopped",
+                                            "Status":  "OK",
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Name":  "DiagTrack",
+                                             "DesiredStartType":  "Manual",
+                                             "DesiredStatus":  "Stopped"
+                                         },
+                        "AfterState":  {
+                                           "Name":  "DiagTrack",
+                                           "Exists":  true,
+                                           "StartMode":  "Manual",
+                                           "StartupType":  "Manual",
+                                           "DelayedAutoStartExists":  false,
+                                           "DelayedAutoStartValue":  null,
+                                           "State":  "Stopped",
+                                           "Status":  "OK",
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "ed949d0e8f07459f820c0abb96c2c1f1",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "service.wsearch.manual",
+                        "Type":  "service",
+                        "Category":  "services",
+                        "Risk":  "medium",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:26:59.5555638+01:00",
+                        "CompletedAt":  "2026-11-19T23:27:01.0102054+01:00",
+                        "ApplyStatus":  "Verified",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Name":  "WSearch",
+                                            "Exists":  true,
+                                            "StartMode":  "Manual",
+                                            "StartupType":  "Manual",
+                                            "DelayedAutoStartExists":  true,
+                                            "DelayedAutoStartValue":  1,
+                                            "State":  "Running",
+                                            "Status":  "OK",
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Name":  "WSearch",
+                                             "DesiredStartType":  "Manual",
+                                             "DesiredStatus":  "Stopped"
+                                         },
+                        "AfterState":  {
+                                           "Name":  "WSearch",
+                                           "Exists":  true,
+                                           "StartMode":  "Manual",
+                                           "StartupType":  "Manual",
+                                           "DelayedAutoStartExists":  true,
+                                           "DelayedAutoStartValue":  1,
+                                           "State":  "Stopped",
+                                           "Status":  "OK",
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  ""
+                    },
+                    {
+                        "EntryId":  "a4b1d2c06a5643339013a9588a4b5960",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "service.wersvc.manual",
+                        "Type":  "service",
+                        "Category":  "services",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:27:01.8374297+01:00",
+                        "CompletedAt":  "2026-11-19T23:27:01.8374297+01:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "Name":  "WerSvc",
+                                            "Exists":  true,
+                                            "StartMode":  "Manual",
+                                            "StartupType":  "Manual",
+                                            "DelayedAutoStartExists":  false,
+                                            "DelayedAutoStartValue":  null,
+                                            "State":  "Stopped",
+                                            "Status":  "OK",
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "Name":  "WerSvc",
+                                             "DesiredStartType":  "Manual",
+                                             "DesiredStatus":  null
+                                         },
+                        "AfterState":  {
+                                           "Name":  "WerSvc",
+                                           "Exists":  true,
+                                           "StartMode":  "Manual",
+                                           "StartupType":  "Manual",
+                                           "DelayedAutoStartExists":  false,
+                                           "DelayedAutoStartValue":  null,
+                                           "State":  "Stopped",
+                                           "Status":  "OK",
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "c2f985dbc9d640a0b7ad9c9e4362adbd",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "task.disable_compat_appraiser",
+                        "Type":  "scheduledTask",
+                        "Category":  "scheduled_tasks",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:27:03.7241659+01:00",
+                        "CompletedAt":  "2026-11-19T23:27:03.7241659+01:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "TaskPath":  "\\Microsoft\\Windows\\Application Experience\\",
+                                            "TaskName":  "Microsoft Compatibility Appraiser",
+                                            "Exists":  false,
+                                            "State":  null,
+                                            "Enabled":  null,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "TaskPath":  "\\Microsoft\\Windows\\Application Experience\\",
+                                             "TaskName":  "Microsoft Compatibility Appraiser",
+                                             "DesiredState":  "Disabled"
+                                         },
+                        "AfterState":  {
+                                           "TaskPath":  "\\Microsoft\\Windows\\Application Experience\\",
+                                           "TaskName":  "Microsoft Compatibility Appraiser",
+                                           "Exists":  false,
+                                           "State":  null,
+                                           "Enabled":  null,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "6f6fedcd8f374598ac1f7806c4461dee",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "task.disable_programdataupdater",
+                        "Type":  "scheduledTask",
+                        "Category":  "scheduled_tasks",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:27:05.5641660+01:00",
+                        "CompletedAt":  "2026-11-19T23:27:05.5641660+01:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "TaskPath":  "\\Microsoft\\Windows\\Application Experience\\",
+                                            "TaskName":  "ProgramDataUpdater",
+                                            "Exists":  false,
+                                            "State":  null,
+                                            "Enabled":  null,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "TaskPath":  "\\Microsoft\\Windows\\Application Experience\\",
+                                             "TaskName":  "ProgramDataUpdater",
+                                             "DesiredState":  "Disabled"
+                                         },
+                        "AfterState":  {
+                                           "TaskPath":  "\\Microsoft\\Windows\\Application Experience\\",
+                                           "TaskName":  "ProgramDataUpdater",
+                                           "Exists":  false,
+                                           "State":  null,
+                                           "Enabled":  null,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "91f75d0b2f3a406bb4ae75b32416a786",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "task.disable_customer_experience_consolidator",
+                        "Type":  "scheduledTask",
+                        "Category":  "scheduled_tasks",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:27:07.3987831+01:00",
+                        "CompletedAt":  "2026-11-19T23:27:07.3987831+01:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "TaskPath":  "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+                                            "TaskName":  "Consolidator",
+                                            "Exists":  true,
+                                            "State":  "Disabled",
+                                            "Enabled":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "TaskPath":  "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+                                             "TaskName":  "Consolidator",
+                                             "DesiredState":  "Disabled"
+                                         },
+                        "AfterState":  {
+                                           "TaskPath":  "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+                                           "TaskName":  "Consolidator",
+                                           "Exists":  true,
+                                           "State":  "Disabled",
+                                           "Enabled":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    },
+                    {
+                        "EntryId":  "380c8f66d5bf41b4b188e7871939e93c",
+                        "SessionId":  "20261119-232649-selective-apply-safe-e4a78304",
+                        "ActionId":  "task.disable_disk_diagnostic_collector",
+                        "Type":  "scheduledTask",
+                        "Category":  "scheduled_tasks",
+                        "Risk":  "low",
+                        "Rollback":  "full",
+                        "RequiresRestart":  false,
+                        "StartedAt":  "2026-11-19T23:27:09.2631185+01:00",
+                        "CompletedAt":  "2026-11-19T23:27:09.2631185+01:00",
+                        "ApplyStatus":  "Skipped",
+                        "VerifyStatus":  "Verified",
+                        "RollbackStatus":  "NotRun",
+                        "RollbackAt":  null,
+                        "RollbackError":  null,
+                        "BeforeState":  {
+                                            "TaskPath":  "\\Microsoft\\Windows\\DiskDiagnostic\\",
+                                            "TaskName":  "Microsoft-Windows-DiskDiagnosticDataCollector",
+                                            "Exists":  true,
+                                            "State":  "Disabled",
+                                            "Enabled":  false,
+                                            "ReadSucceeded":  true,
+                                            "Error":  null
+                                        },
+                        "DesiredState":  {
+                                             "TaskPath":  "\\Microsoft\\Windows\\DiskDiagnostic\\",
+                                             "TaskName":  "Microsoft-Windows-DiskDiagnosticDataCollector",
+                                             "DesiredState":  "Disabled"
+                                         },
+                        "AfterState":  {
+                                           "TaskPath":  "\\Microsoft\\Windows\\DiskDiagnostic\\",
+                                           "TaskName":  "Microsoft-Windows-DiskDiagnosticDataCollector",
+                                           "Exists":  true,
+                                           "State":  "Disabled",
+                                           "Enabled":  false,
+                                           "ReadSucceeded":  true,
+                                           "Error":  null
+                                       },
+                        "Error":  "No change required; desired state was already present."
+                    }
+                ],
+    "Summary":  {
+                    "Total":  16,
+                    "BackedUp":  0,
+                    "PartiallyApplied":  0,
+                    "Applied":  0,
+                    "Verified":  1,
+                    "AlreadyCompliant":  15,
+                    "Failed":  0,
+                    "Skipped":  15,
+                    "UserExcluded":  0,
+                    "ConsentSkipped":  0,
+                    "OtherSkipped":  0,
+                    "Blocked":  0,
+                    "RolledBack":  0,
+                    "RollbackFailed":  0,
+                    "InterruptedBackups":  0
+                }
+}

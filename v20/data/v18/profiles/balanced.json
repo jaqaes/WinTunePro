@@ -1,0 +1,22 @@
+{
+  "name": "balanced",
+  "description": "Balanced everyday profile: reversible background, privacy, consumer-feature and performance changes without destructive Appx removal.",
+  "maxRisk": "medium",
+  "includeTags": [
+    "safe",
+    "performance",
+    "background",
+    "consumer-features"
+  ],
+  "excludeTags": [
+    "appx-removal",
+    "security-lowering",
+    "experimental",
+    "xbox",
+    "gamepass",
+    "desktop-high-performance"
+  ],
+  "allowedRollback": [
+    "full"
+  ]
+}
